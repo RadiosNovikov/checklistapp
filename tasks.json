@@ -7,6 +7,14 @@
       "description": "Entre sessions",
       "featured": true,
       "rooms": [
+         {
+          "id": "start",
+          "name": "Start",
+          "icon": "🚀",
+          "tasks": [
+            "Carregar Walkies"
+          ]
+        },
         {
           "id": "botiga",
           "name": "Botiga",
