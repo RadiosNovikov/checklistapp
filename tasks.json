@@ -27,7 +27,7 @@
             "Ordenar Sala",
             "Obrir porta entrada",
             "Calibrar porta entrada (botó C mando gran)",
-            "Comprovar que queda porta entrada tancada"
+            "Comprovar que queda porta entrada ben tancada"
             
           ]
         },
@@ -43,7 +43,7 @@
             "Palanca a passat",
             "Recollir carga radioactiva bona",
             "Carga radioactiva negra a Casimir",
-            "Comporta tancada",
+            "Comporta casimir tancada",
             "Cassete rebobinat, dins armari (CA/ES/EN segons sessió)",
             "Reset U235 i tancar",
             "Trampilla waste tancada",
@@ -52,10 +52,8 @@
             "Time machine - obrir porta (iman)",
             "Treu piles mando TV",
             "Mando TV a armari taula",
-            "Cable blau a armari taula",
             "Tarjeta lab a armari taula",
             "NO tancar el armari de la taula",
-            "Recollir llaunes",
             "Tancar porteta gat",
             "Recollir clau quarentena",
             "Tancar porta"
@@ -83,10 +81,10 @@
           "tasks": [
             "Colocar bombeta Normal",
             "Emportar-se la UV",
-            "Lampara penjada",
+            "Penjar làmpara",
             "Tornavís al desaigüe",
             "Tarjeta habitació a pantalons rentadora",
-            "Revisar paper",
+            "Revisar paper water",
             "Comprovar armari paper esta tancat",
             "Tancar Porta"
           ]
@@ -126,7 +124,6 @@
             "Full nou llibreta",
             "Fer punta a llapis",
             "Hoja de pedidos (EN/ES segons sessió)",
-            "Recollir clauer taquilles",
             "Reset gas trastienda (mai al mínim o màxim)"
           ]
         },
@@ -139,14 +136,14 @@
             "Projector OFF",
             "Resetejar Bandeja Projector",
             "Claus projector a caixeta Mapa",
-            "Imans Caixeta i Mapa",
+            "Imans a caixeta i Mapa",
             "QSL Portugal i Irlanda lleixa",
             "QSL Japo al calaix TV",
             "Plom 50A a calaix TV",
             "Tancar calaix TV",
             "Posar Cendrer amb tabac",
-            "QSL Islandia Maletin",
-            "QSL Ecuador a Archivador",
+            "QSL Ecuador sota cendrer",
+            "QSL Islandia a Maletin",
             "QSL Cuba a Pissarra",
             "Carpesano (EN/ES) a calaix + QSL Barcelona",
             "Reset PEM, EQ i Radio (Freq, FM, No-Mute)",
@@ -193,14 +190,14 @@
           "tasks": [
             "Calibrar porta botó C (Botiga)",
             "Colocar tarjetero botiga",
-            "Obrir porta trastienda",
-            "Caixeta imans habitació",
-            "Porta Time Machine",
+            "Obrir porta trastienda i comprovar",
+            "Caixeta imans despatx",
+            "Porta Time Machine oberta",
             "Tancar U235",
             "Tancar comporta generador",
             "Tancar Waste",
             "Penjar llum WC",
-            "Columna ha d'estar enganxada",
+            "Columna rellotge ha d'estar enganxada",
             "Setejar MODE / LANG / PLAYERS (Control)"
           ]
         }
@@ -272,7 +269,7 @@
           "name": "Tancar",
           "icon": "🌙",
           "tasks": [
-            "Tancar valvula aire control",
+            "Tancar valvula aire sala control",
             "Fer flush fins que pressió cau a 0 Bar",
             "Obrir porta storage",
             "Tancar valvula aire general storage",
@@ -307,10 +304,11 @@
             "Comprovar nivell aigua destilada maquina fum gran TM",
             "Comprovar nivell liquid maquina fum mirall",
             "Comprovar nivell liquid maquina fum generador",
-            "Netejar cambra polvora",
+            "Netejar cambra polvora amb aspirador",
             "Revisar stock de petards",
             "Revisar stock de sobres",
             "Revisar stock de llaunes",
+            "Revisar stock de llibretes",
             "Revisar stock de piles Led clau",
             "Canviar aigua desaigua tornavís"
           ]
