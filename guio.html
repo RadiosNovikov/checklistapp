@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>Radios Novikov · Guió de partida</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0b13">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b13;--panel:#1d1d30;--muted:#a9aac1;--line:#303047;--mint:#0ee1ad;--amber:#ffd079;--mono:'Space Mono',ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:#f6f5ff;font:1rem/1.48 'Outfit',system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse at 10% 10%,#0b181d,transparent 60%) fixed,var(--bg);min-height:100dvh}button,input,select{font:inherit;color:inherit}button,summary{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-weight:700;padding:0}button:active{transform:scale(.986)}button:disabled{opacity:.52}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}svg{width:21px;height:21px;flex-shrink:0;vertical-align:middle}h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.03em;line-height:1.26}h1{font-size:2rem}h2{display:flex;align-items:center;gap:10px;font-size:1.18rem}h3{margin:24px 2px 11px;font-size:1.05rem;color:#c5c6dc}p{margin:12px 0}small,.note{font-size:.875rem;display:block;color:var(--muted);font-weight:400}.note{line-height:1.5}a,.link{color:var(--mint);display:block;margin:14px 0 0}.row,.brandline,.asideh,.stepper{display:flex;align-items:center;justify-content:space-between;gap:10px}.brandline{margin:0 0 24px}.brand{font-weight:bold;font-size:1.25rem;letter-spacing:-.04em}.brand small{font-family:var(--mono);letter-spacing:.07em;color:#9e9eb6}
+.langs,.stepper{display:flex;background:#141422;border:1px solid #ffffff0f;border-radius:14px;padding:4px}.langs button{min-height:36px;border-radius:10px;padding:4px 15px;color:#b9bbcc;font-size:.92rem}.langs [aria-pressed=true]{background:var(--mint);color:#08241f}.wide{width:100%;margin-top:14px;background:#10101c}.wide button{min-width:0;flex:1;padding:4px;min-height:44px}
+.home{max-width:570px;margin:auto;padding:clamp(22px,6vh,68px) 20px 50px}.hero{background:linear-gradient(125deg,#113335,#1b2435 62%,#1d1d30);border:1px solid #1d5654;border-radius:25px;padding:35px 24px;position:relative;overflow:hidden;isolation:isolate}.radio{width:46%;height:100%;position:absolute;right:-1%;top:0;z-index:-1}.hero p,.hero small{display:flex;align-items:center;gap:7px}.hero small{font:1rem var(--mono);color:var(--mint)}.hero h1{margin-top:14px;font-size:clamp(1.48rem,6.6vw,2.1rem)}.hero p{margin:8px 0 0;color:#c7cfdf;font-size:.94rem}.hero p svg{width:17px}.setup{margin:17px 0;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}.setup svg{color:var(--mint)}.stepper{padding:1px;gap:4px}.stepper button{width:45px}.stepper b{min-width:30px;text-align:center;font-size:1.25rem}hr{border:none;border-top:1px solid #ffffff16;margin:20px 0}.full{width:100%}.primary,.soft{border-radius:15px;min-height:51px;background:var(--mint);color:#051f19;padding:10px 16px}.primary.start{min-height:60px;font-size:1.08rem}.soft{background:var(--panel);border:1px solid #373750;color:inherit}.soft.full,.inside .primary,.home h1+.primary{margin-top:12px}.stop{color:#ff879b}.links{margin-top:18px}.links button,.entry{border-bottom:1px solid #ffffff13;justify-content:flex-start;gap:13px;width:100%;min-height:58px;font-size:.97rem;font-weight:400;padding:10px 4px;text-align:left}.links svg{color:var(--muted)}.links svg:last-child,.entry svg{margin-left:auto;width:17px}.links small{color:var(--mint)}
+.layout{max-width:1120px;padding:0 24px;margin:auto;display:grid;grid-template-columns:305px minmax(0,1fr);gap:clamp(36px,4vw,70px)}aside{position:sticky;top:0;align-self:start;max-height:100dvh;overflow:auto;scrollbar-width:thin;padding:24px 20px 20px 0;border-right:1px solid #ffffff10}aside .brand{font-size:1.05rem}aside .langs button{font-size:.82rem;padding:4px 10px}.asideh{text-transform:uppercase;letter-spacing:.08em;font:700 .88rem var(--mono);color:var(--muted);margin:0 5px 6px}.asideh button{font:400 .9rem 'Outfit',system-ui,-apple-system,sans-serif;letter-spacing:0;color:var(--mint)}.scene{width:100%;border:1px solid transparent;text-align:left;justify-content:flex-start;gap:14px;padding:11px 12px;border-radius:14px;font-size:.93rem;line-height:1.36;font-weight:400}.scene small{font: .84rem var(--mono);margin-top:5px}.number{font:1rem var(--mono);color:#afafca}.number svg{color:var(--mint)}.scene.selected{background:#0b302d;border-color:#155447;font-weight:700}.selected .number{color:var(--mint)}
+main{min-width:0}.sticky{position:sticky;top:0;background:#0b0b13;box-shadow:0 9px 18px #09091280;z-index:5;padding:16px 0 0}.session{padding-bottom:10px;border-bottom:1px solid #ffffff12}.watch{justify-content:flex-start;text-align:left;font:1.38rem/1.18 var(--mono);letter-spacing:.015em}.watch small{margin-top:4px;font-size:.86rem;letter-spacing:0}.team{min-width:0;max-width:35%;font-size:1rem;color:#e5e5f7;margin-right:auto;padding-left:16px}.team svg{color:var(--mint)}.team span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.more{width:38px;flex-shrink:0}.scenehead{margin:14px 0 11px}.choose{font-size:1.55rem;letter-spacing:-.025em;text-align:left;line-height:1.25}.choose small,.progress{color:var(--mint);font:700 .9rem var(--mono);letter-spacing:.04em}.choose small{text-transform:uppercase;margin-bottom:3px}.choose svg{width:17px}.progress{font-size:1rem;letter-spacing:0}.track{height:5px;background:#232338;overflow:hidden;border-radius:9px}.track div{height:100%;background:var(--mint)}.pacing{width:100%;justify-content:space-between;font: .94rem var(--mono);color:#b6b7cd;min-height:38px}.pacing b{color:#fafaff}.late{color:var(--amber)!important}.part,.hint,.nameSlot{display:flex;align-items:flex-start;gap:15px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:17px;text-align:left;justify-content:flex-start;font-weight:400;padding:17px 18px;margin:9px 0;scroll-margin-top:230px;overflow-wrap:anywhere}.part{font-size:1.09rem;line-height:1.54}.square{width:32px;height:32px;flex:none;border:1.7px solid #54556b;background:#24243a;display:grid;place-items:center;border-radius:10px;color:#c7c9dc}.square:empty:after{content:''}.words{min-width:0;align-self:center}.words small{margin-bottom:4px;color:#c2c2d8}.phrase,.ref p{white-space:pre-line}.phrase i{display:block;color:#b9bbd4;margin:6px 0 2px;font-size:.91rem;line-height:1.5}.phrase mark,.hz{color:var(--mint);background:none}.hz{display:block;margin-top:8px}.gm{background:#172539;border-color:#2b4662;font-size:1rem}.gm .square{color:#a6cfff;background:#223750;border-color:#40628a}.gm small{color:#9bcaff;font-weight:700}.danger{background:#311c2a;border-color:#653348}.danger small,.danger .square{color:#ff94a7}.danger .square{background:#442132;border-color:#824356}.opt:not(.done){border-style:dashed;border-color:#7968a2}.opt small{color:#cdb4ff}
+.done{background:#09201f;border-color:#114a40;padding-block:12px;color:#98b0ac}.done .square{background:var(--mint);border-color:var(--mint);color:#063128}.done .phrase{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:line-through;font-size:.94rem}.done small,.done i{display:none}.done mark{color:inherit}.nameSlot{display:block;background:#0c2027;border-color:#145248}.nameSlot label{display:flex;gap:8px;color:#86f8dc;align-items:center;font-weight:700;margin-bottom:10px}.nameSlot small{margin-top:7px}.nameSlot .soft{min-height:46px}.nameSlot input{flex:1;min-width:0}input,select{width:100%;min-height:46px;background:#111320;border:1px solid #454861;padding:9px 12px;border-radius:12px}
+.hint{display:block;background:#28221c;border-color:#58452a;padding:0;color:var(--amber)}summary{list-style:none}summary::-webkit-details-marker{display:none}.hint summary,.ref summary{display:flex;align-items:center;gap:12px;padding:13px 17px;font-size:.96rem;line-height:1.38}.hint summary svg:last-child,.ref summary svg{margin-left:auto;width:17px}.hint[open] summary svg:last-child,.ref[open] summary svg{transform:rotate(180deg)}.hint b{margin-left:5px}.hint small{color:#d8c6ae;margin-top:3px}.hint .phrase{margin:3px 17px 13px;color:#fff4db;font-size:1.06rem}.hint i{color:#d2c0a3}.gold{background:var(--amber);color:#302411;border-radius:11px;margin:0 15px 15px;width:calc(100% - 30px);font-size:.94rem}.used .gold{color:var(--amber);background:#493b2c}.used{border-color:var(--amber)}.dock{position:sticky;bottom:0;z-index:4;display:flex;gap:6px;padding:10px 0 max(env(safe-area-inset-bottom),12px);background:#0b0b13;box-shadow:0 -8px 16px #0b0b1388;border-top:1px solid #ffffff12}.dock button{flex:1;flex-direction:column;gap:6px;color:#d4d4e6;min-height:58px;font-size:.85rem;font-weight:400}.dock .go{color:#08251d;border-radius:15px;background:var(--mint);font-weight:700}.dock .amber{color:var(--amber)}.after{margin:20px 0 28px}
+dialog{background:#11111f;color:inherit;width:min(560px,100%);max-height:88dvh;border:1px solid var(--line);border-radius:24px;padding:0;overscroll-behavior:contain}dialog::backdrop{background:#02030bd9;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}.modalhead{position:sticky;top:0;z-index:2;padding:10px 22px;background:#11111ffb;border-bottom:1px solid var(--line)}.inside{padding:16px 22px 30px}.inside .wide{margin:0 0 16px}.inside h3{margin-top:6px}.inside .scene{min-height:66px}.inside label{display:block;margin:8px 0}.inside label.row{display:flex;font-family:var(--mono)}select{margin-top:6px}.pairs,.resetgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pairs div,.ref,.event{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:15px}.pairs b{display:block;margin-top:6px;font:700 1.28rem var(--mono);color:var(--mint)}.ref,.event{margin-bottom:9px}.ref{padding:0}.ref p,.stat p{padding:0 16px}.metric{display:grid;grid-template-columns:1.1fr 1.2fr .8fr 1.2fr;align-items:center;min-height:45px;font:.95rem var(--mono);text-align:right}.metric span:first-child,.metric b{text-align:left}.metric svg{width:16px}.metric.top{color:var(--muted);font-size:.87rem}.stat,.result{border-bottom:1px solid var(--line)}.result{padding:10px 0;font-size:.92rem}.result b{font:1rem var(--mono)}.event{margin-top:10px}.event b{color:var(--amber);display:block;margin-top:6px}.event p{font-size:.92rem;margin:5px 0}.event .link{margin:0;font-size:.9rem}.resetgrid{margin-top:18px}.resetgrid button{flex-direction:column;align-items:flex-start;text-align:left;padding:14px}.resetgrid span{font-size:2rem}.resetgrid button:first-child{grid-column:span 2}#warning{background:var(--amber);color:#312100;padding:8px}
+@media(min-width:901px){.dock button:first-child{display:none}.dock button{flex-direction:row;font-size:.95rem}}
+@media(max-width:900px){aside{display:none}.layout{display:block;max-width:740px}.sticky,.dock{margin-inline:-24px;padding-inline:24px}}
+@media(max-width:600px){
+.home{padding:24px 16px 32px}.brand{font-size:1.06rem}.brand small{font-size:.8rem}.brandline{margin-bottom:20px}.langs button{padding:3px 11px}.wide button{padding:4px}.hero{padding:30px 18px;border-radius:21px}.hero p{font-size:.86rem}.radio{right:-2%;width:43%}.setup{padding:19px 16px}.setup h2{font-size:1.04rem}hr{margin:16px 0}.stepper button{width:40px}.layout{padding-inline:13px}.sticky,.dock{margin-inline:-13px;padding-inline:13px}.sticky{padding-top:max(9px,env(safe-area-inset-top))}.session{gap:4px;padding-bottom:7px}.watch{font-size:1.05rem}.watch small{font-size:.76rem}.session .langs{padding:3px}.session .langs button{min-width:35px;min-height:36px;font:.88rem var(--mono);padding:3px 7px}.team{gap:4px;padding:0 4px;font-size:.89rem}.team svg{width:18px}.session .more{width:29px}.scenehead{margin:8px 0}.choose{font-size:1.14rem}.choose small{font-size:.8rem}.progress{font-size:.9rem;gap:5px}.progress svg{width:18px}.pacing{font-size:.79rem;min-height:32px}.track{height:4px}.part,.nameSlot{padding:14px 12px;gap:12px;font-size:1rem;border-radius:15px}.done{padding-block:10px}.square{width:29px;height:29px;border-radius:9px}.square svg{width:18px}.words small{font-size:.85rem}.phrase i{font-size:.89rem}.hint summary{padding:12px;gap:9px}.hint .phrase{font-size:1rem;margin-inline:13px}h3{margin:17px 2px 9px;font-size:1rem}.dock{gap:3px;padding-top:7px;padding-bottom:max(7px,env(safe-area-inset-bottom))}.dock button{font-size:.74rem;min-height:56px;gap:4px;letter-spacing:-.03em}.dock button:nth-last-child(2){flex:1.28}.dock .go{flex:1.12}.inside{padding:15px 14px 28px}.modalhead{padding:9px 14px}dialog{border-radius:22px 22px 0 0;max-width:100%;margin:auto 0 0}.inside .scene{padding:9px}.nameSlot .soft{padding:8px 12px}.nameSlot label{font-size:.94rem}.part{scroll-margin-top:180px}}
+@media(max-width:370px){.team svg,.progress svg{display:none}.team{font-size:.8rem}.session .langs button{padding:2px;min-width:31px}.session .more{width:23px}.pacing{font-size:.71rem}.brandline .langs button{padding-inline:8px}.dock button{font-size:.69rem}.stepper{gap:0}.hero p{gap:4px}.hero h1{font-size:1.3rem}.nameSlot .soft svg{display:none}}
+@media(hover:hover){.part:hover,.scene:hover,.soft:hover,.hint:hover{border-color:#74768c}.primary:hover{background:#57edcb}.links button:hover{color:var(--mint)}}
+
+.paceBanner{--tone:#68f1c7;--fill:#092e29;--rim:#176456;display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;background:var(--fill);color:var(--tone);border:1px solid var(--rim);margin:0 0 2px;padding:10px 15px;border-radius:13px;font-size:1rem;line-height:1.28;gap:6px;min-height:46px;font-weight:400}
+.paceBanner[data-level=golden]{--tone:#ffcf77;--fill:#302414;--rim:#7c5522}
+.paceBanner[data-level=red]{--tone:#ffabb2;--fill:#3a1926;--rim:#87384b}
+.paceBanner>span{display:flex;align-items:center;gap:9px}
+.paceBanner>span:last-child{text-align:right;font-size:.95em;gap:3px}
+.paceBanner svg{width:16px;height:16px}
+.signal{width:9px;height:9px;border-radius:99px;background:var(--tone);box-shadow:0 0 10px var(--rim);flex-shrink:0}
+.sticky{padding-bottom:6px}
+.inside .paceBanner{margin-bottom:13px}
+.inside .amber{color:var(--amber)}
+.explain{margin-top:16px}
+.scenehead{gap:12px}
+.choose{margin-right:auto;min-width:0}
+.prevScene,.jumpCue{width:42px;border-radius:13px;flex-shrink:0;background:#1a1b29;border:1px solid #373948;min-height:42px}
+.prevScene svg{transform:rotate(180deg);color:var(--mint)}
+.jumpCue{background:#341926;border-color:#723348;color:#ff99ae}
+.cue{flex-direction:column;align-items:stretch;gap:12px;border:1px solid #a34960;border-left:4px solid #ff6b89;background:linear-gradient(130deg,#381d2d,#221b2c);padding:16px 19px;font-size:1rem}
+.cueTop,.cueTag,.cueCheck,.cueLine{display:flex;align-items:center;gap:8px}
+.cueTop{justify-content:space-between}
+.cueTag{color:#ff9daf;font:700 .88rem var(--mono);letter-spacing:.065em;text-transform:uppercase}
+.cueTag svg{width:18px;height:18px}
+.cueCheck{border:1px solid #a05165;border-radius:9px;color:#ffbdca;padding:6px 10px;font-size:.85rem;font-weight:700}
+.cue strong{font-size:1.16rem;line-height:1.29}
+.cueLine{align-items:flex-start;color:#ece3ee;line-height:1.42;gap:12px}
+.cueLine b{font-size:.87rem;min-width:70px;color:#ffadc0;padding-top:.12em}
+.cueLine.priority{background:#ff708625;padding:10px;margin:0 -10px;border-radius:9px;font-weight:bold;color:white}
+.part.cue.done{background:#09201f;border-color:#135248;gap:6px}
+.cue.done .cueTag,.cue.done .cueCheck{color:var(--mint);border-color:#296f5e}
+.cue.done strong{text-decoration:line-through;font-size:.95rem}
+.ready{border-left:3px solid #ff92a7;padding:10px 15px;background:#311d2b;border-radius:0 12px 12px 0;margin:13px 0}
+.ready b{color:#ffafbe;display:block;margin-bottom:6px}
+.part{scroll-margin-top:295px}
+@media(max-width:600px){
+.scenehead{gap:7px}.choose{font-size:1.08rem}.prevScene,.jumpCue{width:35px;min-height:40px;border-radius:11px}
+.paceBanner{padding:9px 10px;min-height:40px;font-size:.91rem;border-radius:11px}.paceBanner>span:first-child{gap:7px}.paceBanner>span:last-child{font-size:.91em}
+.signal{width:8px;height:8px}
+.part{scroll-margin-top:240px}.cue{padding:13px 13px 16px;gap:10px}.cueTag{font-size:.78rem;gap:5px}.cueCheck{font-size:.78rem;padding:5px 8px}.cue strong{font-size:1.04rem}.cueLine{gap:7px;font-size:.97rem}.cueLine b{min-width:58px;font-size:.81rem}.cueLine.priority{margin:0 -6px;padding:9px 6px}
+}
+@media(max-width:385px){.paceBanner{font-size:.83rem;padding:8px 7px}.paceBanner svg{display:none}.scenehead{gap:5px}.choose{font-size:.99rem}.progress svg{display:none}.cueTag,.cueCheck{letter-spacing:0;font-size:.74rem}}
+@media(max-height:570px){.scenehead,.session{margin:0;padding:1px 0}.sticky{padding-top:0}.pacing{min-height:26px}.paceBanner{min-height:32px;padding:5px 10px}.dock{padding-block:3px}.dock button{min-height:40px}.part{scroll-margin-top:174px}}
+
+.cueLine b{white-space:nowrap;flex:none;min-width:5.2em}
+@media(max-width:350px){.cueLine{flex-direction:column;gap:3px}.cueTag svg{display:none}.cueCheck{padding-inline:6px}}
+
+.loading-screen{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;z-index:500;transition:opacity .3s}
+.loading-screen.hidden{opacity:0;pointer-events:none}
+.loading-spinner{width:32px;height:32px;border:3px solid rgba(255,255,255,.1);border-top-color:var(--mint);border-radius:50%;animation:rnspin .8s linear infinite}
+.loading-text{font-size:14px;color:var(--muted);font-family:var(--mono)}
+@keyframes rnspin{to{transform:rotate(360deg)}}
+.error-banner{display:none;padding:12px 16px;margin:12px auto 0;max-width:570px;background:rgba(255,71,87,.1);border:1px solid rgba(255,71,87,.25);border-radius:12px;font-size:13px;color:#ff879b;text-align:center}
+.error-banner.visible{display:block}
+.load-fail{max-width:460px;margin:15vh auto;padding:28px 22px;background:var(--panel);border:1px solid var(--line);border-radius:20px;text-align:center}
+.load-fail p{color:var(--muted);margin:10px 0 18px}
+
+</style>
+</head>
+<body>
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Carregant guió...</div>
+</div>
+<div id="warning" hidden>Sense desament local. Exporta el registre abans de tancar.</div>
+<div class="error-banner" id="loadError">No s’ha pogut carregar guio.json. Fent servir l’última versió guardada.</div>
+<div id="app"></div>
+<dialog aria-labelledby="modalName"></dialog>
+<template id="radio"><svg viewBox="0 0 230 200" class="radio" aria-hidden="true">
+<defs><linearGradient id="box" x2=".8" y2="1"><stop stop-color="#64758c"/><stop offset=".38" stop-color="#33445d"/><stop offset="1" stop-color="#202638"/></linearGradient><linearGradient id="glass" x2="1" y2=".6"><stop stop-color="#b5fbe3"/><stop offset="1" stop-color="#41dea8"/></linearGradient>
+<pattern id="grill" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.65" fill="#0a1120"/></pattern></defs>
+<g fill="none" stroke="#1ddabb" stroke-width="1.2"><circle cx="127" cy="109" r="102" opacity=".14"/><circle cx="127" cy="109" r="81" opacity=".28"/><circle cx="127" cy="109" r="62" opacity=".45"/><circle cx="127" cy="109" r="93" stroke-width="3" stroke-dasharray="1 9" opacity=".3"/></g>
+<g transform="translate(122,112) rotate(13)" stroke-linejoin="round"><path d="M-23-44v-49" stroke="#0a1525" stroke-width="10" stroke-linecap="round"/><path d="M-25-49v-45" stroke="#637688" stroke-width="3" stroke-linecap="round"/>
+<rect x="-32" y="-62" width="18" height="16" rx="4" fill="#172030" stroke="#516278"/><rect x="12" y="-61" width="19" height="19" rx="4" fill="#152031" stroke="#57697f"/><path d="M16-60v10m5-10v10m5-10v10" stroke="#3b495d" stroke-width="2"/>
+<rect x="-41" y="-51" width="88" height="132" rx="15" fill="#0a1322" stroke="#46516b"/><rect x="-44" y="-51" width="84" height="129" rx="14" fill="url(#box)" stroke="#859aab" stroke-width="1.3"/>
+<rect x="-48" y="-23" width="7" height="31" rx="3" fill="#0bdbaa"/><rect x="-48" y="12" width="7" height="14" rx="3" fill="#162435"/>
+<rect x="-36" y="-37" width="68" height="43" rx="6" fill="#0f182a"/><rect x="-31" y="-32" width="58" height="32" rx="3" fill="url(#glass)"/>
+<text x="-26" y="-9" font-size="17" font-weight="bold" font-family="monospace" fill="#124238">2047</text><path d="M14-23h9m-6 4h6m-3 4h3" stroke="#144739" stroke-width="2"/>
+<rect x="-32" y="33" width="60" height="35" rx="6" fill="url(#grill)"/><circle cx="-24" cy="19" r="7" fill="#152335"/><rect x="-10" y="12" width="16" height="14" rx="5" fill="#0f2133"/><circle cx="20" cy="19" r="7" fill="#10e6af"/><circle cx="21" cy="-44" r="2" fill="#12f3b2"/></g></svg></template>
+<script>
+'use strict'
+const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)], root=$('#app'),modal=$('dialog')
+const paths={
+ check:'M5 12l5 5L20 6', users:'M3 20v-1a6 6 0 0 1 12 0v1M5 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M16 4q6 3 0 7m1 3q5 1 5 6',
+ close:'M6 6l12 12M6 18 18 6', time:'M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M12 6v6l4 2',
+ list:'M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1', down:'m6 9 6 6 6-6',right:'m9 6 6 6-6 6',
+ bulb:'M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4',
+ history:'M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l3 2',
+ book:'M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15',
+ bolt:'M14 2 4 14h7l-1 8 10-13h-7Z', globe:'M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
+ play:'M6 4v16l14-8Z',more:'M5 12h.1M12 12h.1M19 12h.1',bar:'M4 20v-6m7 6V4m7 16V9',
+ pen:'M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4',plus:'M4 12h16M12 4v16',minus:'M4 12h16',focus:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6M9 12a3 3 0 1 1 6 0 3 3 0 1 1-6 0'
+}
+const ic=n=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="${n=='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="${n==='more'?3.8:1.9}" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[n]}"/></svg>`
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const btn=(a,t,c='',extra='')=>`<button type="button" class="${c}" data-act="${a}" ${extra}>${t}</button>`
+const pad=x=>String(x).padStart(2,'0'), languages=['Català','Castellà','Anglès'], codes=['CA','ES','EN']
+const fmt=n=>n.toFixed(1).replace('.',','),min=60000,limit=120*min, tz='Europe/Madrid'
+function local(t){let p=Object.fromEntries(new Intl.DateTimeFormat('ca-ES',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(t).map(x=>[x.type,x.value]));return p}
+function date(t){let p=local(t);return `${p.day}/${p.month}/${p.year}`}
+function hour(t,sec=false){let p=local(t);return `${p.hour}:${p.minute}`+(sec?':'+p.second:'')}
+function dur(t,full=false){let z=Math.floor(Math.abs(t)/1000);return (z>=3600||full?pad(Math.floor(z/3600))+':':'')+pad(Math.floor(z/60)%60)+':'+pad(z%60)}
+const key='radios-novikov.2',guioCacheKey='rn_guio_cache_v1',blank=()=>({current:null,history:[]})
+let db=blank(),count=4,lang=0,screen='',detail=null
+try{db=JSON.parse(localStorage.getItem(key))||blank()}catch{$('#warning').hidden=false}
+let g=db.current
+const hintCount=n=>n===1?'1 pista':n+' pistes'
+function persist(){db.current=g;try{localStorage.setItem(key,JSON.stringify(db))}catch{$('#warning').hidden=false}}
+function begin(){
+ for(const n of Object.keys(memoryPos))delete memoryPos[n]
+ const now=Date.now();g={start:now,count,lang,n:1,done:{},names:Array(count).fill(''),speaker:0,runner:null,hints:[],visits:[{n:1,t:now}]}
+ persist();paint();scrollTo(0,0)
+}
+const running=()=>g&&!g.end
+function elapsed(s,n,t=Date.now()){let sum=0;s.visits.forEach((v,i)=>{if(v.n===n)sum+=Math.max(0,(s.visits[i+1]?.t||s.end||t)-v.t)});return sum}
+function impactCard(x){
+ const k=x.k,done=!!g.done[k],[title,when,action,after]=impacts[k]
+ return `<button type="button" class="part cue ${done?'done':''}" data-key="${k}" data-act="tick:${k}" aria-pressed="${done}">
+ <span class="cueTop"><span class="cueTag">${ic('bolt')}Impacte · GM</span><span class="cueCheck">${done?ic('check')+' Fet':'Marca com a fet'}</span></span>
+ <strong>${title}</strong>
+ ${done?'':`<span class="cueLine"><b>Quan</b><span>${when}</span></span><span class="cueLine priority"><b>Fes</b><span>${action}</span></span><span class="cueLine"><b>Després</b><span>${after}</span></span>`}</button>`
+}
+const cueList=n=>visible.filter(x=>x.n===n&&impacts[x.k])
+function findCue(){
+ const list=cueList(g.n)
+ const x=list.find(x=>!g.done[x.k])||list[0]
+ if(!x)return
+ const el=$(`[data-key="${x.k}"]`)
+ el.scrollIntoView({block:'start'})
+ el.focus({preventScroll:true})
+}
+const memoryPos={}
+function change(n){
+ if(!Number.isInteger(n)||n<1||n>10)return
+ modal.close()
+ if(n===g.n)return
+ memoryPos[g.n]={y:scrollY,open:$$('.sequence details[open]').map(e=>e.dataset.hint)}
+ g.n=n;g.visits.push({n,t:Date.now()});persist()
+ paint()
+ const pos=memoryPos[n]
+ if(pos)for(let k of pos.open){const node=$(`.sequence [data-hint="${k}"]`);if(node)node.open=true}
+ scrollTo(0,pos?.y||0)
+}
+function next(){
+ if(g.n===10){endAsk();return}
+ change(g.n+1)
+}
+function paceAt(t){
+ const n=g.n, spent=elapsed(g,n,t), played=Math.max(0,t-g.start)
+ const leftHere=Math.max(0,plan[n]*min-spent)
+ const rest=(120-cumulative(n))*min
+ const delta=Math.round((played+leftHere+rest-limit)/1000)*1000
+ const toChange=cumulative(n)*min-played
+ const close=toChange>0&&toChange<=Math.min(3*min,plan[n]*min*.2)
+ const hint=hintlist(n).some(x=>!g.hints.some(e=>e.k===x.k))
+ const advice=hint?'Valora una pista':n===9?'Prioritza la reposició':n===10?'Guia la sortida':'Revisa el pas pendent'
+ let level,title,tip
+ if(played>=limit){level='red';title='Temps exhaurit';tip='Extra '+dur(played-limit)}
+ else if(delta>=3*min){level='red';title=dur(delta)+' de retard';tip=advice}
+ else if(delta>=min){level='golden';title=dur(delta)+' de retard';tip=hint?'Prepara una pista':advice}
+ else if(delta<=-min){level='mint';title=dur(delta)+' de marge';tip='Deixa’ls jugar'}
+ else if(close||toChange<=0){level='golden';title=toChange>0?'Canvi en '+dur(toChange):'Canvi previst ara';tip=hint?'Valora una pista':n===10?'Guia la sortida':'Prepara el canvi'}
+ else{level='mint';title='Bon ritme';tip='Deixa’ls jugar'}
+ if(played<limit){
+  if(n===5&&!g.done[5004]&&!g.done[5006])tip='Comprova el grup'
+  if(n===9)tip=!g.done[9004]?'Comprova el grup':!g.done[9005]?'Prepara el viatge':!g.done[9016]?'Reposa la sala':'Prepara el canvi'
+  if(n===10&&g.done[10018])tip='Deixa el pas lliure'
+ }
+ return {level,title,tip,delta,toChange,leftHere,rest,played,hint}
+}
+function paceBar(){
+ return `<button type="button" data-act="timing" class="paceBanner" title="Consulta el ritme i la previsió de final"><span><span class="signal" aria-hidden="true"></span><b data-pacename></b></span><span><span data-tip></span>${ic('right')}</span></button>`
+}
+function refreshPace(t){
+ const p=paceAt(t)
+ for(let bar of $$('.paceBanner')){bar.dataset.level=p.level;bar.querySelector('[data-pacename]').textContent=p.title;bar.querySelector('[data-tip]').textContent=p.tip}
+ if(!$('#estimate'))return
+ $('#estimate').textContent=hour(g.start+limit+p.delta)
+ $('#estimatedDiff').textContent=p.delta===0?'Al ritme previst':dur(p.delta)+(p.delta>0?' de retard':' d’avantatge')
+ $('#remainPlan').textContent=dur(p.leftHere)+' en aquesta escena i '+dur(p.rest)+' a les següents.'
+}
+function timing(){
+ const n=g.n
+ show('timing','Ritme de partida',`<div class="paceBanner"><span><span class="signal"></span><b data-pacename></b></span><span data-tip></span></div>
+ <div class="pairs"><div><small>Temps de joc</small><b id="globalTime"></b></div><div><small>Escena ${n}</small><b id="inScene"></b></div><div><small>Objectiu · 120 min</small><b>${hour(g.start+limit)}</b></div><div><small>Final estimat</small><b id="estimate"></b></div></div>
+ <p><b id="estimatedDiff"></b><br><span id="paceText"></span></p>
+ <p>Escena ${pad(n)} · ${plan[n]} min previstos<br>Inici de partida · ${hour(g.start)}<br>Canvi previst · ${hour(g.start+cumulative(n)*min)}<br>Mitjana històrica · ${fmt(stats[n][0])} min</p>
+ ${hintlist(n).length?btn('hints',ic('bulb')+' Consulta les pistes','soft full amber'):''}
+ ${btn('stats','Temps de les 10 escenes','soft full')}
+ <details class="ref explain"><summary>Com es calcula el ritme? ${ic('down')}</summary>
+ <p>Al temps jugat hi sumem el temps que queda del pla de l’escena i la durada prevista de les següents. Ara hi afegim <span id="remainPlan"></span></p>
+ <p>La previsió es reajusta quan canvies d’escena. Fins llavors, pressuposa que consumiran el temps assignat. Si una escena supera la durada prevista, cada minut de més redueix el marge. Marcar frases o pistes no altera el rellotge.</p>
+ <p>A partir d’un minut de retard veuràs l’avís ambre. Als tres minuts passa a vermell. També t’avisem quan s’acosta l’hora del canvi si el marge és inferior a un minut.</p></details>`)
+}
+
+
+function finish(){
+ g.end=Date.now()
+ const snapshot=JSON.parse(JSON.stringify(g))
+ delete snapshot.names;delete snapshot.speaker;delete snapshot.runner
+ db.history.unshift(snapshot);g=snapshot;persist();modal.close();paint();scrollTo(0,0)
+}
+function line(x){
+ const y=local(g.start).year,who=x.n===7?g.runner:g.speaker
+ let t=actions[x.k]||(g.lang?TX[x.id][g.lang-1]:x.body)
+ return esc(t).replace(/\s*(\([^()]*\))\s*/g,'<i>$1</i>').replaceAll('[ANY ACTUAL]',`<mark>${y}</mark>`).replaceAll('[NOM]',`<mark>${esc(g.names[who]?.trim())||'[NOM]'}</mark>`)
+}
+function languagesBar(big=false){
+ return `<div class="langs ${big?'wide':''}" role="group" aria-label="Idioma">${codes.map((v,i)=>btn('lang:'+i,big?languages[i]:v,'',`aria-label="${languages[i]}" aria-pressed="${i===(running()?g.lang:lang)}"`)).join('')}</div>`
+}
+function brand(){
+ return `<div class="brandline"><div class="brand">Radios Novikov<small>game master</small></div><div class="langs">${btn('reset','Reset','','aria-pressed="false"')}${btn('script','Guió','','aria-pressed="true"')}</div></div>`
+}
+function home(){
+ return `<div class="home">${brand()}<section class="hero">${$('#radio').innerHTML}<div><small id="today">${date(Date.now())}</small><h1>Nova partida</h1><p>${ic('time')}120 min <span>·</span> 10 escenes</p></div></section>
+ <div class="setup"><div class="row"><h2>${ic('users')} Jugadors</h2><div class="stepper">${btn('less',ic('minus'),'','aria-label="Menys jugadors" '+(count<=1?'disabled':''))}<b>${count}</b>${btn('more',ic('plus'),'','aria-label="Més jugadors"')}</div></div>
+ <hr><h2>${ic('globe')} Idioma de la partida</h2>${languagesBar(true)}</div>
+ ${btn('begin',ic('play')+'Comença la partida','primary full start')}
+ <div class="links">${btn('stats',ic('bar')+'Temps per escena'+ic('right'))}${btn('archive',ic('history')+'Historial de partides <small>'+db.history.length+'</small>'+ic('right'))}</div></div>`
+}
+
+
+function nameSlot(box){
+ let idx=box?g.runner:g.speaker,name=g.names[idx]||''
+ return `<div class="nameSlot" id="slot${box?7:1}"><label>${ic('users')}${box?'Qui surt a buscar la caixa?':'Qui parla pel walkie?'}</label><div class="row"><input aria-label="${box?'Nom de qui surt':'Nom de qui parla'}" data-person="${box?'runner':'speaker'}" maxlength="38" autocomplete="off" placeholder="Escriu el nom" value="${esc(name)}">${btn('players',ic('users')+' Grup','soft')}</div><small>${name?'Desat · '+esc(name):'Es desa automàticament'}</small></div>`
+}
+const hintlist=n=>visible.filter(x=>x.type==='PISTA'&&x.n===n)
+function hint(x){
+ const ev=g.hints.find(v=>v.k===x.k)
+ return `<details data-hint="${x.k}" class="hint ${ev?'used':''}"><summary>${ic(ev?'check':'bulb')}<span>${ev?'Donada · '+hour(ev.t)+' · '+codes[ev.lang]:'Pista'} <b>${esc(x.title)}</b><small>${esc(x.when)}</small></span>${ic('down')}</summary><div class="phrase">${line(x)}</div>${btn('hint:'+x.k,(ev?'Desfés la marca':ic('check')+'Marca com a donada'),'gold')}</details>`
+}
+function token(x){
+ if(impacts[x.k])return impactCard(x)
+ const k=x.k,d=g.done[k],isOpt=optional(x),danger=x.type==='IMPACTE'||[4023,5020].includes(k),type=!!actions[k],intro=k>1003&&k<1009?x.title:k===1026?date(g.start):k===6003?'Mentre investiguen el local':k===4010?'Augmenten les interferències':k===9004?g.count+(g.count===1?' jugador':' jugadors'):type?(danger?'Impacte':x.type==='ACCIÓ'?'Joc':'GM'):x.when
+ const m=local(g.start),f=freqs[m.year]?.[Number(m.month)-1]
+ let more=k===3016?`<strong class="hz">${m.month}/${m.year} · ${f?fmt(f/10)+' MHz':'Consulta l’annex SFT'}</strong>`:''
+ return `<button type="button" class="part ${type?'gm':''} ${danger?'danger':''} ${d?'done':''} ${isOpt?'opt':''}" data-key="${k}" data-act="tick:${k}" aria-pressed="${!!d}"><span class="square">${d?ic('check'):type?ic('bolt'):''}</span><span class="words">${intro||isOpt?`<small>${isOpt?(x.when?.startsWith('Si ')?'':'Opcional · '):''}${esc(intro)}</small>`:''}<span class="phrase">${line(x)}</span>${more}</span></button>`
+}
+function content(n){
+ let a=''
+ for(const x of visible.filter(x=>x.n===n)){
+  if(headings[x.k])a+=`<h3>${headings[x.k]}</h3>`
+  if(x.k===1019)a+='<p class="note">Tria la rèplica segons el que sàpiguen. Afegeix la desaparició només si pregunten.</p>'
+  if(x.k===6019)a+='<p class="note">Si algú no vol o no pot passar pel conducte, obre aquesta via per a tot el grup.</p>'
+  if(x.k===9009)a+='<div class="ready"><b>Prepara l’impacte final durant el viatge</b><span>Entra a la màquina per preparar l’espectre. Quan el grup hagi sortit i la màquina sigui tancada, espera que recullin la clau abans d’aparèixer.</span></div>'
+  a+=x.type==='PISTA'?hint(x):token(x)
+  if([1012,7018].includes(x.k))a+=nameSlot(x.n===7)
+  
+  if(x.k===9005)a+='<p id="trip" class="note"></p>'
+ }
+ return a
+}
+function progress(n){let a=needed(n);return [a.filter(x=>g.done[x.k]).length,a.length]}
+function index(){
+ return each(n=>{let [d,l]=progress(n);return btn('goto:'+n,`<span class="number">${d===l?ic('check'):pad(n)}</span><span>${titles[n]}<small>${plan[n]} min · ${d}/${l} fets</small></span>`,g.n===n?'scene selected':'scene')})
+}
+function live(){
+ let n=g.n,[d,l]=progress(n),name=g.names[g.speaker]||'',h=hintlist(n).length
+ return `<div class="layout"><aside>${brand()}<div class="asideh">Escenes ${btn('stats',ic('bar')+' Temps')}</div>${index()}</aside>
+ <main><div class="sticky"><div class="row session">
+ ${btn('timing',`<span><b id="elapsed"></b><small>Inici ${hour(g.start)}</small></span>`,'watch')}
+ ${btn('players',`${ic('users')}<span>${g.count}${name?' · '+esc(name):' jug.'}</span>`,'team')}
+ ${languagesBar()}${btn('menu',ic('more'),'more','aria-label="Opcions de partida"')}</div>
+ <div class="row scenehead">${n>1?btn('goto:'+(n-1),ic('right'),'prevScene','aria-label="Torna a l’escena '+(n-1)+'"'):''}${btn('index',`<span><small>Escena ${pad(n)} ${ic('down')}</small>${titles[n]}</span>`,'choose')}${cueList(n).length?btn('cue',ic('bolt'),'jumpCue','aria-label="Ves a l’impacte" title="Ves a l’impacte"'):''}${btn('focus',`<span id="completed">${d}/${l}</span>${ic('focus')}`,'progress','aria-label="Ves al primer pas pendent"')}</div>
+ <div class="track"><div style="width:${100*d/l}%"></div></div>
+ ${btn('timing',`<span>Escena <b id="spent"></b> / ${plan[n]} min</span><span id="left"></span>`,'pacing')}
+${paceBar()}
+ </div><div class="sequence">${content(n)}</div>
+ ${btn('next',n===10?'Acaba la partida':'Continua a l’escena '+(n+1)+' '+ic('right'),'primary full after')}
+ <div class="dock">${btn('index',ic('list')+'Escenes')}${h?btn('hints',ic('bulb')+'Pistes','amber'):''}${btn('info',ic('book')+'Fitxa GM')}${btn('log',ic('history')+'Registre '+g.hints.length)}${btn('next',ic(n===10?'check':'right')+(n===10?'Acaba':'Escena '+(n+1)),'go')}</div></main></div>`
+}
+function tickClock(){
+ const t=Date.now(),set=(q,v)=>{for(const e of $$(q))e.textContent=v}
+ if(!running()){if($('#today'))set('#today',date(t));return}
+ let t0=t-g.start,n=g.n,sp=elapsed(g,n,t),remaining=limit-t0,margin=cumulative(n)*min-t0
+ refreshPace(t)
+ set('#elapsed',dur(t0,true));set('#spent',dur(sp));set('#left',(remaining>=0?'Queden ':'Temps extra ')+dur(remaining,true))
+ set('#trip',!g.done[9005]?'Viatge de 3 minuts. Marca l’inici per veure el temps.':g.done[9016]?'Viatge finalitzat':'Viatge · '+dur(t-g.done[9005].t)+' / 03:00')
+ set('#paceText',margin===0?'És l’hora prevista per acabar l’escena.':margin>0?'Queden '+dur(margin)+' per al final previst de l’escena.':'Heu superat el final previst de l’escena en '+dur(margin)+'.')
+ set('#globalTime',dur(t0,true));set('#inScene',dur(sp))
+ $('#spent')?.classList.toggle('late',sp>plan[n]*min);$('#left')?.classList.toggle('late',remaining<0)
+}
+function paint(){
+ root.innerHTML=!g?home():g.end?`<div class="home">${brand()}<h1>Partida acabada</h1>${summary(g)}${btn('new','Nova partida','primary full')}${btn('archive','Historial','soft full')}</div>`:live()
+ tickClock()
+}
+function restore(){
+ if(!running())return
+ let first=$('.part:not(.done,.opt)')
+ if(first){first.scrollIntoView({block:'start'});if(first=== $('.part'))scrollTo(0,0)}
+ else $('.after')?.scrollIntoView({block:'center'})
+}
+function update(k){
+ const shift=k?document.querySelector(`[data-key="${k}"]`)?.getBoundingClientRect().top:null, y=scrollY
+ let opened=$$('.sequence details[open]').map(e=>e.dataset.hint)
+ paint()
+ for(const id of opened){let d=$(`.sequence [data-hint="${id}"]`);if(d)d.open=true}
+ if(shift!=null)scrollBy(0,$(`[data-key="${k}"]`).getBoundingClientRect().top-shift)
+ else scrollTo(0,y)
+}
+function show(id,title,html,keep=false){
+ const y=keep?modal.scrollTop:0,expanded=keep?[...modal.querySelectorAll('details[open]')].map(e=>e.dataset.hint):[]
+ screen=id
+ modal.innerHTML=`<div class="modalhead row"><h2 id="modalName">${title}</h2>${btn('close',ic('close'),'more','aria-label="Tanca"')}</div><div class="inside">${html}</div>`
+ expanded.forEach(id=>{let el=modal.querySelector(`[data-hint="${id}"]`);if(el)el.open=true})
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=y;tickClock()
+}
+function statistics(){
+ show('stats','Temps per escena',`<p>Objectius orientatius per a 120 minuts. Toca una escena per veure’n les estadístiques en minuts.</p><div class="metric top"><span>Escena</span><span>Mitjana</span><span>Pla</span><span>${running()?'Real':'Acum.'}</span></div>${each(n=>{
+ const [a,b,c,d,e]=stats[n],v=running()&&g.visits.some(x=>x.n===n)
+ return `<details class="stat"><summary class="metric"><span>${ic('down')} ${pad(n)}</span><span>${fmt(a)}</span><span>${plan[n]}</span><span>${running()?v?dur(elapsed(g,n)):'—':cumulative(n)}</span></summary><p>${titles[n]}<br>Mediana ${fmt(b)} · Mín. ${fmt(c)} · Màx. ${fmt(d)}<br>Desviació típica ${fmt(e)}<br>Final previst a ${running()?hour(g.start+cumulative(n)*min):cumulative(n)+' min de joc'}</p></details>`})}<div class="metric"><b>Total</b><span>108,9</span><span>120</span><span>${running()?dur(Date.now()-g.start):'120'}</span></div><p class="note">Les mitjanes sumen 108,9 min. El pla reparteix els 11,1 min de marge i reserva 3 min per al viatge de l’escena 9. El rellotge continua després dels 120 min.</p>`)
+}
+function players(){
+ let options=g.names.map((a,i)=>`<option value="${i}">${i+1} · ${esc(a)||'Sense nom'}</option>`)
+ show('players',`${g.count} ${g.count===1?'jugador':'jugadors'}`,`<form id="roster"><label>Qui parla pel walkie?<select name="speaker">${options.join('')}</select></label>${g.n>=7||g.runner!=null?`<label>Qui surt a buscar la caixa?<select name="runner"><option value="">Encara no s’ha triat</option>${options.join('')}</select></label>`:''}<p class="note">Apunta els noms a mesura que els vagis sabent.</p>${g.names.map((v,i)=>`<label class="row">${pad(i+1)}<input name="p${i}" value="${esc(v)}" placeholder="Nom" maxlength="38" autocomplete="off"></label>`).join('')}<button class="primary full">Desa el grup</button></form>`)
+ const form=$('#roster');form.elements.speaker.value=g.speaker;if(form.elements.runner)form.elements.runner.value=g.runner??''
+}
+function log(){
+ show('log','Registre de pistes',`<p>${hintCount(g.hints.length)} ${g.hints.length===1?'donada':'donades'} · Inici ${hour(g.start)}</p>${g.hints.length?logRows(g,true):'<p class="note">Obrir una pista només en mostra el text. Quan la diguis, toca «Marca com a donada».</p>'}${btn('export','Desa el registre CSV','soft full')}`,screen==='log'&&modal.open)
+}
+function logRows(s,undo=false){
+ return s.hints.map(e=>`<div class="event"><small>${hour(e.t,true)} · +${dur(e.t-s.start)} · ${codes[e.lang]}</small><b>Escena ${by[e.k].n} · ${esc(by[e.k].title)}</b><p>${esc(by[e.k].when)}</p>${undo?btn('hint:'+e.k,'Desfés la marca','link'):''}</div>`).join('')
+}
+function summary(s){
+ return `<p>${date(s.start)} · ${hour(s.start)} – ${hour(s.end)}<br>${s.count} ${s.count===1?'jugador':'jugadors'} · ${languages[s.lang]}</p><div class="pairs"><div><small>Durada</small><b>${dur(s.end-s.start,true)}</b></div><div><small>Pistes donades</small><b>${s.hints.length}</b></div></div>${each(n=>s.visits.some(v=>v.n===n)?`<div class="row result"><span>${pad(n)} · ${titles[n]}</span><b>${dur(elapsed(s,n))}</b></div>`:'')}${logRows(s)}${btn('export','Desa el registre CSV','soft full')}`
+}
+function csv(s){
+ const output=[['Data','Inici','Final','Jugadors','Idioma','Tipus','Escena','Durada escena (s)','Objectiu (min)','Hora','ID','Tema','Condició','Segons des de l’inici']]
+ const base=[date(s.start),hour(s.start,true),s.end?hour(s.end,true):'',s.count]
+ for(let n=1;n<=10;n++)if(s.visits.some(v=>v.n===n))output.push([...base,codes[s.lang],'Escena',n,Math.floor(elapsed(s,n)/1000),plan[n],hour(s.visits.find(v=>v.n===n).t,true),'',titles[n],'',Math.floor((s.visits.find(v=>v.n===n).t-s.start)/1000)])
+ for(const e of s.hints){const x=by[e.k];output.push([...base,codes[e.lang],'Pista',x.n,'','',hour(e.t,true),x.id,x.title,x.when,Math.floor((e.t-s.start)/1000)])}
+ const url=URL.createObjectURL(new Blob(['\ufeff'+output.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
+ const a=document.createElement('a');a.href=url;a.download='Novikov_'+date(s.start).replaceAll('/','-')+'_'+hour(s.start).replace(':','')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+
+
+function hints(keep=false){show('hints','Pistes · Escena '+g.n,languagesBar(true)+hintlist(g.n).map(hint).join(''),keep)}
+function replenish(){
+ show('replenish','Reposició · Escena 9',`<p>Les cinc tasques del guió durant el viatge.</p>`+[9009,9010,9011,9012,9013].map(k=>running()?token(by[k]):`<p>${actions[k]}</p>`).join('')+btn('script','Torna al guió','primary full'),true)
+}
+function tick(k){
+ if(!running())return
+ if(g.done[k])delete g.done[k]
+ else{
+  if(k===1019||k===1020)delete g.done[k===1019?1020:1019]
+  g.done[k]={t:Date.now(),lang:g.lang}
+ }
+ persist()
+ if(modal.open&&screen==='replenish'){replenish();return}
+ update(k)
+ if(g.done[k]){
+  const el=$('[data-key="'+k+'"]'), edge=$('.sticky').getBoundingClientRect().bottom
+  const delta=el.getBoundingClientRect().top-edge
+  if(delta>92)scrollBy(0,delta-8)
+ }
+ if(g.done[k]&&[1012,7018].includes(k)){
+ const area=$('#slot'+g.n);if(area.getBoundingClientRect().bottom>innerHeight-90)area.scrollIntoView({block:'center'})
+ }
+}
+function endAsk(){show('end','Acabar la partida?',`<p>Es desaran els temps i les pistes d’aquesta partida a l’historial del navegador, sense noms.</p>${btn('finish','Acaba i desa','primary full')}${btn('close','Continua jugant','soft full')}`)}
+function info(){
+ let ref=refs[g.n],all=rows.filter(x=>x.n===g.n)
+ show('info','Fitxa GM · '+pad(g.n),`<h3>${titles[g.n]}</h3><p>${esc(ref[4]).replaceAll('[NOM]',esc(g.names[g.runner])||'[NOM]')}</p>${all.filter(x=>x.mode==='Consulta').map(x=>`<details class="ref"><summary>${esc(x.title)}${ic('down')}</summary><p>${esc(x.body)}</p></details>`).join('')}<details class="ref"><summary>Accions i instruccions completes ${ic('down')}</summary>${all.filter(x=>!TX[x.id]&&x.mode!=='Consulta').map(x=>`<p><b>${esc(x.title)}</b><br>${esc(x.body)}</p>`).join('')}</details><a target="_blank" rel="noopener" href="${esc(ref[6])}">Storyboard · pàg. ${esc(ref[5])}</a><a href="https://docs.google.com/spreadsheets/d/1sAVXO_X1WdN2MLxqBMKhbY_DomIqoOexGLxUDpdzhrA/edit?gid=142432418#gid=142432418" target="_blank" rel="noopener">Full del guió</a>`)
+}
+function archive(){show('archive','Historial de partides',`<p class="note">En aquest navegador · Sense noms</p>`+(db.history.length?db.history.map((s,i)=>btn('view:'+i,`<div>${date(s.start)} · ${hour(s.start)}<small>${s.count} ${s.count===1?'jugador':'jugadors'} · ${dur(s.end-s.start)} · ${hintCount(s.hints.length)}</small></div>${ic('right')}`,'entry')).join(''):'<p>Encara no has acabat cap partida.</p>'))}
+function menu(){show('menu','Partida en curs',`<p>${date(g.start)} · ${hour(g.start)} – ${hour(g.start+limit)}</p><div class="links">${btn('players',ic('users')+'Grup i noms')}${btn('timing',ic('time')+'Temps de partida')}${btn('stats',ic('bar')+'Temps per escena')}${btn('reset',ic('list')+'Reset')}${btn('archive',ic('history')+'Historial de partides')}${btn('export','Exporta el registre CSV')}</div>${btn('end','Acaba la partida','soft full stop')}`)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-act]')
+ if(!b)return
+ const [a,id]=b.dataset.act.split(':'),k=+id
+ switch(a){
+ case 'close':modal.close();break
+ case 'less':case 'more':count=Math.max(1,count+(a==='more'?1:-1));paint();break
+ case 'lang':
+ if(running()){g.lang=k;persist();update();if(modal.open&&screen==='hints')hints(true)}
+ else{lang=k;paint()}break
+ case 'begin':begin();break
+ case 'tick':tick(k);break
+ case 'hint':{
+ let i=g.hints.findIndex(x=>x.k===k)
+ if(i>=0)g.hints.splice(i,1)
+ else g.hints.push({k,t:Date.now(),lang:g.lang})
+ persist();update()
+ if(modal.open){if(screen==='log')log();else hints(true)}
+ break}
+ case 'menu':menu();break
+ case 'players':players();break
+ case 'log':log();break
+ case 'timing':timing();break
+ case 'stats':statistics();break
+ case 'info':info();break
+ case 'index':show('index','Escenes',index()+btn('stats','Temps per escena','soft full'));break
+ case 'goto':change(k);break
+ case 'cue':findCue();break
+ case 'next':next();break
+ case 'focus':modal.close();restore();break
+ case 'hints':hints();break
+ case 'end':endAsk();break
+ case 'finish':finish();break
+ case 'new':count=g.count;lang=g.lang;g=null;persist();paint();scrollTo(0,0);break
+ case 'archive':archive();break
+ case 'view':detail=db.history[k];show('view','Resum de partida',summary(detail));break
+ case 'export':csv(modal.open&&screen==='view'?detail:g);break
+ case 'reset':modal.close();location.href='index.html';break
+ case 'replenish':replenish();break
+ case 'script':if(modal.open)modal.close();break
+ }
+})
+document.addEventListener('input',e=>{
+ const el=e.target,role=el.dataset.person
+ if(el.form?.id==='roster'&&el.name.startsWith('p')){
+ const i=+el.name.slice(1)
+ for(let sel of el.form.querySelectorAll('select'))sel.querySelector(`option[value="${i}"]`).textContent=(i+1)+' · '+(el.value||'Sense nom')
+ }
+ if(!role)return
+ if(g[role]==null){
+ const free=g.names.findIndex(v=>!v.trim())
+ if(free===-1){el.value='';players();return}
+ g[role]=free
+ }
+ if(role==='runner'&&g.runner===g.speaker&&el.value!==g.names[g.runner]){
+ const free=g.names.findIndex(v=>!v.trim())
+ if(free===-1){el.value=g.names[g.runner];players();return}
+ g.runner=free
+ }
+ g.names[g[role]]=el.value
+ persist()
+ el.closest('.nameSlot').querySelector('small').textContent=el.value?'Desat · '+el.value:'Es desa automàticament'
+ $('.team span').textContent=g.count+(g.names[g.speaker]?' · '+g.names[g.speaker]:' jug.')
+ for(const el of $$('.part[data-key]')){let x=by[el.dataset.key];if(x.body.includes('[NOM]'))el.querySelector('.phrase').innerHTML=line(x)}
+})
+document.addEventListener('change',e=>{
+ if(e.target.dataset.person==='runner'&&g.runner!=null){
+ const old=g.runner,i=g.names.findIndex((v,i)=>i!==old&&v.trim()&&v.trim().toLowerCase()===g.names[old].trim().toLowerCase())
+ if(i>=0){g.names[old]='';g.runner=i;persist()}
+ }
+})
+modal.addEventListener('submit',e=>{
+ e.preventDefault();const f=new FormData(e.target)
+ g.names=g.names.map((_,i)=>f.get('p'+i).trim());g.speaker=+f.get('speaker')
+ if(f.has('runner'))g.runner=f.get('runner')===''?null:+f.get('runner')
+ persist();modal.close();update()
+})
+modal.addEventListener('click',e=>{if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)modal.close()}})
+
+let DATA,TX,titles,stats,plan,freqs,actions,headings,impacts,rows,by,refs,visible,optional,needed,cumulative,each
+
+function initGuio(payload){
+ DATA={Passos:payload.passos,Escenes:payload.escenes}
+ TX=payload.tx
+ titles=payload.titles
+ stats=payload.stats
+ plan=payload.plan
+ freqs=payload.freqs
+ actions=payload.actions
+ headings=payload.headings
+ impacts=payload.impacts
+ rows=DATA.Passos.slice(1).map(([id,n,order,type,title,when,body,mode,block])=>({id,n,k:n*1000+order/10,type,title,when,body,mode,block}))
+ by=Object.fromEntries(rows.map(x=>[x.k,x]))
+ refs=DATA.Escenes
+ cumulative=n=>plan.slice(0,n+1).reduce((a,b)=>a+b)
+ each=cb=>titles.map((v,i)=>i?cb(i):'').join('')
+ visible=rows.filter(x=>TX[x.id]||actions[x.k])
+ optional=x=>x.mode==='Variant'||x.k===7023
+ needed=n=>visible.filter(x=>x.n===n&&x.type!=='PISTA'&&!optional(x))
+ paint()
+ setInterval(tickClock,1000)
+ if(running())document.fonts.ready.then(restore)
+}
+
+function hideLoader(){
+ const el=$('#loadingScreen')
+ if(el)setTimeout(()=>el.classList.add('hidden'),180)
+}
+
+function loadGuio(){
+ fetch('guio.json?v='+Date.now())
+  .then(res=>{if(!res.ok)throw new Error('HTTP '+res.status);return res.json()})
+  .then(payload=>{
+   if(!payload||!Array.isArray(payload.passos)||!payload.tx)throw new Error('Format invàlid')
+   try{localStorage.setItem(guioCacheKey,JSON.stringify(payload))}catch(e){}
+   initGuio(payload)
+   hideLoader()
+  })
+  .catch(err=>{
+   console.warn('Could not load guio.json:',err)
+   let cached=null
+   try{const raw=localStorage.getItem(guioCacheKey);if(raw)cached=JSON.parse(raw)}catch(e){}
+   if(cached&&Array.isArray(cached.passos)&&cached.tx){
+    $('#loadError').classList.add('visible')
+    initGuio(cached)
+   }else{
+    root.innerHTML='<div class="load-fail"><h2>No s’ha pogut carregar guio.json</h2><p>Comprova que l’app estigui oberta des d’un servidor HTTP i torna-ho a provar.</p><a class="primary" href="index.html" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin:0">Torna a Reset</a></div>'
+   }
+   hideLoader()
+  })
+}
+
+loadGuio()
+
+</script>
+</body>
+</html>
