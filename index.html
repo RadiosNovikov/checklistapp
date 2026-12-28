@@ -38,7 +38,7 @@
     z-index: 0; pointer-events: none;
   }
   button { font-family: inherit; color: inherit; -webkit-appearance: none; appearance: none; }
-  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* LOADING */
   .loading-screen {
@@ -90,8 +90,58 @@
   .header-counter.visible { display: block; }
   .header-counter .hc-done { color: var(--accent); }
 
+  /* APP SWITCHER (Home only) */
+  .app-switcher {
+    display: flex; align-items: center; flex-shrink: 0;
+    background: #141422; border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px; padding: 4px; gap: 2px;
+  }
+  .app-switcher.hidden { display: none; }
+  .app-switcher a, .app-switcher span {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 32px; padding: 4px 12px; border-radius: 10px;
+    font-size: 13px; font-weight: 700; text-decoration: none;
+    color: #b9bbcc; transition: background 0.2s, color 0.2s;
+  }
+  .app-switcher .active {
+    background: var(--accent); color: #08241f;
+  }
+  .app-switcher a:active { background: rgba(255,255,255,0.08); }
+
   .view { display: none; position: relative; z-index: 1; }
   .view.active { display: block; }
+
+  /* HOME — GUIO BANNER */
+  .guio-banner {
+    display: flex; align-items: center; gap: 14px; width: 100%;
+    padding: 16px 18px; margin-bottom: 14px;
+    background: linear-gradient(125deg, #113335, #1b2435 65%, var(--surface));
+    border: 1px solid #1d5654; border-radius: 20px;
+    color: inherit; text-decoration: none;
+    transition: transform 0.2s cubic-bezier(.4,0,.2,1), border-color 0.2s;
+    animation: fadeInUp 0.3s ease both;
+  }
+  .guio-banner:active { transform: scale(0.98); }
+  .guio-banner.live { border-color: rgba(0,229,160,0.45); }
+  .guio-banner-icon { font-size: 32px; line-height: 1; flex-shrink: 0; }
+  .guio-banner-text { flex: 1; min-width: 0; }
+  .guio-banner-title { font-size: 19px; font-weight: 800; letter-spacing: -0.4px; }
+  .guio-banner-sub {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 13px; color: #c7cfdf; margin-top: 2px;
+    font-family: 'Space Mono', monospace;
+  }
+  .guio-banner.live .guio-banner-sub { color: var(--accent); font-weight: 700; }
+  .live-dot {
+    width: 8px; height: 8px; border-radius: 99px; flex-shrink: 0;
+    background: var(--accent); box-shadow: 0 0 10px var(--accent);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+  .guio-banner-arrow { color: var(--accent); font-size: 24px; flex-shrink: 0; }
 
   /* HOME — MODE CARDS */
   .home { padding: 18px 16px calc(32px + env(safe-area-inset-bottom, 0px)); }
@@ -285,12 +335,24 @@
     <div class="header-main" id="headerMain">Radios Novikov</div>
     <div class="header-sub" id="headerSub">game master</div>
   </div>
+  <nav class="app-switcher" id="appSwitcher" aria-label="Secció">
+    <span class="active" aria-current="page">Reset</span>
+    <a href="guio.html">Guió</a>
+  </nav>
   <div class="header-counter" id="headerCounter"></div>
 </div>
 
 <!-- HOME: mode selector -->
 <div class="view home" id="homeView">
   <div class="error-banner" id="errorBanner">No s'ha pogut carregar tasks.json. Fent servir l'última versió guardada.</div>
+  <a class="guio-banner" id="guioBanner" href="guio.html">
+    <span class="guio-banner-icon">🎙️</span>
+    <span class="guio-banner-text">
+      <span class="guio-banner-title">Guió de partida</span>
+      <span class="guio-banner-sub" id="guioBannerSub">120 min · 10 escenes</span>
+    </span>
+    <span class="guio-banner-arrow" aria-hidden="true">›</span>
+  </a>
   <div class="mode-grid" id="modeGrid"></div>
   <div id="maintenanceSection">
     <div class="group-label">Manteniment</div>
@@ -351,6 +413,7 @@ var route = { mode: null, room: null, level: 0 };
 
 function $(id) { return document.getElementById(id); }
 function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function pad2(n) { return String(n).padStart(2, '0'); }
 
 // ---------- State ----------
 function saveChecks() { try { localStorage.setItem('rn_checks_v3', JSON.stringify(checkState)); } catch(e) {} }
@@ -378,6 +441,26 @@ function nextPendingRoom(m, current) {
     if (!roomComplete(m, r)) return r;
   }
   return null;
+}
+
+function updateGuioBanner() {
+  var banner = $('guioBanner'), sub = $('guioBannerSub');
+  if (!banner || !sub) return;
+  var current = null;
+  try {
+    var raw = localStorage.getItem('radios-novikov.2');
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.current && !parsed.current.end) current = parsed.current;
+    }
+  } catch(e) {}
+  if (current) {
+    banner.classList.add('live');
+    sub.innerHTML = '<span class="live-dot" aria-hidden="true"></span>En curs · Escena ' + pad2(current.n);
+  } else {
+    banner.classList.remove('live');
+    sub.textContent = '120 min · 10 escenes';
+  }
 }
 
 // ---------- Loading ----------
@@ -427,6 +510,10 @@ function replaceWith(hash) { history.replaceState(null, '', '#' + hash); render(
 function goUp() { history.back(); }
 function goHome() { if (route.level > 0) history.go(-route.level); else render(); }
 window.addEventListener('popstate', render);
+window.addEventListener('storage', function(e) {
+  if (e.key === 'radios-novikov.2') updateGuioBanner();
+});
+window.addEventListener('pageshow', updateGuioBanner);
 
 // Opened directly on a deep link (e.g. after a reload): rebuild the history so "back" stays in the app
 function rebuildHistory() {
@@ -441,6 +528,7 @@ function render() {
   route = parseRoute();
   ['homeView', 'roomsView', 'taskView'].forEach(function(id) { $(id).classList.remove('active'); });
   $('backBtn').classList.toggle('visible', route.level > 0);
+  $('appSwitcher').classList.toggle('hidden', route.level > 0);
   if (!route.mode) renderHome();
   else if (route.room) renderTasks();
   else renderRooms();
@@ -471,6 +559,7 @@ function renderHome() {
   setHeader('', 'Radios Novikov', 'game master');
   $('headerCounter').classList.remove('visible');
   $('bottomBar').classList.remove('visible');
+  updateGuioBanner();
   var main = $('modeGrid'), maint = $('maintenanceGrid');
   main.innerHTML = ''; maint.innerHTML = '';
   modes.forEach(function(m) {
