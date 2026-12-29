@@ -2286,35 +2286,57 @@
       ],
     };
 
-    const IMPACT_CONTROLS = {
-      4023: { rows: [{ id: 'm_e4_mirall', label: 'Mirall Pressed' }], readout: 'timerE4Rec' },
-      5020: {
-        rows: [
-          { id: 'm_e5_llumf', label: '1. Llum Fons · mín. 10 s', readout: 'timerE5' },
-          { id: 'm_e5_bo', label: '2. Black Out (1/3 · A)' },
-          { id: 'm_e5_flash', label: '3. Flash (2/3 · A)' },
-          { id: 'm_e5_aire', label: '4. Ducha Aire (3/3 · A)' },
-        ],
-        mysteryNote: true,
-      },
-      7024: {
-        rows: [
-          { id: 'm_e7_imp_fin', label: 'Impacte - Final (C)' },
-          { id: 'm_e7_post', label: 'Post Impacte' },
-        ],
-      },
-      8019: { rows: [{ id: 'm_e8_zonaa', label: 'Impacte Zona A' }] },
-      10018: {
-        telemetry: 'e10',
-        rows: [
-          { id: 'm_e10_claus', label: 'Tirar Claus' },
-          { id: 'm_e10_pistons', label: 'Obrir Pistons (C)' },
-          { id: 'm_e10_final', label: 'Final (D)' },
-          { id: 'm_e10_err_x', label: 'Error · X: confirmar' },
-          { id: 'm_e10_err_o', label: 'Error · O: llençar claus' },
-        ],
-      },
-    };
+const AFTER = {
+  1022: [{ type: 'gm', id: 'm_e1_tvgroc', label: 'Engegeu el tv groc..' }],
+  1024: [{ type: 'gm', id: 'm_e1_millor', label: 'Molt millor....' }],
+  1029: [{ type: 'gm', id: 'm_e1_tv', label: 'TV' }],
+  1042: [{ type: 'gm', id: 'm_e1_caixa', label: 'Caixa Enregistradora', note: 'Allibera clau i targeta de sortida.' }],
+  1046: [{ type: 'player', id: 'm_e1_porta', label: 'Obren Porta Botiga' }],
+  2011: [{ type: 'player', id: 'm_e2_obrend', label: 'Obren Despatx', rightAction: { label: 'Pista Lector', icon: '🔔', path: '/e2/pista_lector' } }],
+  5013: [{ type: 'gm', id: 'm_e5_sortiu', label: 'Sortiu…' }],
+  5022: [
+    { type: 'prep', id: 'm_e5_portat', label: 'Porta Tras + Tlf Penjat' },
+    { type: 'prep', id: 'm_e5_retirar', label: 'Retirar Clau extractor' },
+  ],
+  6003: [{ type: 'player', id: 'm_e6_llum', label: 'Llum Despenjada' }],
+  6005: [{ type: 'player', id: 'm_e6_tarjeta', label: 'Troben Tarjeta Hab', rightAction: { label: 'Knock Knock', icon: '👻', path: '/e6/knock_knock' } }],
+  6007: [{ type: 'player', id: 'm_e6_obren', label: 'Obren Habitació', rightAction: { label: 'Apagar Llum Hab.', icon: '👻', path: '/e6/apagar_llum_hab' } }],
+  6012: [{ type: 'gm', id: 'm_e6_trucada', label: 'Trucada', rightAction: { label: 'Penjar Telèfon', icon: '📵', path: '/e6/penjar_telefon' } }],
+  6017: [{ type: 'player', id: 'm_e6_uv', label: 'Bombeta UV', warn: 'Només poden solucionar-ho ells.' }],
+  6021: [{ type: 'gm', id: 'm_e6_bloq', label: 'Bloqueig Porta Hab (A)', note: 'EM Hab ON/OFF inicia escena 7.' }],
+  7022: [{ type: 'gm', id: 'm_e7_imp_ini', label: 'Impacte Inici (A)' }],
+  7023: [{ type: 'gm', id: 'm_e7_reclam', label: '👻 Reclam Despatx (B)' }],
+  7036: [
+    { type: 'player', id: 'm_e7_gas', label: 'Solve Gas', telemetry: 'gas', rightAction: { label: 'Pista Gasos', icon: '🔔', path: '/e7/pista_gasos' } },
+    { type: 'gm', id: 'm_e7_gate', label: 'Open Gate', note: 'Esperar que tots siguin davant gate.' },
+  ],
+  8010: [
+    { type: 'player', id: 'm_e8_knock', label: 'Knock TV', note: 'Només després de U235 Open.' },
+    { type: 'gm', id: 'm_e8_calaix', label: 'Stop Calaix', note: 'Para el cicle i el deixa obert.', rightAction: { label: 'Control Calaix', icon: '⏻', path: '/e8/control_calaix' } },
+  ],
+  8018: [{ type: 'player', id: 'm_e8_vial', label: 'Obtindre Vial Rellotge' }],
+  8019: [
+    { type: 'player', id: 'm_e8_posar', label: 'Posar Càrrega' },
+    { type: 'player', id: 'm_e8_anim', label: 'Animació Càrrega' },
+  ],
+  8021: [
+    { type: 'player', id: 'm_e8_comp', label: 'Tancar Comporta' },
+    { type: 'player', id: 'm_e8_trans', label: 'Transfer Energy · Passat!' },
+  ],
+  9005: [
+    { type: 'gm', id: 'm_e9_reixa', label: 'Tancar Reixa (D)', note: 'Inicia el viatge (03:00).', readout: 'timerE9', rightAction: { label: 'Forçar Inici', icon: '⏻', path: '/e9/forcar_inici' } },
+    { type: 'prep', id: 'm_e9_clima', label: 'Parar Clima', note: 'Evita escampar fum quan surten màquina.' },
+  ],
+  9013: [
+    { type: 'player', id: 'm_e9_arreglada', label: 'Sala Arreglada', note: 'Pots obrir porta amb botó D.' },
+    { type: 'player', id: 'm_e9_tarj', label: 'Tarjetero penjat, plom tret' },
+  ],
+  10003: [
+    { type: 'player', id: 'm_e10_surten', label: 'Surten de la TM', note: 'Video > 200 s → 10 min · < 200 s → 5 min' },
+    { type: 'player', id: 'm_e10_bit', label: 'Back in Time', note: 'Video < 90 s: discurs abans; sinó durant.' },
+    { type: 'prep', id: 'm_e10_clima', label: 'Posar Clima', note: 'Quan ja han sortit.' },
+  ],
+};
 
     // ---------- PACING ----------
     function paceAt(t) {
@@ -2678,29 +2700,29 @@
       });
     }
 
-    function renderTimelineHtml() {
-      const n = g.n;
-      const out = [];
-      const top = SCENE_TOP[n];
-      if (top) {
-        out.push(`<h3 class="sec-heading first">${esc(top.heading)}</h3>`);
-        top.items.forEach(it => out.push(renderMaxCard(it)));
-      }
-      for (const row of visible.filter(x => x.n === n)) {
-        const k = row.k;
-        if (headings[k]) out.push(`<h3 class="sec-heading ${!out.length ? 'first' : ''}">${esc(headings[k])}</h3>`);
-        if (k === 1019) out.push(`<p class="helper-note">Tria la rèplica segons el que sàpiguen. Afegeix la desaparició només si pregunten.</p>`);
-        if (k === 6019) out.push(`<p class="helper-note">Si algú no pot passar pel conducte, obre aquesta via per a tot el grup.</p>`);
-        if (k === 9009) out.push(`<div class="ready-box"><b>Prepara l’impacte final durant el viatge</b>Entra a la màquina per preparar l’espectre. Quan surtin i sigui tancada, espera que recullin la clau abans d’aparèixer.</div>`);
-        if (BEFORE[k]) BEFORE[k].forEach(it => out.push(renderMaxCard(it)));
-        out.push(renderScriptRow(row));
-        if (k === 1012) out.push(renderNameSlot(false));
-        if (k === 7018) out.push(renderNameSlot(true));
-        if (k === 9005) out.push(`<p class="helper-note mono" id="tripNote"></p>`);
-        if (AFTER[k]) AFTER[k].forEach(it => out.push(renderMaxCard(it)));
-      }
-      return out.join('');
-    }
+function renderTimelineHtml() {
+  const n = g.n;
+  const out = [];
+  const top = SCENE_TOP[n];
+  if (top) {
+    out.push(`<h3 class="sec-heading first">${esc(top.heading)}</h3>`);
+    top.items.forEach(it => out.push(renderMaxCard(it)));
+  }
+  for (const row of visible.filter(x => x.n === n)) {
+    const k = row.k;
+    if (headings[k]) out.push(`<h3 class="sec-heading ${!out.length ? 'first' : ''}">${esc(headings[k])}</h3>`);
+    if (k === 1019) out.push(`<p class="helper-note">Tria la rèplica segons el que sàpiguen. Afegeix la desaparició només si pregunten.</p>`);
+    if (k === 6025) out.push(`<p class="helper-note">Si algú no pot passar pel conducte, obre aquesta via per a tot el grup.</p>`);
+    if (k === 9009) out.push(`<div class="ready-box"><b>Prepara l’impacte final durant el viatge</b>Entra a la màquina per preparar l’espectre. Quan surtin i sigui tancada, espera que recullin la clau abans d’aparèixer.</div>`);
+    if (BEFORE[k]) BEFORE[k].forEach(it => out.push(renderMaxCard(it)));
+    out.push(renderScriptRow(row));
+    if (k === 1012) out.push(renderNameSlot(false));
+    if (k === 7018) out.push(renderNameSlot(true));
+    if (k === 9005) out.push(`<p class="helper-note mono" id="tripNote"></p>`);
+    if (AFTER[k]) AFTER[k].forEach(it => out.push(renderMaxCard(it)));
+  }
+  return out.join('');
+}
 
     function renderLive() {
       const n = g.n;
