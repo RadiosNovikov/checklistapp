@@ -2249,9 +2249,9 @@
       6003: [{ type: 'player', id: 'm_e6_llum', label: 'Llum Despenjada' }],
       6005: [{ type: 'player', id: 'm_e6_tarjeta', label: 'Troben Tarjeta Hab', rightAction: { label: 'Knock Knock', icon: '👻', path: '/e6/knock_knock' } }],
       6007: [{ type: 'player', id: 'm_e6_obren', label: 'Obren Habitació', rightAction: { label: 'Apagar Llum Hab.', icon: '👻', path: '/e6/apagar_llum_hab' } }],
-      6009: [{ type: 'player', id: 'm_e6_uv', label: 'Bombeta UV', warn: 'Només poden solucionar-ho ells.' }],
-      6011: [{ type: 'gm', id: 'm_e6_trucada', label: 'Trucada', rightAction: { label: 'Penjar Telèfon', icon: '📵', path: '/e6/penjar_telefon' } }],
-      6015: [{ type: 'gm', id: 'm_e6_bloq', label: 'Bloqueig Porta Hab (A)', note: 'EM Hab ON/OFF inicia escena 7.' }],
+      6012: [{ type: 'gm', id: 'm_e6_trucada', label: 'Trucada', rightAction: { label: 'Penjar Telèfon', icon: '📵', path: '/e6/penjar_telefon' } }],
+      6017: [{ type: 'player', id: 'm_e6_uv', label: 'Bombeta UV', warn: 'Només poden solucionar-ho ells.' }],
+      6021: [{ type: 'gm', id: 'm_e6_bloq', label: 'Bloqueig Porta Hab (A)', note: 'EM Hab ON/OFF inicia escena 7.' }],
       7022: [{ type: 'gm', id: 'm_e7_imp_ini', label: 'Impacte Inici (A)' }],
       7023: [{ type: 'gm', id: 'm_e7_reclam', label: '👻 Reclam Despatx (B)' }],
       7036: [
@@ -2286,57 +2286,35 @@
       ],
     };
 
-const AFTER = {
-  1022: [{ type: 'gm', id: 'm_e1_tvgroc', label: 'Engegeu el tv groc..' }],
-  1024: [{ type: 'gm', id: 'm_e1_millor', label: 'Molt millor....' }],
-  1029: [{ type: 'gm', id: 'm_e1_tv', label: 'TV' }],
-  1042: [{ type: 'gm', id: 'm_e1_caixa', label: 'Caixa Enregistradora', note: 'Allibera clau i targeta de sortida.' }],
-  1046: [{ type: 'player', id: 'm_e1_porta', label: 'Obren Porta Botiga' }],
-  2011: [{ type: 'player', id: 'm_e2_obrend', label: 'Obren Despatx', rightAction: { label: 'Pista Lector', icon: '🔔', path: '/e2/pista_lector' } }],
-  5013: [{ type: 'gm', id: 'm_e5_sortiu', label: 'Sortiu…' }],
-  5022: [
-    { type: 'prep', id: 'm_e5_portat', label: 'Porta Tras + Tlf Penjat' },
-    { type: 'prep', id: 'm_e5_retirar', label: 'Retirar Clau extractor' },
-  ],
-  6003: [{ type: 'player', id: 'm_e6_llum', label: 'Llum Despenjada' }],
-  6005: [{ type: 'player', id: 'm_e6_tarjeta', label: 'Troben Tarjeta Hab', rightAction: { label: 'Knock Knock', icon: '👻', path: '/e6/knock_knock' } }],
-  6007: [{ type: 'player', id: 'm_e6_obren', label: 'Obren Habitació', rightAction: { label: 'Apagar Llum Hab.', icon: '👻', path: '/e6/apagar_llum_hab' } }],
-  6012: [{ type: 'gm', id: 'm_e6_trucada', label: 'Trucada', rightAction: { label: 'Penjar Telèfon', icon: '📵', path: '/e6/penjar_telefon' } }],
-  6017: [{ type: 'player', id: 'm_e6_uv', label: 'Bombeta UV', warn: 'Només poden solucionar-ho ells.' }],
-  6021: [{ type: 'gm', id: 'm_e6_bloq', label: 'Bloqueig Porta Hab (A)', note: 'EM Hab ON/OFF inicia escena 7.' }],
-  7022: [{ type: 'gm', id: 'm_e7_imp_ini', label: 'Impacte Inici (A)' }],
-  7023: [{ type: 'gm', id: 'm_e7_reclam', label: '👻 Reclam Despatx (B)' }],
-  7036: [
-    { type: 'player', id: 'm_e7_gas', label: 'Solve Gas', telemetry: 'gas', rightAction: { label: 'Pista Gasos', icon: '🔔', path: '/e7/pista_gasos' } },
-    { type: 'gm', id: 'm_e7_gate', label: 'Open Gate', note: 'Esperar que tots siguin davant gate.' },
-  ],
-  8010: [
-    { type: 'player', id: 'm_e8_knock', label: 'Knock TV', note: 'Només després de U235 Open.' },
-    { type: 'gm', id: 'm_e8_calaix', label: 'Stop Calaix', note: 'Para el cicle i el deixa obert.', rightAction: { label: 'Control Calaix', icon: '⏻', path: '/e8/control_calaix' } },
-  ],
-  8018: [{ type: 'player', id: 'm_e8_vial', label: 'Obtindre Vial Rellotge' }],
-  8019: [
-    { type: 'player', id: 'm_e8_posar', label: 'Posar Càrrega' },
-    { type: 'player', id: 'm_e8_anim', label: 'Animació Càrrega' },
-  ],
-  8021: [
-    { type: 'player', id: 'm_e8_comp', label: 'Tancar Comporta' },
-    { type: 'player', id: 'm_e8_trans', label: 'Transfer Energy · Passat!' },
-  ],
-  9005: [
-    { type: 'gm', id: 'm_e9_reixa', label: 'Tancar Reixa (D)', note: 'Inicia el viatge (03:00).', readout: 'timerE9', rightAction: { label: 'Forçar Inici', icon: '⏻', path: '/e9/forcar_inici' } },
-    { type: 'prep', id: 'm_e9_clima', label: 'Parar Clima', note: 'Evita escampar fum quan surten màquina.' },
-  ],
-  9013: [
-    { type: 'player', id: 'm_e9_arreglada', label: 'Sala Arreglada', note: 'Pots obrir porta amb botó D.' },
-    { type: 'player', id: 'm_e9_tarj', label: 'Tarjetero penjat, plom tret' },
-  ],
-  10003: [
-    { type: 'player', id: 'm_e10_surten', label: 'Surten de la TM', note: 'Video > 200 s → 10 min · < 200 s → 5 min' },
-    { type: 'player', id: 'm_e10_bit', label: 'Back in Time', note: 'Video < 90 s: discurs abans; sinó durant.' },
-    { type: 'prep', id: 'm_e10_clima', label: 'Posar Clima', note: 'Quan ja han sortit.' },
-  ],
-};
+    const IMPACT_CONTROLS = {
+      4023: { rows: [{ id: 'm_e4_mirall', label: 'Mirall Pressed' }], readout: 'timerE4Rec' },
+      5020: {
+        rows: [
+          { id: 'm_e5_llumf', label: '1. Llum Fons · mín. 10 s', readout: 'timerE5' },
+          { id: 'm_e5_bo', label: '2. Black Out (1/3 · A)' },
+          { id: 'm_e5_flash', label: '3. Flash (2/3 · A)' },
+          { id: 'm_e5_aire', label: '4. Ducha Aire (3/3 · A)' },
+        ],
+        mysteryNote: true,
+      },
+      7024: {
+        rows: [
+          { id: 'm_e7_imp_fin', label: 'Impacte - Final (C)' },
+          { id: 'm_e7_post', label: 'Post Impacte' },
+        ],
+      },
+      8019: { rows: [{ id: 'm_e8_zonaa', label: 'Impacte Zona A' }] },
+      10018: {
+        telemetry: 'e10',
+        rows: [
+          { id: 'm_e10_claus', label: 'Tirar Claus' },
+          { id: 'm_e10_pistons', label: 'Obrir Pistons (C)' },
+          { id: 'm_e10_final', label: 'Final (D)' },
+          { id: 'm_e10_err_x', label: 'Error · X: confirmar' },
+          { id: 'm_e10_err_o', label: 'Error · O: llençar claus' },
+        ],
+      },
+    };
 
     // ---------- PACING ----------
     function paceAt(t) {
@@ -2700,29 +2678,29 @@ const AFTER = {
       });
     }
 
-function renderTimelineHtml() {
-  const n = g.n;
-  const out = [];
-  const top = SCENE_TOP[n];
-  if (top) {
-    out.push(`<h3 class="sec-heading first">${esc(top.heading)}</h3>`);
-    top.items.forEach(it => out.push(renderMaxCard(it)));
-  }
-  for (const row of visible.filter(x => x.n === n)) {
-    const k = row.k;
-    if (headings[k]) out.push(`<h3 class="sec-heading ${!out.length ? 'first' : ''}">${esc(headings[k])}</h3>`);
-    if (k === 1019) out.push(`<p class="helper-note">Tria la rèplica segons el que sàpiguen. Afegeix la desaparició només si pregunten.</p>`);
-    if (k === 6025) out.push(`<p class="helper-note">Si algú no pot passar pel conducte, obre aquesta via per a tot el grup.</p>`);
-    if (k === 9009) out.push(`<div class="ready-box"><b>Prepara l’impacte final durant el viatge</b>Entra a la màquina per preparar l’espectre. Quan surtin i sigui tancada, espera que recullin la clau abans d’aparèixer.</div>`);
-    if (BEFORE[k]) BEFORE[k].forEach(it => out.push(renderMaxCard(it)));
-    out.push(renderScriptRow(row));
-    if (k === 1012) out.push(renderNameSlot(false));
-    if (k === 7018) out.push(renderNameSlot(true));
-    if (k === 9005) out.push(`<p class="helper-note mono" id="tripNote"></p>`);
-    if (AFTER[k]) AFTER[k].forEach(it => out.push(renderMaxCard(it)));
-  }
-  return out.join('');
-}
+    function renderTimelineHtml() {
+      const n = g.n;
+      const out = [];
+      const top = SCENE_TOP[n];
+      if (top) {
+        out.push(`<h3 class="sec-heading first">${esc(top.heading)}</h3>`);
+        top.items.forEach(it => out.push(renderMaxCard(it)));
+      }
+      for (const row of visible.filter(x => x.n === n)) {
+        const k = row.k;
+        if (headings[k]) out.push(`<h3 class="sec-heading ${!out.length ? 'first' : ''}">${esc(headings[k])}</h3>`);
+        if (k === 1019) out.push(`<p class="helper-note">Tria la rèplica segons el que sàpiguen. Afegeix la desaparició només si pregunten.</p>`);
+        if (k === 6025) out.push(`<p class="helper-note">Si algú no pot passar pel conducte, obre aquesta via per a tot el grup.</p>`);
+        if (k === 9009) out.push(`<div class="ready-box"><b>Prepara l’impacte final durant el viatge</b>Entra a la màquina per preparar l’espectre. Quan surtin i sigui tancada, espera que recullin la clau abans d’aparèixer.</div>`);
+        if (BEFORE[k]) BEFORE[k].forEach(it => out.push(renderMaxCard(it)));
+        out.push(renderScriptRow(row));
+        if (k === 1012) out.push(renderNameSlot(false));
+        if (k === 7018) out.push(renderNameSlot(true));
+        if (k === 9005) out.push(`<p class="helper-note mono" id="tripNote"></p>`);
+        if (AFTER[k]) AFTER[k].forEach(it => out.push(renderMaxCard(it)));
+      }
+      return out.join('');
+    }
 
     function renderLive() {
       const n = g.n;
@@ -2963,12 +2941,15 @@ function renderTimelineHtml() {
     }
 
     function logRowsHtml(s, undo = false) {
-      return s.hints.map(e => `<div class="event-card">
+      return s.hints.map(e => {
+        const x = by[e.k] || { n: '?', title: 'Pista', when: '' };
+        return `<div class="event-card">
     <small class="mono muted">${hourStr(e.t, true)} · +${dur(e.t - s.start)} · ${codes[e.lang]}</small>
-    <b>Escena ${by[e.k].n} · ${esc(by[e.k].title)}</b>
-    <div class="muted" style="font-size:12px">${esc(by[e.k].when)}</div>
+    <b>Escena ${x.n} · ${esc(x.title)}</b>
+    <div class="muted" style="font-size:12px">${esc(x.when)}</div>
     ${undo ? `<button type="button" class="chip" style="margin-top:8px" data-act="hint:${e.k}">Desfés la marca</button>` : ''}
-  </div>`).join('');
+  </div>`;
+      }).join('');
     }
 
     function openLogModal() {
@@ -2998,7 +2979,7 @@ function renderTimelineHtml() {
         if (v) output.push([...base, codes[s.lang], 'Escena', n, Math.floor(elapsed(s, n) / 1000), plan[n], hourStr(v.t, true), '', titles[n], '', Math.floor((v.t - s.start) / 1000)]);
       }
       for (const e of s.hints) {
-        const x = by[e.k];
+        const x = by[e.k] || { n: '?', id: '', title: 'Pista', when: '' };
         output.push([...base, codes[e.lang], 'Pista', x.n, '', '', hourStr(e.t, true), x.id, x.title, x.when, Math.floor((e.t - s.start) / 1000)]);
       }
       const url = URL.createObjectURL(new Blob(['\ufeff' + output.map(r => r.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
@@ -3027,7 +3008,8 @@ function renderTimelineHtml() {
     function openArchiveModal() {
       showModal('archive', 'Historial de partides',
         db.history.length
-          ? db.history.map((s, i) => `<button type="button" class="entry-btn" data-act="view:${i}"><div><b>${dateStr(s.start)} · ${hourStr(s.start)}</b><small>${s.count} ${s.count === 1 ? 'jugador' : 'jugadors'} · ${dur(s.end - s.start)} · ${hintCount(s.hints.length)}</small></div>${ic('right')}</button>`).join('')
+          ? db.history.map((s, i) => `<button type="button" class="entry-btn" data-act="view:${i}"><div><b>${dateStr(s.start)} · ${hourStr(s.start)}</b><small>${s.count} ${s.count === 1 ? 'jugador' : 'jugadors'} · ${dur(s.end - s.start)} · ${hintCount(s.hints.length)}</small></div>${ic('right')}</button>`).join('') +
+          `<button type="button" class="btn-soft btn-danger" style="margin-top:6px" data-act="clear-history-ask">Esborra tot l’historial</button>`
           : '<p class="muted" style="font-size:14px">Encara no has acabat cap partida.</p>'
       );
     }
@@ -3288,7 +3270,41 @@ function renderTimelineHtml() {
         case 'info': openInfoModal(); break;
         case 'log': openLogModal(); break;
         case 'archive': openArchiveModal(); break;
-        case 'view': detail = db.history[k]; showModal('view', 'Resum de partida', summaryHtml(detail)); break;
+        case 'view':
+          if (!db.history[k]) { openArchiveModal(); break; }
+          detail = db.history[k];
+          showModal('view', 'Resum de partida', summaryHtml(detail) +
+            `<button type="button" class="btn-soft" data-act="archive">‹ Torna a l’historial</button>` +
+            `<button type="button" class="btn-soft btn-danger" data-act="del-game-ask:${k}">Esborra aquesta partida</button>`);
+          break;
+        case 'del-game-ask':
+          showModal('del-game', 'Esborrar aquesta partida?',
+            `<p class="muted" style="font-size:14px">Aquesta acció eliminarà permanentment la partida de l’historial del navegador.</p>` +
+            `<button type="button" class="btn-soft btn-danger" data-act="del-game:${k}">Sí, esborra-la</button>` +
+            `<button type="button" class="btn-soft" data-act="view:${k}">Cancel·lar</button>`);
+          break;
+        case 'del-game':
+          if (k >= 0 && k < db.history.length) {
+            db.history.splice(k, 1);
+            persist();
+            paint(true);
+            showToast('Partida esborrada');
+          }
+          openArchiveModal();
+          break;
+        case 'clear-history-ask':
+          showModal('clear-history', 'Esborrar tot l’historial?',
+            `<p class="muted" style="font-size:14px">S’eliminaran permanentment ${db.history.length === 1 ? 'la partida guardada' : `les ${db.history.length} partides guardades`}.</p>` +
+            `<button type="button" class="btn-soft btn-danger" data-act="clear-history">Sí, esborra-ho tot</button>` +
+            `<button type="button" class="btn-soft" data-act="archive">Cancel·lar</button>`);
+          break;
+        case 'clear-history':
+          db.history = [];
+          persist();
+          paint(true);
+          showToast('Historial esborrat');
+          openArchiveModal();
+          break;
         case 'export': exportCsv(modal.open && screen === 'view' ? detail : g); break;
         case 'end': showModal('end', 'Acabar la partida?', `<p class="muted" style="font-size:14px">Es desaran els temps i les pistes a l’historial del navegador, sense noms.</p><button type="button" class="btn-primary" data-act="finish">Acaba i desa</button><button type="button" class="btn-soft" data-act="close">Continua jugant</button>`); break;
         case 'tick': {
