@@ -1,961 +1,2391 @@
 <!DOCTYPE html>
 <html lang="ca">
+
 <head>
-<meta charset="utf-8">
-<title>Radios Novikov · Guió de partida</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0b0b13">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    color-scheme: dark;
-    --bg: #0b0b13;
-    --card: #1d1d30;
-    --card-2: #24243a;
-    --content: #141422;
-    --line: #303047;
-    --fg: #f6f5ff;
-    --muted: #a9aac1;
-    --mint: #0ee1ad;
-    --mint-ink: #051f19;
-    --amber: #ffd079;
-    --danger: #ff6b89;
-    --purple: #a78bfa;
-    --mono: 'Space Mono', ui-monospace, Menlo, Consolas, monospace;
-    --sans: 'Outfit', system-ui, -apple-system, sans-serif;
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    color: var(--fg);
-    font: 16px/1.48 var(--sans);
-    background: radial-gradient(ellipse at 12% 10%, #0b1c20, transparent 56%) fixed, var(--bg);
-    min-height: 100dvh;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-  }
-  button, input, select { font: inherit; color: inherit; }
-  button, summary { cursor: pointer; touch-action: manipulation; }
-  button {
-    border: none;
-    background: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-weight: 700;
-    padding: 0;
-  }
-  button:disabled { opacity: 0.4; cursor: default; }
-  button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible {
-    outline: 2px solid var(--mint);
-    outline-offset: 2px;
-  }
-  a { color: var(--mint); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  h1, h2, h3, p { margin: 0; }
-  .mono { font-family: var(--mono); }
-  .tabular { font-variant-numeric: tabular-nums; }
-  .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .muted { color: var(--muted); }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  <meta charset="utf-8">
+  <title>Radios Novikov · Guió de partida</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0b0b13">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0b13;
+      --card: #1d1d30;
+      --card-2: #24243a;
+      --content: #141422;
+      --line: #303047;
+      --fg: #f6f5ff;
+      --muted: #a9aac1;
+      --mint: #0ee1ad;
+      --mint-ink: #051f19;
+      --cyan: #38bdf8;
+      --cyan-ink: #05202e;
+      --amber: #ffd079;
+      --amber-ink: #2b1f0b;
+      --danger: #ff6b89;
+      --purple: #a78bfa;
+      --mono: 'Space Mono', ui-monospace, Menlo, Consolas, monospace;
+      --sans: 'Outfit', system-ui, -apple-system, sans-serif;
+    }
 
-  svg.ic { width: 20px; height: 20px; flex-shrink: 0; vertical-align: middle; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-  /* Loading & notices */
-  .loading-screen {
-    position: fixed; inset: 0; z-index: 500;
-    background: var(--bg);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
-    transition: opacity 0.25s ease;
-  }
-  .loading-screen.hidden { opacity: 0; pointer-events: none; }
-  .spinner {
-    width: 32px; height: 32px;
-    border: 3px solid rgba(255,255,255,0.1);
-    border-top-color: var(--mint);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .loading-text { font: 13px var(--mono); color: var(--muted); }
-  #warning {
-    background: var(--amber); color: #312100;
-    padding: 8px 16px; font-size: 13px; font-weight: 600; text-align: center;
-  }
-  .error-banner {
-    display: none; max-width: 560px; margin: 12px auto 0;
-    padding: 12px 16px; border-radius: 14px;
-    background: rgba(255,107,137,0.12); border: 1px solid rgba(255,107,137,0.35);
-    color: var(--danger); font-size: 13px; text-align: center;
-  }
-  .error-banner.visible { display: block; }
-  .load-fail {
-    max-width: 440px; margin: 16vh auto; padding: 28px 22px;
-    background: var(--card); border: 1px solid var(--line); border-radius: 22px; text-align: center;
-  }
-  .load-fail p { color: var(--muted); margin: 10px 0 18px; font-size: 14px; }
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
 
-  /* Brand & shared switcher */
-  .brandline {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    margin-bottom: 22px;
-  }
-  .brand { font-weight: 800; font-size: 20px; letter-spacing: -0.03em; line-height: 1.15; }
-  .brand small { display: block; font: 400 11px var(--mono); letter-spacing: 0.08em; color: var(--muted); margin-top: 2px; }
-  .seg {
-    display: flex; background: var(--content); border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 14px; padding: 4px; gap: 2px;
-  }
-  .seg button, .seg a {
-    min-height: 36px; padding: 4px 14px; border-radius: 10px;
-    font-size: 13px; font-weight: 700; color: var(--muted);
-    display: inline-flex; align-items: center; justify-content: center;
-    text-decoration: none; flex: 1;
-  }
-  .seg [aria-pressed="true"], .seg .active { background: var(--mint); color: var(--mint-ink); }
-  .seg.wide { width: 100%; margin-top: 10px; }
-  .seg.wide button { min-height: 44px; font-size: 14px; }
+    body {
+      color: var(--fg);
+      font: 16px/1.48 var(--sans);
+      background: radial-gradient(ellipse at 12% 10%, #0b1c20, transparent 56%) fixed, var(--bg);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  /* Buttons & chips */
-  .btn-primary {
-    width: 100%; min-height: 54px; border-radius: 16px; padding: 12px 18px;
-    background: var(--mint); color: var(--mint-ink); font-size: 16px; font-weight: 800;
-    transition: transform 0.12s ease, opacity 0.15s ease;
-  }
-  .btn-primary:active { transform: scale(0.985); }
-  .btn-soft {
-    width: 100%; min-height: 50px; border-radius: 16px; padding: 10px 16px;
-    background: var(--card); border: 1px solid var(--line); color: var(--fg);
-    font-size: 14px; font-weight: 700;
-  }
-  .btn-soft:active { background: var(--card-2); transform: scale(0.985); }
-  .btn-danger { color: var(--danger); border-color: rgba(255,107,137,0.35); background: rgba(255,107,137,0.08); }
-  .btn-amber { background: var(--amber); color: #2b1f0b; }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+    }
 
-  .chip {
-    min-height: 38px; padding: 6px 12px; border-radius: 12px;
-    background: var(--content); border: 1px solid var(--line); color: var(--fg);
-    font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
-  }
-  .chip:active { transform: scale(0.97); }
-  .chip.big { min-height: 48px; padding: 8px 16px; border-radius: 15px; font-size: 14px; }
-  .chip.ok { background: rgba(14,225,173,0.14); border-color: rgba(14,225,173,0.45); color: var(--mint); }
-  .chip.warn { background: rgba(255,208,121,0.14); border-color: rgba(255,208,121,0.45); color: var(--amber); }
-  .chip.err { background: rgba(255,107,137,0.14); border-color: rgba(255,107,137,0.45); color: var(--danger); }
-  .chip.active { background: rgba(14,225,173,0.18); border-color: var(--mint); color: var(--mint); }
+    button,
+    summary {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
 
-  /* HOME screen */
-  .home {
-    max-width: 560px; margin: 0 auto;
-    padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(40px + env(safe-area-inset-bottom, 0px));
-  }
-  .hero {
-    background: linear-gradient(125deg, #113335, #1b2435 62%, var(--card));
-    border: 1px solid #1d5654; border-radius: 24px;
-    padding: 30px 22px; position: relative; overflow: hidden; isolation: isolate;
-  }
-  .hero .radio { width: 46%; height: 100%; position: absolute; right: -2%; top: 0; z-index: -1; }
-  .hero small { display: block; font: 700 14px var(--mono); color: var(--mint); }
-  .hero h1 { margin-top: 10px; font-size: clamp(24px, 6.5vw, 34px); letter-spacing: -0.03em; line-height: 1.15; }
-  .hero p { margin-top: 8px; color: #c7cfdf; font-size: 14px; display: flex; align-items: center; gap: 7px; }
-  .hero p svg.ic { width: 17px; height: 17px; }
+    button {
+      border: none;
+      background: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      padding: 0;
+    }
 
-  .setup-card {
-    margin: 16px 0; background: var(--card); border: 1px solid var(--line);
-    border-radius: 22px; padding: 20px;
-  }
-  .setup-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .setup-card h2 { font-size: 16px; display: flex; align-items: center; gap: 8px; }
-  .setup-card h2 svg.ic { color: var(--mint); width: 19px; height: 19px; }
-  .setup-card hr { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 18px 0; }
-  .stepper {
-    display: flex; align-items: center; gap: 2px;
-    background: var(--content); border: 1px solid var(--line); border-radius: 14px; padding: 3px;
-  }
-  .stepper button { width: 42px; height: 40px; border-radius: 10px; }
-  .stepper button:active { background: rgba(255,255,255,0.08); }
-  .stepper b { min-width: 28px; text-align: center; font: 800 18px var(--mono); }
-  .btn-start { min-height: 60px; font-size: 17px; margin-top: 6px; }
-  .links { margin-top: 16px; }
-  .links button {
-    width: 100%; min-height: 56px; justify-content: flex-start; gap: 12px;
-    border-bottom: 1px solid rgba(255,255,255,0.08); padding: 10px 4px;
-    font-size: 15px; font-weight: 500; text-align: left;
-  }
-  .links button svg.ic { color: var(--muted); }
-  .links button svg.ic:last-child { margin-left: auto; width: 17px; }
-  .links small { color: var(--mint); font: 700 13px var(--mono); }
+    button:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
 
-  /* LIVE layout */
-  .layout { max-width: 1060px; margin: 0 auto; padding: 0 14px; }
-  aside.sidebar { display: none; }
-  .main-col {
-    max-width: 620px; width: 100%; margin: 0 auto;
-    padding-bottom: max(36px, env(safe-area-inset-bottom, 0px));
-  }
-  @media (min-width: 960px) {
+    button:focus-visible,
+    summary:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--mint);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: var(--mint);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    .mono {
+      font-family: var(--mono);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .truncate {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    svg.ic {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    /* Loading & notices */
+    .loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: opacity 0.25s ease;
+    }
+
+    .loading-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      border-top-color: var(--mint);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loading-text {
+      font: 13px var(--mono);
+      color: var(--muted);
+    }
+
+    #warning {
+      background: var(--amber);
+      color: #312100;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .error-banner {
+      display: none;
+      max-width: 560px;
+      margin: 12px auto 0;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255, 107, 137, 0.12);
+      border: 1px solid rgba(255, 107, 137, 0.35);
+      color: var(--danger);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .error-banner.visible {
+      display: block;
+    }
+
+    .load-fail {
+      max-width: 440px;
+      margin: 16vh auto;
+      padding: 28px 22px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      text-align: center;
+    }
+
+    .load-fail p {
+      color: var(--muted);
+      margin: 10px 0 18px;
+      font-size: 14px;
+    }
+
+    /* Brand & shared switcher */
+    .brandline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .brand small {
+      display: block;
+      font: 400 11px var(--mono);
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .seg {
+      display: flex;
+      background: var(--content);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 4px;
+      gap: 2px;
+    }
+
+    .seg button {
+      min-height: 36px;
+      padding: 4px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .seg [aria-pressed="true"] {
+      background: var(--mint);
+      color: var(--mint-ink);
+    }
+
+    .seg.wide {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .seg.wide button {
+      min-height: 44px;
+      font-size: 14px;
+    }
+
+    /* Buttons & chips */
+    .btn-primary {
+      width: 100%;
+      min-height: 54px;
+      border-radius: 16px;
+      padding: 12px 18px;
+      background: var(--mint);
+      color: var(--mint-ink);
+      font-size: 16px;
+      font-weight: 800;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-soft {
+      width: 100%;
+      min-height: 50px;
+      border-radius: 16px;
+      padding: 10px 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--fg);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn-soft:active {
+      background: var(--card-2);
+      transform: scale(0.985);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: rgba(255, 107, 137, 0.35);
+      background: rgba(255, 107, 137, 0.08);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: var(--amber-ink);
+    }
+
+    .chip {
+      min-height: 34px;
+      padding: 5px 11px;
+      border-radius: 11px;
+      background: var(--content);
+      border: 1px solid var(--line);
+      color: var(--fg);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip.big {
+      min-height: 44px;
+      padding: 7px 14px;
+      border-radius: 13px;
+      font-size: 13px;
+    }
+
+    .chip.ok {
+      background: rgba(14, 225, 173, 0.14);
+      border-color: rgba(14, 225, 173, 0.45);
+      color: var(--mint);
+    }
+
+    .chip.warn {
+      background: rgba(255, 208, 121, 0.14);
+      border-color: rgba(255, 208, 121, 0.45);
+      color: var(--amber);
+    }
+
+    .chip.err {
+      background: rgba(255, 107, 137, 0.14);
+      border-color: rgba(255, 107, 137, 0.45);
+      color: var(--danger);
+    }
+
+    .chip.active {
+      background: rgba(14, 225, 173, 0.18);
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+
+    /* HOME screen */
+    .home {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(40px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .hero {
+      background: linear-gradient(125deg, #113335, #1b2435 62%, var(--card));
+      border: 1px solid #1d5654;
+      border-radius: 24px;
+      padding: 30px 22px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero .radio {
+      width: 46%;
+      height: 100%;
+      position: absolute;
+      right: -2%;
+      top: 0;
+      z-index: -1;
+    }
+
+    .hero small {
+      display: block;
+      font: 700 14px var(--mono);
+      color: var(--mint);
+    }
+
+    .hero h1 {
+      margin-top: 10px;
+      font-size: clamp(24px, 6.5vw, 34px);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin-top: 8px;
+      color: #c7cfdf;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero p svg.ic {
+      width: 17px;
+      height: 17px;
+    }
+
+    .setup-card {
+      margin: 16px 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .setup-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .setup-card h2 {
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .setup-card h2 svg.ic {
+      color: var(--mint);
+      width: 19px;
+      height: 19px;
+    }
+
+    .setup-card hr {
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin: 18px 0;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--content);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 3px;
+    }
+
+    .stepper button {
+      width: 42px;
+      height: 40px;
+      border-radius: 10px;
+    }
+
+    .stepper b {
+      min-width: 28px;
+      text-align: center;
+      font: 800 18px var(--mono);
+    }
+
+    .btn-start {
+      min-height: 60px;
+      font-size: 17px;
+      margin-top: 6px;
+    }
+
+    .links {
+      margin-top: 16px;
+    }
+
+    .links button {
+      width: 100%;
+      min-height: 56px;
+      justify-content: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 4px;
+      font-size: 15px;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .links button svg.ic {
+      color: var(--muted);
+    }
+
+    .links button svg.ic:last-child {
+      margin-left: auto;
+      width: 17px;
+    }
+
+    .links small {
+      color: var(--mint);
+      font: 700 13px var(--mono);
+    }
+
+    /* LIVE layout */
     .layout {
-      display: grid; grid-template-columns: 270px minmax(0, 1fr);
-      gap: 44px; padding: 0 24px;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 14px;
     }
+
     aside.sidebar {
-      display: block; position: sticky; top: 0; align-self: start;
-      max-height: 100dvh; overflow-y: auto; scrollbar-width: thin;
-      padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(24px + env(safe-area-inset-bottom, 0px)) 0;
-      border-right: 1px solid rgba(255,255,255,0.07);
+      display: none;
     }
-  }
-  .aside-head {
-    display: flex; align-items: center; justify-content: space-between;
-    font: 700 12px var(--mono); text-transform: uppercase; letter-spacing: 0.08em;
-    color: var(--muted); margin: 0 4px 10px;
-  }
-  .aside-head button { color: var(--mint); font: 600 13px var(--sans); text-transform: none; letter-spacing: 0; gap: 5px; }
-  .scene-item {
-    width: 100%; min-height: 54px; padding: 10px 12px; border-radius: 15px;
-    border: 1px solid transparent; justify-content: flex-start; gap: 12px;
-    text-align: left; font-weight: 500; margin-bottom: 4px;
-  }
-  .scene-item:hover { background: rgba(255,255,255,0.03); }
-  .scene-item.selected { background: var(--card); border-color: var(--mint); font-weight: 700; }
-  .scene-num { width: 24px; font: 700 12px var(--mono); color: var(--muted); flex-shrink: 0; text-align: center; }
-  .scene-item.selected .scene-num, .scene-num.done { color: var(--mint); }
-  .scene-item-text { min-width: 0; flex: 1; }
-  .scene-item-title { display: block; font-size: 14px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .scene-item-meta { display: block; font: 400 12px var(--mono); color: var(--muted); margin-top: 2px; }
 
-  /* SLIM STICKY TOP BAR (no bottom dock!) */
-  .topbar {
-    position: sticky; top: 0; z-index: 20;
-    background: rgba(11,11,19,0.92);
-    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    padding-top: env(safe-area-inset-top, 0px);
-    margin: 0 -14px; padding-left: 14px; padding-right: 14px;
-  }
-  @media (min-width: 960px) { .topbar { margin: 0; padding-left: 0; padding-right: 0; } }
-  .topbar-inner {
-    height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  }
-  .scene-trigger {
-    flex: 1; min-width: 0; justify-content: flex-start; gap: 8px;
-    padding: 6px 8px 6px 0; text-align: left;
-  }
-  .scene-badge {
-    font: 700 12px var(--mono); padding: 4px 8px; border-radius: 9px;
-    background: rgba(14,225,173,0.16); border: 1px solid rgba(14,225,173,0.45);
-    color: var(--mint); flex-shrink: 0;
-  }
-  .scene-title-top { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
-  .caret { color: var(--muted); font-size: 12px; flex-shrink: 0; }
-  .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-  .clock-pill {
-    height: 40px; padding: 0 12px; border-radius: 12px;
-    background: var(--content); border: 1px solid var(--line);
-    font: 700 13px var(--mono); gap: 8px;
-  }
-  .pace-dot { width: 9px; height: 9px; border-radius: 99px; background: var(--mint); flex-shrink: 0; }
-  .pace-dot[data-level="golden"] { background: var(--amber); }
-  .pace-dot[data-level="red"] { background: var(--danger); }
-  .icon-pill {
-    height: 40px; width: 40px; border-radius: 12px;
-    background: var(--content); border: 1px solid var(--line); font-size: 17px;
-  }
-  .progress-hairline {
-    height: 3px; background: var(--content); border-radius: 99px; overflow: hidden;
-  }
-  .progress-hairline > div {
-    height: 100%; background: var(--mint); transition: width 0.3s ease;
-  }
+    .main-col {
+      max-width: 620px;
+      width: 100%;
+      margin: 0 auto;
+      padding-bottom: max(56px, env(safe-area-inset-bottom, 0px));
+    }
 
-  .tip-strip {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 12px 4px 6px; font-size: 12px; color: var(--muted);
-  }
-  .tip-strip b { color: var(--fg); }
+    @media (min-width: 960px) {
+      .layout {
+        display: grid;
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 44px;
+        padding: 0 24px;
+      }
 
-  /* Timeline */
-  .timeline { display: flex; flex-direction: column; gap: 11px; padding-top: 4px; }
-  .sec-heading {
-    font: 700 12px var(--mono); text-transform: uppercase; letter-spacing: 0.08em;
-    color: var(--muted); padding: 14px 4px 0;
-  }
-  .sec-heading.first { padding-top: 4px; }
-  .helper-note { font-size: 13px; color: var(--muted); padding: 0 4px; line-height: 1.4; }
+      aside.sidebar {
+        display: block;
+        position: sticky;
+        top: 0;
+        align-self: start;
+        max-height: 100dvh;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(24px + env(safe-area-inset-bottom, 0px)) 0;
+        border-right: 1px solid rgba(255, 255, 255, 0.07);
+      }
+    }
 
-  /* Cards */
-  .card-script, .card-prep {
-    width: 100%; border-radius: 18px; padding: 16px;
-    background: var(--card); border: 1px solid var(--line);
-    display: flex; align-items: flex-start; gap: 14px; text-align: left;
-    font-weight: 400; justify-content: flex-start;
-  }
-  .card-script:active, .card-prep:active { transform: scale(0.99); }
-  .card-script.opt { border-style: dashed; border-color: rgba(14,225,173,0.42); }
-  .card-script.act { background: rgba(14,225,173,0.07); border-color: rgba(14,225,173,0.3); }
-  .card-prep { background: rgba(167,139,250,0.09); border-color: rgba(167,139,250,0.34); }
-  .card-done {
-    background: rgba(14,225,173,0.08); border: 1px solid rgba(14,225,173,0.3);
-    border-radius: 18px;
-  }
-  .card-script.done, .card-prep.done {
-    padding: 12px 16px; align-items: center;
-    background: rgba(14,225,173,0.08); border-color: rgba(14,225,173,0.3);
-  }
+    .aside-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 700 12px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 4px 10px;
+    }
 
-  .check-box {
-    width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
-    background: var(--content); border: 1.5px solid #4c4d69;
-    display: grid; place-items: center; font: 700 14px var(--mono); color: var(--fg);
-  }
-  .check-box.mint { border-color: var(--mint); color: var(--mint); }
-  .check-box.amber { border-color: rgba(255,208,121,0.65); color: var(--amber); }
-  .check-box.done { background: var(--mint); border-color: var(--mint); color: var(--mint-ink); width: 28px; height: 28px; border-radius: 9px; }
+    .aside-head button {
+      color: var(--mint);
+      font: 600 13px var(--sans);
+      text-transform: none;
+      letter-spacing: 0;
+      gap: 5px;
+    }
 
-  .card-body { min-width: 0; flex: 1; }
-  .card-meta { display: block; font: 600 12px var(--mono); color: var(--muted); margin-bottom: 4px; }
-  .phrase { display: block; font-size: 17px; line-height: 1.42; white-space: pre-line; overflow-wrap: anywhere; }
-  .phrase i { display: block; color: var(--muted); font-size: 14px; margin: 5px 0 2px; line-height: 1.38; }
-  .phrase mark { background: transparent; color: var(--mint); font-weight: 700; }
-  .done-line { font-size: 15px; line-height: 1.3; color: var(--muted); text-decoration: line-through; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .hz-badge { display: block; margin-top: 8px; font: 700 14px var(--mono); color: var(--mint); }
+    .scene-item {
+      width: 100%;
+      min-height: 54px;
+      padding: 10px 12px;
+      border-radius: 15px;
+      border: 1px solid transparent;
+      justify-content: flex-start;
+      gap: 12px;
+      text-align: left;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
 
-  /* Max Cards */
-  .fg-player { background: color-mix(in srgb, var(--amber) 11%, var(--card)); border: 1px solid rgba(255,208,121,0.42); }
-  .fg-gm { background: color-mix(in srgb, var(--mint) 11%, var(--card)); border: 1px solid rgba(14,225,173,0.38); }
-  .fg-impact-row { background: var(--card); border: 1px solid var(--line); }
-  .max-inner { padding: 16px; display: flex; align-items: flex-start; gap: 14px; }
-  .max-inner.slim { padding: 12px 16px; align-items: center; }
-  .max-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .max-title { font-size: 17px; font-weight: 700; line-height: 1.3; }
-  .max-note { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
-  .max-warn { font-size: 12px; color: var(--danger); margin-top: 5px; font-weight: 600; line-height: 1.35; }
-  .chips-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 13px; }
-  .timer-tag { font: 700 13px var(--mono); color: var(--mint); margin-left: 6px; }
+    .scene-item.selected {
+      background: var(--card);
+      border-color: var(--mint);
+      font-weight: 700;
+    }
 
-  /* Swipe-to-Protect */
-  .swipe-wrap { position: relative; overflow: hidden; border-radius: 18px; }
-  .swipe-tray {
-    position: absolute; top: 0; right: 0; bottom: 0; width: 116px;
-    display: flex; align-items: stretch; border-radius: 18px;
-  }
-  .swipe-action-btn {
-    width: 100%; border: none; padding: 0 12px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    font-size: 12px; font-weight: 800; letter-spacing: 0.03em; color: var(--mint-ink);
-  }
-  .swipe-tray.solve { background: var(--mint); }
-  .swipe-tray.gm { background: #38bdf8; color: #05202e; }
-  .swipe-tray.undo { background: var(--danger); color: #fff; }
-  .swipe-fg {
-    position: relative; z-index: 1; border-radius: 18px;
-    touch-action: pan-y; user-select: none; -webkit-user-select: none;
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-  }
-  .swipe-fg.dragging { transition: none; }
-  .swipe-fg.peek { animation: swipePeek 0.42s ease; }
-  @keyframes swipePeek {
-    0% { transform: translateX(0); }
-    35% { transform: translateX(-20px); }
-    70% { transform: translateX(-8px); }
-    100% { transform: translateX(0); }
-  }
-  .swipe-chev { font-size: 17px; font-weight: 800; letter-spacing: -2px; opacity: 0.48; line-height: 1; flex-shrink: 0; }
-  .swipe-chev.amber { color: var(--amber); }
-  .swipe-chev.mint { color: var(--mint); }
-  .swipe-chev.muted { color: var(--muted); }
+    .scene-num {
+      width: 24px;
+      font: 700 12px var(--mono);
+      color: var(--muted);
+      flex-shrink: 0;
+      text-align: center;
+    }
 
-  /* iOS Switch (54x32) */
-  .switch-card {
-    border-radius: 18px; padding: 15px 16px;
-    background: color-mix(in srgb, var(--mint) 8%, var(--card));
-    border: 1px solid rgba(14,225,173,0.32);
-    display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  }
-  .ios-switch {
-    position: relative; width: 54px; height: 32px; border-radius: 999px; flex-shrink: 0;
-    background: rgba(169,170,193,0.28); border: 1px solid var(--line);
-    transition: background 0.2s ease, border-color 0.2s ease;
-  }
-  .ios-switch::after {
-    content: ''; position: absolute; top: 2px; left: 2px;
-    width: 26px; height: 26px; border-radius: 999px;
-    background: var(--fg); box-shadow: 0 2px 6px rgba(0,0,0,0.4);
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .ios-switch[aria-checked="true"] { background: var(--mint); border-color: var(--mint); }
-  .ios-switch[aria-checked="true"]::after { background: var(--mint-ink); transform: translateX(22px); }
+    .scene-item.selected .scene-num,
+    .scene-num.done {
+      color: var(--mint);
+    }
 
-  /* Impact Card */
-  .impact-card {
-    border-radius: 20px; padding: 16px;
-    background: linear-gradient(135deg, rgba(255,107,137,0.14), rgba(34,27,44,0.92));
-    border: 1px solid rgba(255,107,137,0.48);
-    border-left: 4px solid var(--danger);
-    display: flex; flex-direction: column; gap: 10px;
-  }
-  .impact-card.done {
-    background: rgba(14,225,173,0.08);
-    border-color: rgba(14,225,173,0.34);
-    border-left-color: var(--mint);
-  }
-  .impact-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .impact-tag { font: 800 12px var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--danger); }
-  .impact-card.done .impact-tag { color: var(--mint); }
-  .impact-title { font-size: 18px; font-weight: 800; line-height: 1.25; }
-  .impact-card.done .impact-title { text-decoration: line-through; color: var(--muted); font-size: 16px; }
-  .impact-line { display: flex; gap: 10px; font-size: 14px; line-height: 1.4; }
-  .impact-line b { width: 62px; flex-shrink: 0; color: #ffadc0; font-size: 12px; padding-top: 2px; }
-  .impact-line.prio {
-    background: rgba(255,107,137,0.14); padding: 10px; border-radius: 12px; font-weight: 700;
-  }
-  .impact-rows { display: flex; flex-direction: column; gap: 8px; padding-top: 2px; }
-  .impact-row-in { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; font-weight: 700; }
+    .scene-item-text {
+      min-width: 0;
+      flex: 1;
+    }
 
-  /* Collapsible Hints */
-  details.hint-card {
-    border-radius: 18px; overflow: hidden;
-    background: color-mix(in srgb, var(--amber) 9%, var(--card));
-    border: 1px solid rgba(255,208,121,0.38);
-  }
-  details.hint-card.used {
-    background: rgba(14,225,173,0.08);
-    border-color: rgba(14,225,173,0.3);
-  }
-  summary { list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  details.hint-card summary {
-    padding: 14px 16px; display: flex; align-items: center; gap: 12px;
-  }
-  details.hint-card.used summary { padding: 12px 16px; }
-  .hint-title { display: block; font-size: 16px; font-weight: 700; color: var(--amber); line-height: 1.3; }
-  .hint-when { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .chev { font-size: 13px; color: var(--muted); transition: transform 0.2s ease; flex-shrink: 0; }
-  details[open] .chev { transform: rotate(180deg); }
-  .hint-body {
-    padding: 12px 16px 16px; border-top: 1px solid rgba(255,255,255,0.08);
-    display: flex; flex-direction: column; gap: 12px;
-  }
+    .scene-item-title {
+      display: block;
+      font-size: 14px;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-  /* Inline Name Slot */
-  .name-slot {
-    border-radius: 18px; padding: 16px;
-    background: rgba(14,225,173,0.07); border: 1px solid rgba(14,225,173,0.34);
-  }
-  .name-slot label { display: block; font-size: 14px; font-weight: 700; color: var(--mint); margin-bottom: 8px; }
-  input[type="text"], select {
-    width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 12px;
-    background: var(--content); border: 1px solid var(--line); color: var(--fg); font-size: 16px;
-  }
+    .scene-item-meta {
+      display: block;
+      font: 400 12px var(--mono);
+      color: var(--muted);
+      margin-top: 2px;
+    }
 
-  /* Inline Telemetry */
-  .tel-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
-  .gas-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-  .gas-row { display: flex; align-items: center; gap: 10px; font: 700 12px var(--mono); }
-  .gas-name { width: 76px; flex-shrink: 0; }
-  .gas-name.ok, .gas-val.ok { color: var(--mint); }
-  .gas-bar {
-    position: relative; flex: 1; height: 28px; border-radius: 8px;
-    background: var(--content); border: 1px solid var(--line); overflow: hidden;
-  }
-  .gas-fill { height: 100%; transition: width 0.15s ease; opacity: 0.6; }
-  .gas-target { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--fg); }
-  .gas-bar input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
-  .gas-val { width: 62px; text-align: right; color: var(--muted); flex-shrink: 0; }
-  .e10-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  @media (min-width: 480px) { .e10-grid { grid-template-columns: repeat(4, 1fr); } }
+    /* SLIM STICKY TOP BAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 11, 19, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding-top: env(safe-area-inset-top, 0px);
+      margin: 0 -14px;
+      padding-left: 14px;
+      padding-right: 14px;
+    }
 
-  /* Ready banner on Scene 9 */
-  .ready-box {
-    border-radius: 18px; padding: 14px 16px;
-    background: rgba(255,107,137,0.12); border: 1px solid rgba(255,107,137,0.35);
-    border-left: 4px solid var(--danger); font-size: 13px; line-height: 1.4;
-  }
-  .ready-box b { display: block; color: #ffadc0; font-size: 14px; margin-bottom: 3px; }
+    @media (min-width: 960px) {
+      .topbar {
+        margin: 0;
+        padding-left: 0;
+        padding-right: 0;
+      }
+    }
 
-  /* Bottom scene navigation (inline at end of timeline, NOT fixed!) */
-  .scene-footer { display: flex; gap: 10px; padding-top: 24px; }
-  .scene-footer .prev-btn { width: 56px; height: 56px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); font-size: 26px; flex-shrink: 0; }
-  .scene-footer .btn-primary { min-height: 56px; }
+    .topbar-inner {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
 
-  /* Ephemeral Toast */
-  .toast {
-    position: fixed; bottom: max(22px, env(safe-area-inset-bottom, 0px)); left: 50%;
-    transform: translateX(-50%); z-index: 60;
-    padding: 10px 18px; border-radius: 999px;
-    background: var(--card); border: 1px solid var(--line);
-    color: var(--fg); font: 700 13px var(--mono);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
-    max-width: 92vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-  }
-  .toast.hide { opacity: 0; transform: translate(-50%, 14px); pointer-events: none; }
+    .scene-trigger {
+      flex: 1;
+      min-width: 0;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 6px 8px 6px 0;
+      text-align: left;
+    }
 
-  /* Native Modal / Bottom Sheet */
-  dialog {
-    background: var(--bg); color: var(--fg);
-    border: 1px solid var(--line); padding: 0;
-    width: 100%; max-width: 520px; max-height: 86dvh;
-    border-radius: 26px 26px 0 0; margin: auto auto 0;
-    overscroll-behavior: contain;
-  }
-  @media (min-width: 600px) { dialog { border-radius: 22px; margin: auto; } }
-  dialog::backdrop { background: rgba(2,3,11,0.72); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
-  body:has(dialog[open]) { overflow: hidden; }
-  .modal-head {
-    position: sticky; top: 0; z-index: 2;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 14px 18px; background: var(--card); border-bottom: 1px solid var(--line);
-  }
-  .modal-head h2 { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-  .modal-close { width: 40px; height: 40px; border-radius: 12px; background: var(--content); border: 1px solid var(--line); }
-  .modal-tabs { display: flex; gap: 6px; padding: 10px 16px; background: var(--card); border-bottom: 1px solid var(--line); }
-  .modal-tabs button { flex: 1; min-height: 42px; border-radius: 12px; font-size: 14px; color: var(--muted); background: var(--content); border: 1px solid var(--line); }
-  .modal-tabs button.active { background: var(--mint); border-color: var(--mint); color: var(--mint-ink); }
-  .modal-body {
-    padding: 16px 18px calc(24px + env(safe-area-inset-bottom, 0px));
-    display: flex; flex-direction: column; gap: 12px;
-  }
+    .scene-badge {
+      font: 700 12px var(--mono);
+      padding: 4px 8px;
+      border-radius: 9px;
+      background: rgba(14, 225, 173, 0.16);
+      border: 1px solid rgba(14, 225, 173, 0.45);
+      color: var(--mint);
+      flex-shrink: 0;
+    }
 
-  /* Pace banner inside modals */
-  .pace-banner {
-    width: 100%; border-radius: 16px; padding: 13px 15px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    border: 1px solid rgba(14,225,173,0.45); background: rgba(14,225,173,0.1); color: var(--mint);
-    text-align: left; font-size: 14px;
-  }
-  .pace-banner[data-level="golden"] { border-color: rgba(255,208,121,0.5); background: rgba(255,208,121,0.1); color: var(--amber); }
-  .pace-banner[data-level="red"] { border-color: rgba(255,107,137,0.5); background: rgba(255,107,137,0.12); color: var(--danger); }
+    .scene-title-top {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
 
-  .pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .pair-box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
-  .pair-box small { display: block; font-size: 12px; color: var(--muted); }
-  .pair-box b { display: block; margin-top: 4px; font: 700 18px var(--mono); color: var(--mint); }
-  .ref-box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  .ref-box summary { padding: 13px 15px; display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 14px; }
-  .ref-box p { padding: 0 15px 14px; font-size: 14px; color: var(--muted); white-space: pre-line; line-height: 1.45; }
-  .metric-row {
-    display: grid; grid-template-columns: 1.1fr 1.1fr 0.8fr 1.1fr;
-    align-items: center; min-height: 44px; font: 13px var(--mono); text-align: right;
-  }
-  .metric-row > :first-child { text-align: left; }
-  .metric-head { color: var(--muted); font-size: 12px; border-bottom: 1px solid var(--line); }
-  .stat-details { border-bottom: 1px solid var(--line); }
-  .stat-details p { padding: 0 4px 12px; font-size: 13px; color: var(--muted); line-height: 1.45; }
-  .sala-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 13px 15px; border-radius: 16px; background: var(--card); border: 1px solid var(--line);
-  }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .event-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 13px; }
-  .event-card b { display: block; color: var(--amber); margin: 4px 0 2px; }
-  .result-row { display: flex; justify-content: space-between; padding: 9px 2px; border-bottom: 1px solid var(--line); font-size: 14px; }
-  .result-row b { font-family: var(--mono); }
-  .entry-btn {
-    width: 100%; padding: 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line);
-    justify-content: space-between; text-align: left; font-size: 14px;
-  }
-  .entry-btn small { display: block; font: 400 12px var(--mono); color: var(--muted); margin-top: 3px; }
-  .roster-field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
-  .roster-row { display: flex; align-items: center; gap: 10px; font: 700 13px var(--mono); color: var(--muted); }
-  .roster-row input { flex: 1; }
-  .pulse { animation: pulse 1.8s ease-in-out infinite; }
-  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-  }
-</style>
+    .caret {
+      color: var(--muted);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .clock-pill {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: var(--content);
+      border: 1px solid var(--line);
+      font: 700 13px var(--mono);
+      gap: 8px;
+    }
+
+    .pace-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 99px;
+      background: var(--mint);
+      flex-shrink: 0;
+    }
+
+    .pace-dot[data-level="golden"] {
+      background: var(--amber);
+    }
+
+    .pace-dot[data-level="red"] {
+      background: var(--danger);
+    }
+
+    .icon-pill {
+      height: 40px;
+      width: 40px;
+      border-radius: 12px;
+      background: var(--content);
+      border: 1px solid var(--line);
+      font-size: 17px;
+    }
+
+    .progress-hairline {
+      height: 3px;
+      background: var(--content);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-hairline>div {
+      height: 100%;
+      background: var(--mint);
+      transition: width 0.3s ease;
+    }
+
+    .tip-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 4px 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tip-strip b {
+      color: var(--fg);
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding-top: 4px;
+    }
+
+    .sec-heading {
+      font: 700 12px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 14px 4px 0;
+    }
+
+    .sec-heading.first {
+      padding-top: 4px;
+    }
+
+    .helper-note {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 0 4px;
+      line-height: 1.4;
+    }
+
+    /* Cards */
+    .card-script,
+    .card-prep {
+      width: 100%;
+      border-radius: 18px;
+      padding: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      text-align: left;
+      font-weight: 400;
+      justify-content: flex-start;
+    }
+
+    .card-script.opt {
+      border-style: dashed;
+      border-color: rgba(14, 225, 173, 0.42);
+    }
+
+    .card-script.act {
+      background: rgba(14, 225, 173, 0.07);
+      border-color: rgba(14, 225, 173, 0.3);
+    }
+
+    .card-prep {
+      background: rgba(167, 139, 250, 0.09);
+      border-color: rgba(167, 139, 250, 0.34);
+    }
+
+    .card-done {
+      background: rgba(14, 225, 173, 0.08);
+      border: 1px solid rgba(14, 225, 173, 0.3);
+      border-radius: 18px;
+    }
+
+    .card-script.done,
+    .card-prep.done {
+      padding: 12px 16px;
+      align-items: center;
+      background: rgba(14, 225, 173, 0.08);
+      border-color: rgba(14, 225, 173, 0.3);
+    }
+
+    .check-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background: var(--content);
+      border: 1.5px solid #4c4d69;
+      display: grid;
+      place-items: center;
+      font: 700 14px var(--mono);
+      color: var(--fg);
+    }
+
+    .check-box.mint {
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+
+    .check-box.amber {
+      border-color: rgba(255, 208, 121, 0.65);
+      color: var(--amber);
+    }
+
+    .check-box.done {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: var(--mint-ink);
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+    }
+
+    .card-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .card-meta {
+      display: block;
+      font: 600 12px var(--mono);
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .phrase {
+      display: block;
+      font-size: 17px;
+      line-height: 1.42;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    .phrase i {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+      margin: 5px 0 2px;
+      line-height: 1.38;
+    }
+
+    .phrase mark {
+      background: transparent;
+      color: var(--mint);
+      font-weight: 700;
+    }
+
+    .done-line {
+      font-size: 15px;
+      line-height: 1.3;
+      color: var(--muted);
+      text-decoration: line-through;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hz-badge {
+      display: block;
+      margin-top: 8px;
+      font: 700 14px var(--mono);
+      color: var(--mint);
+    }
+
+    /* Max Cards */
+    .fg-player {
+      background: color-mix(in srgb, var(--amber) 11%, var(--card));
+      border: 1px solid rgba(255, 208, 121, 0.42);
+    }
+
+    .fg-gm {
+      background: color-mix(in srgb, var(--mint) 11%, var(--card));
+      border: 1px solid rgba(14, 225, 173, 0.38);
+    }
+
+    .fg-impact-row {
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+
+    .max-inner {
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .max-inner.slim {
+      padding: 12px 16px;
+      align-items: center;
+    }
+
+    .max-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .max-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .max-warn {
+      font-size: 12px;
+      color: var(--danger);
+      margin-top: 5px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    /* Read-only Max telemetry pill */
+    .max-readout {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 9px;
+      background: var(--content);
+      border: 1px solid var(--line);
+      font: 700 12px var(--mono);
+      color: var(--muted);
+    }
+
+    .max-readout.active {
+      color: var(--mint);
+      border-color: rgba(14, 225, 173, 0.45);
+      background: rgba(14, 225, 173, 0.1);
+    }
+
+    .max-readout:empty {
+      display: none;
+    }
+
+    /* Bidirectional quiet swipe hints row */
+    .swipe-cues {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      font: 700 12px var(--mono);
+    }
+
+    .cue-right {
+      color: var(--amber);
+      opacity: 0.9;
+    }
+
+    .cue-left {
+      margin-left: auto;
+      opacity: 0.72;
+    }
+
+    .cue-left.amber {
+      color: var(--amber);
+    }
+
+    .cue-left.mint {
+      color: var(--cyan);
+    }
+
+    .cue-left.muted {
+      color: var(--muted);
+    }
+
+    /* Bidirectional Spark-style Swipe Container */
+    .swipe-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      background: var(--content);
+    }
+
+    .swipe-bg {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      padding: 0 22px;
+      opacity: 0;
+      pointer-events: none;
+      transition: background-color 0.14s ease, opacity 0.14s ease;
+    }
+
+    .swipe-bg.left-side {
+      justify-content: flex-start;
+    }
+
+    /* Revealed on swipe RIGHT */
+    .swipe-bg.right-side {
+      justify-content: flex-end;
+    }
+
+    /* Revealed on swipe LEFT */
+    .swipe-bg.show {
+      opacity: 1;
+    }
+
+    .swipe-bg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font: 800 14px var(--sans);
+      letter-spacing: 0.01em;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .swipe-bg.armed .swipe-bg-pill {
+      transform: scale(1.1);
+    }
+
+    .swipe-bg.tone-solve {
+      background: rgba(14, 225, 173, 0.18);
+      color: var(--mint);
+    }
+
+    .swipe-bg.tone-solve.armed {
+      background: var(--mint);
+      color: var(--mint-ink);
+    }
+
+    .swipe-bg.tone-bang {
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--cyan);
+    }
+
+    .swipe-bg.tone-bang.armed {
+      background: var(--cyan);
+      color: var(--cyan-ink);
+    }
+
+    .swipe-bg.tone-blink {
+      background: rgba(255, 208, 121, 0.2);
+      color: var(--amber);
+    }
+
+    .swipe-bg.tone-blink.armed {
+      background: var(--amber);
+      color: var(--amber-ink);
+    }
+
+    .swipe-bg.tone-undo {
+      background: rgba(255, 107, 137, 0.2);
+      color: var(--danger);
+    }
+
+    .swipe-bg.tone-undo.armed {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .swipe-fg {
+      position: relative;
+      z-index: 1;
+      border-radius: 18px;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .swipe-fg.dragging {
+      transition: none;
+    }
+
+    .swipe-fg.peek-l {
+      animation: peekL 0.42s ease;
+    }
+
+    .swipe-fg.peek-r {
+      animation: peekR 0.42s ease;
+    }
+
+    @keyframes peekL {
+      0% {
+        transform: translateX(0);
+      }
+
+      35% {
+        transform: translateX(-18px);
+      }
+
+      70% {
+        transform: translateX(-6px);
+      }
+
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes peekR {
+      0% {
+        transform: translateX(0);
+      }
+
+      35% {
+        transform: translateX(18px);
+      }
+
+      70% {
+        transform: translateX(6px);
+      }
+
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    /* iOS Switch (54x32) */
+    .switch-card {
+      border-radius: 18px;
+      padding: 15px 16px;
+      background: color-mix(in srgb, var(--mint) 8%, var(--card));
+      border: 1px solid rgba(14, 225, 173, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .ios-switch {
+      position: relative;
+      width: 54px;
+      height: 32px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      background: rgba(169, 170, 193, 0.28);
+      border: 1px solid var(--line);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ios-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--fg);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ios-switch[aria-checked="true"] {
+      background: var(--mint);
+      border-color: var(--mint);
+    }
+
+    .ios-switch[aria-checked="true"]::after {
+      background: var(--mint-ink);
+      transform: translateX(22px);
+    }
+
+    /* Impact Card */
+    .impact-card {
+      border-radius: 20px;
+      padding: 16px;
+      background: linear-gradient(135deg, rgba(255, 107, 137, 0.14), rgba(34, 27, 44, 0.92));
+      border: 1px solid rgba(255, 107, 137, 0.48);
+      border-left: 4px solid var(--danger);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .impact-card.done {
+      background: rgba(14, 225, 173, 0.08);
+      border-color: rgba(14, 225, 173, 0.34);
+      border-left-color: var(--mint);
+    }
+
+    .impact-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .impact-tag {
+      font: 800 12px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--danger);
+    }
+
+    .impact-card.done .impact-tag {
+      color: var(--mint);
+    }
+
+    .impact-title {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .impact-card.done .impact-title {
+      text-decoration: line-through;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .impact-line {
+      display: flex;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .impact-line b {
+      width: 62px;
+      flex-shrink: 0;
+      color: #ffadc0;
+      font-size: 12px;
+      padding-top: 2px;
+    }
+
+    .impact-line.prio {
+      background: rgba(255, 107, 137, 0.14);
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    .impact-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .impact-row-in {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    /* Collapsible Hints */
+    details.hint-card {
+      border-radius: 18px;
+      overflow: hidden;
+      background: color-mix(in srgb, var(--amber) 9%, var(--card));
+      border: 1px solid rgba(255, 208, 121, 0.38);
+    }
+
+    details.hint-card.used {
+      background: rgba(14, 225, 173, 0.08);
+      border-color: rgba(14, 225, 173, 0.3);
+    }
+
+    summary {
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.hint-card summary {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    details.hint-card.used summary {
+      padding: 12px 16px;
+    }
+
+    .hint-title {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1.3;
+    }
+
+    .hint-when {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .chev {
+      font-size: 13px;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    details[open] .chev {
+      transform: rotate(180deg);
+    }
+
+    .hint-body {
+      padding: 12px 16px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Inline Name Slot */
+    .name-slot {
+      border-radius: 18px;
+      padding: 16px;
+      background: rgba(14, 225, 173, 0.07);
+      border: 1px solid rgba(14, 225, 173, 0.34);
+    }
+
+    .name-slot label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--mint);
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--content);
+      border: 1px solid var(--line);
+      color: var(--fg);
+      font-size: 16px;
+    }
+
+    /* Read-only Inline Telemetry */
+    .tel-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .ro-pill {
+      padding: 4px 10px;
+      border-radius: 9px;
+      background: var(--content);
+      border: 1px solid var(--line);
+      font: 600 12px var(--mono);
+      color: var(--muted);
+    }
+
+    .ro-pill.ok {
+      background: rgba(14, 225, 173, 0.14);
+      border-color: rgba(14, 225, 173, 0.45);
+      color: var(--mint);
+    }
+
+    .ro-pill.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--cyan);
+    }
+
+    .ro-note {
+      width: 100%;
+      font: 400 12px var(--mono);
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .gas-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .gas-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font: 700 12px var(--mono);
+    }
+
+    .gas-name {
+      width: 72px;
+      flex-shrink: 0;
+      color: var(--muted);
+    }
+
+    .gas-name.ok,
+    .gas-val.ok {
+      color: var(--mint);
+    }
+
+    .gas-bar {
+      position: relative;
+      flex: 1;
+      height: 14px;
+      border-radius: 7px;
+      background: var(--content);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .gas-fill {
+      height: 100%;
+      transition: width 0.25s ease;
+      opacity: 0.7;
+    }
+
+    .gas-target {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--fg);
+    }
+
+    .gas-val {
+      width: 64px;
+      text-align: right;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .e10-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    @media (min-width: 480px) {
+      .e10-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* Ready banner on Scene 9 */
+    .ready-box {
+      border-radius: 18px;
+      padding: 14px 16px;
+      background: rgba(255, 107, 137, 0.12);
+      border: 1px solid rgba(255, 107, 137, 0.35);
+      border-left: 4px solid var(--danger);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .ready-box b {
+      display: block;
+      color: #ffadc0;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    /* Bottom scene navigation */
+    .scene-footer {
+      display: flex;
+      gap: 10px;
+      padding-top: 24px;
+    }
+
+    .scene-footer .prev-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+
+    .scene-footer .btn-primary {
+      min-height: 56px;
+    }
+
+    /* Spark-style bottom Toast with Undo */
+    .toast {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      min-width: min(92vw, 340px);
+      max-width: 94vw;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #232336;
+      border: 1px solid var(--line);
+      color: var(--fg);
+      font: 600 14px var(--sans);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.hide {
+      opacity: 0;
+      transform: translate(-50%, 16px);
+      pointer-events: none;
+    }
+
+    .toast-undo {
+      font: 800 14px var(--sans);
+      color: var(--mint);
+      padding: 4px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .toast-undo:active {
+      background: rgba(14, 225, 173, 0.16);
+    }
+
+    /* Native Modal / Bottom Sheet */
+    dialog {
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--line);
+      padding: 0;
+      width: 100%;
+      max-width: 520px;
+      max-height: 86dvh;
+      border-radius: 26px 26px 0 0;
+      margin: auto auto 0;
+      overscroll-behavior: contain;
+    }
+
+    @media (min-width: 600px) {
+      dialog {
+        border-radius: 22px;
+        margin: auto;
+      }
+    }
+
+    dialog::backdrop {
+      background: rgba(2, 3, 11, 0.72);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+    body:has(dialog[open]) {
+      overflow: hidden;
+    }
+
+    .modal-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-head h2 {
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--content);
+      border: 1px solid var(--line);
+    }
+
+    .modal-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 16px;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-tabs button {
+      flex: 1;
+      min-height: 42px;
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--muted);
+      background: var(--content);
+      border: 1px solid var(--line);
+    }
+
+    .modal-tabs button.active {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: var(--mint-ink);
+    }
+
+    .modal-body {
+      padding: 16px 18px calc(24px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pace-banner {
+      width: 100%;
+      border-radius: 16px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid rgba(14, 225, 173, 0.45);
+      background: rgba(14, 225, 173, 0.1);
+      color: var(--mint);
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .pace-banner[data-level="golden"] {
+      border-color: rgba(255, 208, 121, 0.5);
+      background: rgba(255, 208, 121, 0.1);
+      color: var(--amber);
+    }
+
+    .pace-banner[data-level="red"] {
+      border-color: rgba(255, 107, 137, 0.5);
+      background: rgba(255, 107, 137, 0.12);
+      color: var(--danger);
+    }
+
+    .pairs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .pair-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .pair-box small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pair-box b {
+      display: block;
+      margin-top: 4px;
+      font: 700 18px var(--mono);
+      color: var(--mint);
+    }
+
+    .ref-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .ref-box summary {
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .ref-box p {
+      padding: 0 15px 14px;
+      font-size: 14px;
+      color: var(--muted);
+      white-space: pre-line;
+      line-height: 1.45;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1.1fr 0.8fr 1.1fr;
+      align-items: center;
+      min-height: 44px;
+      font: 13px var(--mono);
+      text-align: right;
+    }
+
+    .metric-row> :first-child {
+      text-align: left;
+    }
+
+    .metric-head {
+      color: var(--muted);
+      font-size: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stat-details {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stat-details p {
+      padding: 0 4px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .sala-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .event-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+
+    .event-card b {
+      display: block;
+      color: var(--amber);
+      margin: 4px 0 2px;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 2px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .result-row b {
+      font-family: var(--mono);
+    }
+
+    .entry-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      justify-content: space-between;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .entry-btn small {
+      display: block;
+      font: 400 12px var(--mono);
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .roster-field label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .roster-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 700 13px var(--mono);
+      color: var(--muted);
+    }
+
+    .roster-row input {
+      flex: 1;
+    }
+
+    .pulse {
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.4;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="loading-screen" id="loadingScreen">
-  <div class="spinner"></div>
-  <div class="loading-text">Carregant guió...</div>
-</div>
-<div id="warning" hidden>Sense desament local. Exporta el registre abans de tancar.</div>
-<div class="error-banner" id="loadError">No s’ha pogut carregar guio.json. Fent servir l’última versió guardada.</div>
-<div id="app"></div>
-<div id="toast" class="toast hide" role="status" aria-live="polite"></div>
-<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+  <div class="loading-screen" id="loadingScreen">
+    <div class="spinner"></div>
+    <div class="loading-text">Carregant guió...</div>
+  </div>
+  <div id="warning" hidden>Sense desament local. Exporta el registre abans de tancar.</div>
+  <div class="error-banner" id="loadError">No s’ha pogut carregar guio.json. Fent servir l’última versió guardada.</div>
+  <div id="app"></div>
+  <div id="toast" class="toast hide" role="status" aria-live="polite">
+    <span id="toastMsg"></span>
+    <button type="button" id="toastUndo" class="toast-undo" hidden>Desfer</button>
+  </div>
+  <dialog id="modal" aria-labelledby="modalTitle"></dialog>
 
-<template id="radio"><svg viewBox="0 0 230 200" class="radio" aria-hidden="true">
-<defs><linearGradient id="box" x2=".8" y2="1"><stop stop-color="#64758c"/><stop offset=".38" stop-color="#33445d"/><stop offset="1" stop-color="#202638"/></linearGradient><linearGradient id="glass" x2="1" y2=".6"><stop stop-color="#b5fbe3"/><stop offset="1" stop-color="#41dea8"/></linearGradient>
-<pattern id="grill" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.65" fill="#0a1120"/></pattern></defs>
-<g fill="none" stroke="#1ddabb" stroke-width="1.2"><circle cx="127" cy="109" r="102" opacity=".14"/><circle cx="127" cy="109" r="81" opacity=".28"/><circle cx="127" cy="109" r="62" opacity=".45"/><circle cx="127" cy="109" r="93" stroke-width="3" stroke-dasharray="1 9" opacity=".3"/></g>
-<g transform="translate(122,112) rotate(13)" stroke-linejoin="round"><path d="M-23-44v-49" stroke="#0a1525" stroke-width="10" stroke-linecap="round"/><path d="M-25-49v-45" stroke="#637688" stroke-width="3" stroke-linecap="round"/>
-<rect x="-32" y="-62" width="18" height="16" rx="4" fill="#172030" stroke="#516278"/><rect x="12" y="-61" width="19" height="19" rx="4" fill="#152031" stroke="#57697f"/><path d="M16-60v10m5-10v10m5-10v10" stroke="#3b495d" stroke-width="2"/>
-<rect x="-41" y="-51" width="88" height="132" rx="15" fill="#0a1322" stroke="#46516b"/><rect x="-44" y="-51" width="84" height="129" rx="14" fill="url(#box)" stroke="#859aab" stroke-width="1.3"/>
-<rect x="-48" y="-23" width="7" height="31" rx="3" fill="#0bdbaa"/><rect x="-48" y="12" width="7" height="14" rx="3" fill="#162435"/>
-<rect x="-36" y="-37" width="68" height="43" rx="6" fill="#0f182a"/><rect x="-31" y="-32" width="58" height="32" rx="3" fill="url(#glass)"/>
-<text x="-26" y="-9" font-size="17" font-weight="bold" font-family="monospace" fill="#124238">2047</text><path d="M14-23h9m-6 4h6m-3 4h3" stroke="#144739" stroke-width="2"/>
-<rect x="-32" y="33" width="60" height="35" rx="6" fill="url(#grill)"/><circle cx="-24" cy="19" r="7" fill="#152335"/><rect x="-10" y="12" width="16" height="14" rx="5" fill="#0f2133"/><circle cx="20" cy="19" r="7" fill="#10e6af"/><circle cx="21" cy="-44" r="2" fill="#12f3b2"/></g></svg></template>
+  <template id="radio"><svg viewBox="0 0 230 200" class="radio" aria-hidden="true">
+      <defs>
+        <linearGradient id="box" x2=".8" y2="1">
+          <stop stop-color="#64758c" />
+          <stop offset=".38" stop-color="#33445d" />
+          <stop offset="1" stop-color="#202638" />
+        </linearGradient>
+        <linearGradient id="glass" x2="1" y2=".6">
+          <stop stop-color="#b5fbe3" />
+          <stop offset="1" stop-color="#41dea8" />
+        </linearGradient>
+        <pattern id="grill" width="6" height="6" patternUnits="userSpaceOnUse">
+          <circle cx="3" cy="3" r="1.65" fill="#0a1120" />
+        </pattern>
+      </defs>
+      <g fill="none" stroke="#1ddabb" stroke-width="1.2">
+        <circle cx="127" cy="109" r="102" opacity=".14" />
+        <circle cx="127" cy="109" r="81" opacity=".28" />
+        <circle cx="127" cy="109" r="62" opacity=".45" />
+        <circle cx="127" cy="109" r="93" stroke-width="3" stroke-dasharray="1 9" opacity=".3" />
+      </g>
+      <g transform="translate(122,112) rotate(13)" stroke-linejoin="round">
+        <path d="M-23-44v-49" stroke="#0a1525" stroke-width="10" stroke-linecap="round" />
+        <path d="M-25-49v-45" stroke="#637688" stroke-width="3" stroke-linecap="round" />
+        <rect x="-32" y="-62" width="18" height="16" rx="4" fill="#172030" stroke="#516278" />
+        <rect x="12" y="-61" width="19" height="19" rx="4" fill="#152031" stroke="#57697f" />
+        <path d="M16-60v10m5-10v10m5-10v10" stroke="#3b495d" stroke-width="2" />
+        <rect x="-41" y="-51" width="88" height="132" rx="15" fill="#0a1322" stroke="#46516b" />
+        <rect x="-44" y="-51" width="84" height="129" rx="14" fill="url(#box)" stroke="#859aab" stroke-width="1.3" />
+        <rect x="-48" y="-23" width="7" height="31" rx="3" fill="#0bdbaa" />
+        <rect x="-48" y="12" width="7" height="14" rx="3" fill="#162435" />
+        <rect x="-36" y="-37" width="68" height="43" rx="6" fill="#0f182a" />
+        <rect x="-31" y="-32" width="58" height="32" rx="3" fill="url(#glass)" />
+        <text x="-26" y="-9" font-size="17" font-weight="bold" font-family="monospace" fill="#124238">2047</text>
+        <path d="M14-23h9m-6 4h6m-3 4h3" stroke="#144739" stroke-width="2" />
+        <rect x="-32" y="33" width="60" height="35" rx="6" fill="url(#grill)" />
+        <circle cx="-24" cy="19" r="7" fill="#152335" />
+        <rect x="-10" y="12" width="16" height="14" rx="5" fill="#0f2133" />
+        <circle cx="20" cy="19" r="7" fill="#10e6af" />
+        <circle cx="21" cy="-44" r="2" fill="#12f3b2" />
+      </g>
+    </svg></template>
 
-<script>
-'use strict';
+  <script>
+    'use strict';
 
-// ---------- DOM & FORMAT HELPERS ----------
-const $ = q => document.querySelector(q);
-const $$ = q => [...document.querySelectorAll(q)];
-const root = $('#app');
-const modal = $('#modal');
-const paths = {
-  check: 'M5 12l5 5L20 6',
-  users: 'M3 20v-1a6 6 0 0 1 12 0v1M5 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M16 4q6 3 0 7m1 3q5 1 5 6',
-  time: 'M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M12 6v6l4 2',
-  history: 'M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l3 2',
-  globe: 'M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
-  play: 'M6 4v16l14-8Z',
-  right: 'm9 6 6 6-6 6',
-  bar: 'M4 20v-6m7 6V4m7 16V9',
-  plus: 'M4 12h16M12 4v16',
-  minus: 'M4 12h16',
-};
-const ic = n => `<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="${n === 'play' ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[n]}"/></svg>`;
-const esc = x => String(x ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const pad = x => String(x).padStart(2, '0');
-const languages = ['Català', 'Castellà', 'Anglès'];
-const codes = ['CA', 'ES', 'EN'];
-const fmt = n => Number(n).toFixed(1).replace('.', ',');
-const MIN = 60000;
-const LIMIT = 120 * MIN;
-const TZ = 'Europe/Madrid';
+    // ---------- DOM & FORMAT HELPERS ----------
+    const $ = q => document.querySelector(q);
+    const $$ = q => [...document.querySelectorAll(q)];
+    const root = $('#app');
+    const modal = $('#modal');
+    const paths = {
+      check: 'M5 12l5 5L20 6',
+      users: 'M3 20v-1a6 6 0 0 1 12 0v1M5 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M16 4q6 3 0 7m1 3q5 1 5 6',
+      time: 'M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M12 6v6l4 2',
+      history: 'M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l3 2',
+      globe: 'M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
+      play: 'M6 4v16l14-8Z',
+      right: 'm9 6 6 6-6 6',
+      bar: 'M4 20v-6m7 6V4m7 16V9',
+      plus: 'M4 12h16M12 4v16',
+      minus: 'M4 12h16',
+    };
+    const ic = n => `<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="${n === 'play' ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[n]}"/></svg>`;
+    const esc = x => String(x ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+    const pad = x => String(x).padStart(2, '0');
+    const languages = ['Català', 'Castellà', 'Anglès'];
+    const codes = ['CA', 'ES', 'EN'];
+    const fmt = n => Number(n).toFixed(1).replace('.', ',');
+    const MIN = 60000;
+    const LIMIT = 120 * MIN;
+    const TZ = 'Europe/Madrid';
 
-function local(t) {
-  return Object.fromEntries(new Intl.DateTimeFormat('ca-ES', {
-    timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
-  }).formatToParts(t).map(x => [x.type, x.value]));
-}
-function dateStr(t) { const p = local(t); return `${p.day}/${p.month}/${p.year}`; }
-function hourStr(t, sec = false) { const p = local(t); return `${p.hour}:${p.minute}` + (sec ? ':' + p.second : ''); }
-function dur(t, full = false) {
-  const z = Math.floor(Math.abs(t) / 1000);
-  return (z >= 3600 || full ? pad(Math.floor(z / 3600)) + ':' : '') + pad(Math.floor(z / 60) % 60) + ':' + pad(z % 60);
-}
-function fmtMMSS(sec) {
-  const z = Math.max(0, Math.floor(sec));
-  return pad(Math.floor(z / 60)) + ':' + pad(z % 60);
-}
+    function local(t) {
+      return Object.fromEntries(new Intl.DateTimeFormat('ca-ES', {
+        timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+      }).formatToParts(t).map(x => [x.type, x.value]));
+    }
+    function dateStr(t) { const p = local(t); return `${p.day}/${p.month}/${p.year}`; }
+    function hourStr(t, sec = false) { const p = local(t); return `${p.hour}:${p.minute}` + (sec ? ':' + p.second : ''); }
+    function dur(t, full = false) {
+      const z = Math.floor(Math.abs(t) / 1000);
+      return (z >= 3600 || full ? pad(Math.floor(z / 3600)) + ':' : '') + pad(Math.floor(z / 60) % 60) + ':' + pad(z % 60);
+    }
+    function fmtMaxSec(val) { return (Number(val) || 0).toFixed(2) + ' s'; }
+    function fmtMaxMMSS(val) {
+      const z = Math.max(0, Math.floor(Number(val) || 0));
+      return pad(Math.floor(z / 60)) + ':' + pad(z % 60);
+    }
 
-// ---------- STORAGE & STATE ----------
-const STORAGE_KEY = 'radios-novikov.2';
-const CACHE_KEY = 'rn_guio_cache_v1';
-const blankDb = () => ({ current: null, history: [] });
+    // ---------- STORAGE & STATE ----------
+    const STORAGE_KEY = 'radios-novikov.2';
+    const CACHE_KEY = 'rn_guio_cache_v1';
+    const blankDb = () => ({ current: null, history: [] });
 
-let db = blankDb();
-try { db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || blankDb(); } catch (_) { $('#warning').hidden = false; }
+    let db = blankDb();
+    try { db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || blankDb(); } catch (_) { $('#warning').hidden = false; }
 
-let g = db.current;
-let setupCount = 4;
-let setupLang = 0;
-let setupMode = 'HORROR';
-let screen = '';
-let salaTab = 'portes';
-let modFilter = 'all';
-let detail = null;
-let openSwipeId = null;
-let toastTimer = null;
+    let g = db.current;
+    let setupCount = 4;
+    let setupLang = 0;
+    let setupMode = 'HORROR';
+    let screen = '';
+    let salaTab = 'portes';
+    let modFilter = 'all';
+    let detail = null;
+    let toastTimer = null;
+    let lastUndo = null;
 
-// Data loaded from guio.json
-let DATA, TX, titles, stats, plan, freqs, actions, headings, impacts, rows, by, refs, visible, optional, needed;
+    // Data loaded from guio.json
+    let DATA, TX, titles, stats, plan, freqs, actions, headings, impacts, rows, by, refs, visible, optional, needed;
 
-function defaultMaxState() {
-  return {
-    done: {},
-    qsl: { Lisboa: false, 'La Habana': false, Reykjavik: false, Dublin: false, Quito: false, Tokio: false, Barcelona: false },
-    eq: { spin: 0.0, phase: 47.7, energy: 100 },
-    gases: [
-      { id: 'chlorine', name: 'CHLORINE', target: 1.3, val: 0.04, max: 4.0 },
-      { id: 'oxygen', name: 'OXYGEN', target: 2.6, val: 0.00, max: 4.0 },
-      { id: 'argon', name: 'ARGON', target: 3.2, val: 0.07, max: 4.0 },
-      { id: 'helium', name: 'HELIUM', target: 1.8, val: 0.04, max: 4.0 },
-      { id: 'xenon', name: 'XENON', target: 2.1, val: 0.04, max: 4.0 },
-    ],
-    quadres: { 1987: false, 1988: false, 1989: false, 1990: false, 1991: false },
-    e10Step: 0,
-    doors: [
-      { id: 'botiga', name: 'Botiga', locked: true, lector: 'OFF', mag: false },
-      { id: 'despatx', name: 'Despatx', locked: true, lector: 'IDLE', mag: true },
-      { id: 'habitacio', name: 'Habitació', locked: false, lector: 'IDLE', mag: true },
-      { id: 'lab', name: 'Lab', locked: false, lector: 'IDLE', mag: true },
-      { id: 'storage', name: 'Storage', locked: false, lector: 'IDLE', mag: true },
-    ],
-    puzzles: [
-      { id: 'palanca', name: 'Palanca', solved: false },
-      { id: 'botiga', name: 'Botiga', solved: false },
-      { id: 'despatx', name: 'Despatx', solved: false },
-      { id: 'sern', name: 'S.E.R.N', solved: true },
-      { id: 'passadis', name: 'Passadís', solved: false },
-    ],
-    modules: [
-      ['Botiga', false], ['GoP', false], ['EM Trasti.', true], ['Telèfon', false], ['Mirall', false],
-      ['S.E.R.N', false], ['Alarm', false], ['Map&Cam', false], ['Video', false],
-      ['TM Master', false], ['TM Platform', false], ['TM Leds', false], ['TM Backgr.', false], ['TM Persiana', true],
-      ['Quarentena', false], ['Control TVs', false], ['Energy Level', false], ['Columna', false], ['Calaix Hab', true],
-      ['Generador', false], ['Casimir', false], ['U235', false], ['Conducte', false], ['R. Pendol', false],
-      ['Mòdul 1987', false], ['Mòdul 1988', false], ['Mòdul 1989', false], ['Mòdul 1990', false], ['Mòdul 1991', false],
-    ],
-    audioOn: true,
-    calibrarOn: false,
-    timers: { e1: null, e4rec: null, e5: null, e9: null }, // epoch ms starts
-  };
-}
+    function defaultMaxState() {
+      return {
+        done: {},
+        qsl: { Lisboa: false, 'La Habana': false, Reykjavik: false, Dublin: false, Quito: false, Tokio: false, Barcelona: false },
+        eq: { spin: 0.0, phase: 47.7, energy: 100 },
+        gases: [
+          { id: 'chlorine', name: 'CHLORINE', target: 1.3, val: 0.04, max: 4.0 },
+          { id: 'oxygen', name: 'OXYGEN', target: 2.6, val: 0.00, max: 4.0 },
+          { id: 'argon', name: 'ARGON', target: 3.2, val: 0.07, max: 4.0 },
+          { id: 'helium', name: 'HELIUM', target: 1.8, val: 0.04, max: 4.0 },
+          { id: 'xenon', name: 'XENON', target: 2.1, val: 0.04, max: 4.0 },
+        ],
+        quadres: { 1987: false, 1988: false, 1989: false, 1990: false, 1991: false },
+        e10Step: -1, // -1 none active yet, 0..3 from Max
+        telemetry: {
+          timerE1: null,      // seconds sent by Max (e.g. 0..30)
+          timerE4Rec: null,   // seconds sent by Max
+          timerE5: null,      // seconds sent by Max (min 10s)
+          timerE9: null,      // seconds sent by Max (0..180)
+          timerE10Quar: null, // seconds sent by Max
+        },
+        doors: [
+          { id: 'botiga', name: 'Botiga', locked: true, lector: 'OFF', mag: false },
+          { id: 'despatx', name: 'Despatx', locked: true, lector: 'IDLE', mag: true },
+          { id: 'habitacio', name: 'Habitació', locked: false, lector: 'IDLE', mag: true },
+          { id: 'lab', name: 'Lab', locked: false, lector: 'IDLE', mag: true },
+          { id: 'storage', name: 'Storage', locked: false, lector: 'IDLE', mag: true },
+        ],
+        puzzles: [
+          { id: 'palanca', name: 'Palanca', solved: false },
+          { id: 'botiga', name: 'Botiga', solved: false },
+          { id: 'despatx', name: 'Despatx', solved: false },
+          { id: 'sern', name: 'S.E.R.N', solved: true },
+          { id: 'passadis', name: 'Passadís', solved: false },
+        ],
+        modules: [
+          ['Botiga', false], ['GoP', false], ['EM Trasti.', true], ['Telèfon', false], ['Mirall', false],
+          ['S.E.R.N', false], ['Alarm', false], ['Map&Cam', false], ['Video', false],
+          ['TM Master', false], ['TM Platform', false], ['TM Leds', false], ['TM Backgr.', false], ['TM Persiana', true],
+          ['Quarentena', false], ['Control TVs', false], ['Energy Level', false], ['Columna', false], ['Calaix Hab', true],
+          ['Generador', false], ['Casimir', false], ['U235', false], ['Conducte', false], ['R. Pendol', false],
+          ['Mòdul 1987', false], ['Mòdul 1988', false], ['Mòdul 1989', false], ['Mòdul 1990', false], ['Mòdul 1991', false],
+        ],
+        audioOn: true,
+        calibrarOn: false,
+      };
+    }
 
-function ensureMaxState(s) {
-  if (!s) return;
-  if (!s.gameMode) s.gameMode = 'HORROR';
-  if (!s.max) s.max = defaultMaxState();
-  const def = defaultMaxState();
-  for (const k of Object.keys(def)) {
-    if (s.max[k] === undefined) s.max[k] = def[k];
-  }
-}
-ensureMaxState(g);
+    function ensureMaxState(s) {
+      if (!s) return;
+      if (!s.gameMode) s.gameMode = 'HORROR';
+      if (!s.max) s.max = defaultMaxState();
+      const def = defaultMaxState();
+      for (const k of Object.keys(def)) {
+        if (s.max[k] === undefined) s.max[k] = def[k];
+      }
+    }
+    ensureMaxState(g);
 
-function persist() {
-  db.current = g;
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (_) { $('#warning').hidden = false; }
-}
+    function persist() {
+      db.current = g;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (_) { $('#warning').hidden = false; }
+    }
 
-// Future Max/MSP WebSocket bridge hook
-function sendMax(path, detailMsg) {
-  showToast(detailMsg);
-  if (window.RN_MAX_BRIDGE && typeof window.RN_MAX_BRIDGE.send === 'function') {
-    try { window.RN_MAX_BRIDGE.send(path, { msg: detailMsg, t: Date.now() }); } catch (_) {}
-  }
-}
+    // ---------- MAX/MSP BRIDGE (outbound send + inbound read-only telemetry) ----------
+    function applyMaxTelemetry(patch) {
+      if (!running() || !patch || typeof patch !== 'object') return;
+      const mx = g.max;
+      let needsRepaint = false;
 
-function showToast(msg) {
-  const el = $('#toast');
-  if (!el) return;
-  el.textContent = msg;
-  el.classList.remove('hide');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.add('hide'), 1750);
-}
+      // High-frequency numeric readouts: update DOM directly (never re-render #timeline!)
+      const timerKeys = ['timerE1', 'timerE4Rec', 'timerE5', 'timerE9', 'timerE10Quar'];
+      for (const tk of timerKeys) {
+        if (tk in patch) {
+          mx.telemetry[tk] = patch[tk];
+          refreshMaxReadouts();
+        }
+      }
+      if (patch.qsl && typeof patch.qsl === 'object') {
+        Object.assign(mx.qsl, patch.qsl);
+        needsRepaint = true;
+      }
+      if (patch.eq && typeof patch.eq === 'object') {
+        Object.assign(mx.eq, patch.eq);
+        needsRepaint = true;
+      }
+      if (patch.gases && typeof patch.gases === 'object') {
+        mx.gases.forEach(item => {
+          if (typeof patch.gases[item.id] === 'number') item.val = patch.gases[item.id];
+        });
+        needsRepaint = true;
+      }
+      if (patch.quadres && typeof patch.quadres === 'object') {
+        Object.assign(mx.quadres, patch.quadres);
+        needsRepaint = true;
+      }
+      if (typeof patch.e10Step === 'number') {
+        mx.e10Step = patch.e10Step;
+        needsRepaint = true;
+      }
+      if (patch.solved && typeof patch.solved === 'object') {
+        Object.assign(mx.done, patch.solved);
+        needsRepaint = true;
+      }
+      persist();
+      if (needsRepaint) paint(true);
+    }
 
-const running = () => !!(g && !g.end);
-const cumulative = n => plan.slice(0, n + 1).reduce((a, b) => a + b, 0);
-const eachScene = cb => titles.map((v, i) => (i ? cb(i) : '')).join('');
-const hintCount = n => (n === 1 ? '1 pista' : n + ' pistes');
-const hintList = n => visible.filter(x => x.type === 'PISTA' && x.n === n);
-function elapsed(s, n, t = Date.now()) {
-  let sum = 0;
-  s.visits.forEach((v, i) => {
-    if (v.n === n) sum += Math.max(0, (s.visits[i + 1]?.t || s.end || t) - v.t);
-  });
-  return sum;
-}
-function progress(n) {
-  const a = needed(n);
-  return [a.filter(x => g.done[x.k]).length, a.length];
-}
+    window.RN_MAX_BRIDGE = {
+      // Attach a custom transport later (e.g. Node for Max WebSocket):
+      // window.RN_MAX_BRIDGE.transport = (path, payload) => ws.send(JSON.stringify({ path, payload }))
+      transport: null,
+      send(path, payload) {
+        if (typeof this.transport === 'function') {
+          try { this.transport(path, payload); } catch (_) { }
+        }
+      },
+      update: applyMaxTelemetry,
+    };
 
-// ---------- MAX/MSP CHRONOLOGICAL HOOKS ----------
-const SCENE_TOP = {
-  1: {
-    heading: 'Obertura de la botiga',
-    items: [
-      { type: 'switch', id: 'm_e1_lights', label: 'Llums Aparador', note: 'Activa la botiga abans d’obrir.' },
-      { type: 'gm', id: 'm_e1_obrir', label: 'Obrir Entrada', note: 'EL CINTURÓ! Esperar 30 s.', chips: [{ lbl: '⏱ Timer 30s', act: 'timer:e1' }, { lbl: '⏻ Motor Entrada', msg: 'Motor Entrada' }] },
-      { type: 'gm', id: 'm_e1_tancar', label: 'Tancar Entrada', note: '1 click físic (o 3 clicks). Si s’encalla: apagar motor.' },
-    ],
-  },
-  6: {
-    heading: 'Preparació · Escena 6',
-    items: [
-      { type: 'prep', id: 'm_e6_bit', label: 'Back-in-time a Resolume' },
-      { type: 'player', id: 'm_e6_palanca', label: 'Palanca', chips: [{ lbl: 'Force Palanca', msg: 'Force Palanca' }] },
-      { type: 'player', id: 'm_e6_plom', label: 'Plom Passadís' },
-    ],
-  },
-  7: {
-    heading: 'Arribada al laboratori',
-    items: [
-      { type: 'prep', id: 'm_e7_col', label: 'Columna, Quad., Lab (B)', note: 'Canviar la columna de lloc.' },
-      { type: 'player', id: 'm_e7_lab', label: 'Arriben al Lab', chips: [{ lbl: '🔒 Obrir Lab', msg: 'Unlock Lab' }] },
-      { type: 'gm', id: 'm_e7_desbloq', label: 'Desbloqueig Porta Hab', note: 'Torna la llum a Hab i para llum Passadís.' },
-    ],
-  },
-};
+    function sendMax(path, label, undoFn = null) {
+      showToast(label, undoFn);
+      window.RN_MAX_BRIDGE.send(path, { label, t: Date.now() });
+    }
 
-const BEFORE = {
-  2003: [{ type: 'player', id: 'm_e2_palanca', label: 'Palanca', chips: [{ lbl: '🔔 Pista GoP', msg: 'Pista GoP' }] }],
-  2010: [
-    { type: 'player', id: 'm_e2_plomb', label: 'Plom Botiga', warn: 'No fer-ho mentre col·loquen ploms (es descuadren les llums).', chips: [{ lbl: '💡 Lights OFF!', msg: 'Lights OFF' }] },
-    { type: 'player', id: 'm_e2_plomd', label: 'Plom Despatx', chips: [{ lbl: '🔔 Plom Despatx', msg: 'Pista Plom Despatx' }] },
-  ],
-  3003: [{ type: 'player', id: 'm_e3_vhs', label: 'VHS al Video', chips: [{ lbl: '🔔 Pista Càmera', msg: 'Pista Càmera' }, { lbl: '👻 Skip Video', msg: 'Skip Video' }] }],
-  3009: [{ type: 'player', id: 'm_e3_cendrer', label: 'Trobar Cendrer', chips: [{ lbl: '🔔 Blink Escriptori', msg: 'Blink Escriptori' }] }],
-  3011: [{ type: 'player', id: 'm_e3_plomsern', label: 'Posar Plom SERN' }],
-  3014: [{ type: 'player', id: 'm_e3_mapa', label: 'Solucionar Mapa', telemetry: 'qsl', chips: [{ lbl: '🔔 Blink Mapa', msg: 'Blink Mapa' }] }],
-  3016: [{ type: 'player', id: 'm_e3_proj', label: 'Obrir Projector', warn: 'Necessari per SFT.' }],
-  3020: [{ type: 'player', id: 'm_e3_pem', label: 'Solucionar PEM', chips: [{ lbl: '🔔 Blink PEM', msg: 'Blink PEM' }] }],
-  3022: [{ type: 'player', id: 'm_e3_eq', label: 'Solucionar EQ', telemetry: 'eq', chips: [{ lbl: '🔔 Blink EQ', msg: 'Blink EQ' }] }],
-  3024: [{ type: 'player', id: 'm_e3_sft', label: 'Solucionar SFT', telemetry: 'sft', chips: [{ lbl: '🔔 Blink Projector', msg: 'Blink Projector' }] }],
-  4002: [{ type: 'gm', id: 'm_e4_viatger', label: 'Viatger Entrant', chips: [{ lbl: '👻 Presagis (beep)', msg: 'Presagis' }] }],
-  4012: [{ type: 'gm', id: 'm_e4_anomalia', label: 'Anomalia', note: 'Inicia Recording i activa l’Extractor.', action: 'startRec' }],
-  4016: [
-    { type: 'prep', id: 'm_e4_prep', label: 'Prep Susto: Fum, Mirall', note: 'Recorda tapar el mirall abans de sortir!' },
-    { type: 'player', id: 'm_e4_alarma', label: 'Alarma Solucionada · 13849#' },
-  ],
-  5008: [
-    { type: 'player', id: 'm_e5_troben', label: 'Troben Plom', chips: [{ lbl: '👻 Cacofonies', msg: 'Cacofonies Passadís' }] },
-    { type: 'player', id: 'm_e5_plom', label: 'Plom Passadís', chips: [{ lbl: '🔔 Plom Passadís', msg: 'Pista Plom Passadís' }] },
-  ],
-  5020: [
-    { type: 'prep', id: 'm_e5_prep', label: 'Prep Susto: Llum, TV Off' },
-    { type: 'switch', id: 'm_e5_llum_botiga', label: '💡 Llum Botiga' },
-    { type: 'switch', id: 'm_e5_llum_storage', label: '💡 Llum Storage' },
-  ],
-  7003: [{ type: 'player', id: 'm_e7_llauna', label: 'Troben Llauna', chips: [{ lbl: '🔔 Pista Gat', msg: 'Pista Gat' }] }],
-  7008: [
-    { type: 'player', id: 'm_e7_tv', label: 'TV ON', chips: [{ lbl: '🔔 Pista TVs', msg: 'Pista TVs' }] },
-    { type: 'player', id: 'm_e7_lastrec', label: 'Last Recording', chips: [{ lbl: '🔔 Pista Last Rec', msg: 'Pista Last Rec' }] },
-  ],
-  7027: [
-    { type: 'player', id: 'm_e7_schucko', label: 'Posar Schucko' },
-    { type: 'player', id: 'm_e7_waste', label: 'Obrir Waste Door' },
-    { type: 'player', id: 'm_e7_vent', label: 'Hack Ventilador' },
-  ],
-  8003: [{ type: 'player', id: 'm_e8_u235', label: 'Solucionar U235' }],
-  8016: [{ type: 'player', id: 'm_e8_quadres', label: 'Solucionar Quadres', telemetry: 'quadres', note: 'Si falla el contacte, llisca per resoldre.' }],
-  9004: [{ type: 'player', id: 'm_e9_pers', label: 'Botó Persiana', note: 'Cicle Status: Waiting Button' }],
-  10003: [{ type: 'player', id: 'm_e10_tancar', label: 'Tancar Lab i Quarentena', note: 'Check Porta Lab: ha d’estar tancada.' }],
-};
+    function showToast(msg, undoFn = null) {
+      const el = $('#toast');
+      const msgEl = $('#toastMsg');
+      const undoEl = $('#toastUndo');
+      if (!el || !msgEl || !undoEl) return;
+      msgEl.textContent = msg;
+      lastUndo = typeof undoFn === 'function' ? undoFn : null;
+      undoEl.hidden = !lastUndo;
+      el.classList.remove('hide');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hide');
+        lastUndo = null;
+      }, lastUndo ? 4000 : 2000);
+    }
 
-const AFTER = {
-  1022: [{ type: 'gm', id: 'm_e1_tvgroc', label: 'Engegeu el tv groc..' }],
-  1024: [{ type: 'gm', id: 'm_e1_millor', label: 'Molt millor....' }],
-  1029: [{ type: 'gm', id: 'm_e1_tv', label: 'TV' }],
-  1042: [{ type: 'gm', id: 'm_e1_caixa', label: 'Caixa Enregistradora', note: 'Allibera clau i targeta de sortida.' }],
-  1046: [{ type: 'player', id: 'm_e1_porta', label: 'Obren Porta Botiga' }],
-  2011: [{ type: 'player', id: 'm_e2_obrend', label: 'Obren Despatx', chips: [{ lbl: '🔔 Pista Lector', msg: 'Pista Lector' }] }],
-  5013: [{ type: 'gm', id: 'm_e5_sortiu', label: 'Sortiu…' }],
-  5022: [
-    { type: 'prep', id: 'm_e5_portat', label: 'Porta Tras + Tlf Penjat' },
-    { type: 'prep', id: 'm_e5_retirar', label: 'Retirar Clau extractor' },
-  ],
-  6003: [{ type: 'player', id: 'm_e6_llum', label: 'Llum Despenjada' }],
-  6005: [{ type: 'player', id: 'm_e6_tarjeta', label: 'Troben Tarjeta Hab', chips: [{ lbl: '👻 Knock Knock', msg: 'Knock Knock' }] }],
-  6007: [{ type: 'player', id: 'm_e6_obren', label: 'Obren Habitació', chips: [{ lbl: '👻 Apagar Llum Hab.', msg: 'Apagar Llum Hab.' }] }],
-  6009: [{ type: 'player', id: 'm_e6_uv', label: 'Bombeta UV', warn: 'Només poden solucionar-ho ells.' }],
-  6011: [{ type: 'gm', id: 'm_e6_trucada', label: 'Trucada', chips: [{ lbl: 'Penjar Telèfon', msg: 'Penjar Telèfon' }] }],
-  6015: [{ type: 'gm', id: 'm_e6_bloq', label: 'Bloqueig Porta Hab (A)', note: 'EM Hab ON/OFF inicia escena 7.' }],
-  7022: [{ type: 'gm', id: 'm_e7_imp_ini', label: 'Impacte Inici (A)' }],
-  7023: [{ type: 'gm', id: 'm_e7_reclam', label: '👻 Reclam Despatx (B)' }],
-  7036: [
-    { type: 'player', id: 'm_e7_gas', label: 'Solve Gas', telemetry: 'gas', chips: [{ lbl: '🔔 Pista Gasos', msg: 'Pista Gasos' }] },
-    { type: 'gm', id: 'm_e7_gate', label: 'Open Gate', note: 'Esperar que tots siguin davant gate.' },
-  ],
-  8010: [
-    { type: 'player', id: 'm_e8_knock', label: 'Knock TV', note: 'Només després de U235 Open.' },
-    { type: 'gm', id: 'm_e8_calaix', label: 'Stop Calaix', note: 'Para el cicle i el deixa obert.', chips: [{ lbl: '⏻ Control Calaix', msg: 'Control Calaix' }] },
-  ],
-  8018: [{ type: 'player', id: 'm_e8_vial', label: 'Obtindre Vial Rellotge' }],
-  8019: [
-    { type: 'player', id: 'm_e8_posar', label: 'Posar Càrrega' },
-    { type: 'player', id: 'm_e8_anim', label: 'Animació Càrrega' },
-  ],
-  8021: [
-    { type: 'player', id: 'm_e8_comp', label: 'Tancar Comporta' },
-    { type: 'player', id: 'm_e8_trans', label: 'Transfer Energy · Passat!' },
-  ],
-  9005: [
-    { type: 'gm', id: 'm_e9_reixa', label: 'Tancar Reixa (D)', note: 'Inicia el viatge (03:00).', action: 'trip', chips: [{ lbl: '⏻ Forçar Inici', msg: 'Forçar Inici' }] },
-    { type: 'prep', id: 'm_e9_clima', label: 'Parar Clima', note: 'Evita escampar fum quan surten màquina.' },
-  ],
-  9013: [
-    { type: 'player', id: 'm_e9_arreglada', label: 'Sala Arreglada', note: 'Pots obrir porta amb botó D.' },
-    { type: 'player', id: 'm_e9_tarj', label: 'Tarjetero penjat, plom tret' },
-  ],
-  10003: [
-    { type: 'player', id: 'm_e10_surten', label: 'Surten de la TM', note: 'Video > 200 s → 10 min · < 200 s → 5 min' },
-    { type: 'player', id: 'm_e10_bit', label: 'Back in Time', note: 'Video < 90 s: discurs abans; sinó durant.' },
-    { type: 'prep', id: 'm_e10_clima', label: 'Posar Clima', note: 'Quan ja han sortit.' },
-  ],
-};
+    const running = () => !!(g && !g.end);
+    const cumulative = n => plan.slice(0, n + 1).reduce((a, b) => a + b, 0);
+    const eachScene = cb => titles.map((v, i) => (i ? cb(i) : '')).join('');
+    const hintCount = n => (n === 1 ? '1 pista' : n + ' pistes');
+    const hintList = n => visible.filter(x => x.type === 'PISTA' && x.n === n);
+    function elapsed(s, n, t = Date.now()) {
+      let sum = 0;
+      s.visits.forEach((v, i) => {
+        if (v.n === n) sum += Math.max(0, (s.visits[i + 1]?.t || s.end || t) - v.t);
+      });
+      return sum;
+    }
+    function progress(n) {
+      const a = needed(n);
+      return [a.filter(x => g.done[x.k]).length, a.length];
+    }
 
-const IMPACT_CONTROLS = {
-  4023: { rows: [{ id: 'm_e4_mirall', label: 'Mirall Pressed', action: 'stopRec' }], showRec: true },
-  5020: {
-    rows: [
-      { id: 'm_e5_llumf', label: '1. Llum Fons · 10s', action: 'timer:e5' },
-      { id: 'm_e5_bo', label: '2. Black Out (1/3 · A)' },
-      { id: 'm_e5_flash', label: '3. Flash (2/3 · A)' },
-      { id: 'm_e5_aire', label: '4. Ducha Aire (3/3 · A)' },
-    ],
-    mysteryNote: true,
-  },
-  7024: {
-    rows: [
-      { id: 'm_e7_imp_fin', label: 'Impacte - Final (C)' },
-      { id: 'm_e7_post', label: 'Post Impacte' },
-    ],
-  },
-  8019: { rows: [{ id: 'm_e8_zonaa', label: 'Impacte Zona A' }] },
-  10018: {
-    telemetry: 'e10',
-    rows: [
-      { id: 'm_e10_claus', label: 'Tirar Claus' },
-      { id: 'm_e10_pistons', label: 'Obrir Pistons (C)' },
-      { id: 'm_e10_final', label: 'Final (D)' },
-    ],
-  },
-};
+    // ---------- MAX/MSP CHRONOLOGICAL HOOKS ----------
+    // Left swipe (←) = SOLVE / BANG (protected)
+    // Right swipe (→) = rightAction (Blink / Pista / Efecte) when present
+    const SCENE_TOP = {
+      1: {
+        heading: 'Obertura de la botiga',
+        items: [
+          { type: 'switch', id: 'm_e1_lights', label: 'Llums Aparador', note: 'Activa la botiga abans d’obrir.' },
+          { type: 'gm', id: 'm_e1_obrir', label: 'Obrir Entrada', note: 'EL CINTURÓ! Esperar 30 segons.', readout: 'timerE1', rightAction: { label: 'Motor Entrada', icon: '⏻', path: '/e1/motor_entrada' } },
+          { type: 'gm', id: 'm_e1_tancar', label: 'Tancar Entrada', note: '1 click físic (o 3 clicks). Si s’encalla: apagar motor.' },
+        ],
+      },
+      6: {
+        heading: 'Preparació · Escena 6',
+        items: [
+          { type: 'prep', id: 'm_e6_bit', label: 'Back-in-time a Resolume' },
+          { type: 'player', id: 'm_e6_palanca', label: 'Palanca', rightAction: { label: 'Force Palanca', icon: '⏻', path: '/e6/force_palanca' } },
+          { type: 'player', id: 'm_e6_plom', label: 'Plom Passadís' },
+        ],
+      },
+      7: {
+        heading: 'Arribada al laboratori',
+        items: [
+          { type: 'prep', id: 'm_e7_col', label: 'Columna, Quad., Lab (B)', note: 'Canviar la columna de lloc.' },
+          { type: 'player', id: 'm_e7_lab', label: 'Arriben al Lab', rightAction: { label: 'Obrir Lab', icon: '🔒', path: '/e7/unlock_lab' } },
+          { type: 'gm', id: 'm_e7_desbloq', label: 'Desbloqueig Porta Hab', note: 'Torna la llum a Hab i para llum Passadís.' },
+        ],
+      },
+    };
 
-// ---------- PACING ----------
-function paceAt(t) {
-  const n = g.n;
-  const spent = elapsed(g, n, t);
-  const played = Math.max(0, t - g.start);
-  const leftHere = Math.max(0, plan[n] * MIN - spent);
-  const rest = (120 - cumulative(n)) * MIN;
-  const delta = Math.round((played + leftHere + rest - LIMIT) / 1000) * 1000;
-  const toChange = cumulative(n) * MIN - played;
-  const close = toChange > 0 && toChange <= Math.min(3 * MIN, plan[n] * MIN * 0.2);
-  const hasHint = hintList(n).some(x => !g.hints.some(e => e.k === x.k));
-  const advice = hasHint ? 'Valora una pista' : n === 9 ? 'Prioritza la reposició' : n === 10 ? 'Guia la sortida' : 'Revisa el pas pendent';
-  let level, title, tip;
-  if (played >= LIMIT) { level = 'red'; title = 'Temps exhaurit'; tip = 'Extra ' + dur(played - LIMIT); }
-  else if (delta >= 3 * MIN) { level = 'red'; title = dur(delta) + ' de retard'; tip = advice; }
-  else if (delta >= MIN) { level = 'golden'; title = dur(delta) + ' de retard'; tip = hasHint ? 'Prepara una pista' : advice; }
-  else if (delta <= -MIN) { level = 'mint'; title = dur(delta) + ' de marge'; tip = 'Deixa’ls jugar'; }
-  else if (close || toChange <= 0) { level = 'golden'; title = toChange > 0 ? 'Canvi en ' + dur(toChange) : 'Canvi previst ara'; tip = hasHint ? 'Valora una pista' : 'Prepara el canvi'; }
-  else { level = 'mint'; title = 'Bon ritme'; tip = 'Deixa’ls jugar'; }
-  return { level, title, tip, delta, toChange, leftHere, rest, played, hasHint };
-}
+    const BEFORE = {
+      2003: [{ type: 'player', id: 'm_e2_palanca', label: 'Palanca', rightAction: { label: 'Pista GoP', icon: '🔔', path: '/e2/pista_gop' } }],
+      2010: [
+        { type: 'player', id: 'm_e2_plomb', label: 'Plom Botiga', warn: 'No fer-ho mentre col·loquen ploms (es descuadren les llums).', rightAction: { label: 'Lights OFF!', icon: '💡', path: '/e2/lights_off' } },
+        { type: 'player', id: 'm_e2_plomd', label: 'Plom Despatx', rightAction: { label: 'Plom Despatx', icon: '🔔', path: '/e2/pista_plom_despatx' } },
+      ],
+      3003: [
+        { type: 'player', id: 'm_e3_vhs', label: 'VHS al Video', rightAction: { label: 'Pista Càmera', icon: '🔔', path: '/e3/pista_camara' } },
+        { type: 'gm', id: 'm_e3_skip_video', label: '👻 Skip Video', note: 'Només si cal saltar la gravació VHS.' },
+      ],
+      3009: [{ type: 'player', id: 'm_e3_cendrer', label: 'Trobar Cendrer', rightAction: { label: 'Blink Escriptori', icon: '🔔', path: '/e3/blink_escriptori' } }],
+      3011: [{ type: 'player', id: 'm_e3_plomsern', label: 'Posar Plom SERN' }],
+      3014: [{ type: 'player', id: 'm_e3_mapa', label: 'Solucionar Mapa', telemetry: 'qsl', rightAction: { label: 'Blink Mapa', icon: '🔔', path: '/e3/blink_mapa' } }],
+      3016: [{ type: 'player', id: 'm_e3_proj', label: 'Obrir Projector', warn: 'Necessari per SFT.' }],
+      3020: [{ type: 'player', id: 'm_e3_pem', label: 'Solucionar PEM', rightAction: { label: 'Blink PEM', icon: '🔔', path: '/e3/blink_pem' } }],
+      3022: [{ type: 'player', id: 'm_e3_eq', label: 'Solucionar EQ', telemetry: 'eq', rightAction: { label: 'Blink EQ', icon: '🔔', path: '/e3/blink_eq' } }],
+      3024: [{ type: 'player', id: 'm_e3_sft', label: 'Solucionar SFT', telemetry: 'sft', rightAction: { label: 'Blink Projector', icon: '🔔', path: '/e3/blink_projector' } }],
+      4002: [{ type: 'gm', id: 'm_e4_viatger', label: 'Viatger Entrant', rightAction: { label: 'Presagis', icon: '👻', path: '/e4/presagis' } }],
+      4012: [{ type: 'gm', id: 'm_e4_anomalia', label: 'Anomalia', note: 'ON amb Anomalia · OFF amb Mirall pressed.', readout: 'timerE4Rec' }],
+      4016: [
+        { type: 'prep', id: 'm_e4_prep', label: 'Prep Susto: Fum, Mirall', note: 'Recorda tapar el mirall abans de sortir!' },
+        { type: 'player', id: 'm_e4_alarma', label: 'Alarma Solucionada · 13849#' },
+      ],
+      5008: [
+        { type: 'player', id: 'm_e5_troben', label: 'Troben Plom', rightAction: { label: 'Cacofonies', icon: '👻', path: '/e5/cacofonias' } },
+        { type: 'player', id: 'm_e5_plom', label: 'Plom Passadís', rightAction: { label: 'Plom Passadís', icon: '🔔', path: '/e5/pista_plom' } },
+      ],
+      5020: [
+        { type: 'prep', id: 'm_e5_prep', label: 'Prep Susto: Llum, TV Off' },
+        { type: 'switch', id: 'm_e5_llum_botiga', label: '💡 Llum Botiga' },
+        { type: 'switch', id: 'm_e5_llum_storage', label: '💡 Llum Storage' },
+      ],
+      7003: [{ type: 'player', id: 'm_e7_llauna', label: 'Troben Llauna', rightAction: { label: 'Pista Gat', icon: '🔔', path: '/e7/pista_gat' } }],
+      7008: [
+        { type: 'player', id: 'm_e7_tv', label: 'TV ON', rightAction: { label: 'Pista TVs', icon: '🔔', path: '/e7/pista_tvs' } },
+        { type: 'player', id: 'm_e7_lastrec', label: 'Last Recording', rightAction: { label: 'Pista Last Rec', icon: '🔔', path: '/e7/pista_last_rec' } },
+      ],
+      7027: [
+        { type: 'player', id: 'm_e7_schucko', label: 'Posar Schucko' },
+        { type: 'player', id: 'm_e7_waste', label: 'Obrir Waste Door' },
+        { type: 'player', id: 'm_e7_vent', label: 'Hack Ventilador' },
+      ],
+      8003: [{ type: 'player', id: 'm_e8_u235', label: 'Solucionar U235' }],
+      8016: [{ type: 'player', id: 'm_e8_quadres', label: 'Solucionar Quadres', telemetry: 'quadres', note: 'Si falla el contacte, llisca ← per resoldre.' }],
+      9004: [{ type: 'player', id: 'm_e9_pers', label: 'Botó Persiana', note: 'Cicle Status: Waiting Button' }],
+      10003: [{ type: 'player', id: 'm_e10_tancar', label: 'Tancar Lab i Quarentena', note: 'Check Porta Lab: ha d’estar tancada.', readout: 'timerE10Quar' }],
+    };
 
-// ---------- TEXT FORMATTING ----------
-function formatLine(row) {
-  const y = local(g.start).year;
-  const who = row.n === 7 ? g.runner : g.speaker;
-  const raw = actions[row.k] || (g.lang ? TX[row.id][g.lang - 1] : row.body);
-  const name = who != null ? (g.names[who] || '').trim() : '';
-  return esc(raw)
-    .replace(/\s*(\([^()]*\))\s*/g, '<i>$1</i>')
-    .replaceAll('[ANY ACTUAL]', `<mark>${y}</mark>`)
-    .replaceAll('[NOM]', `<mark>${esc(name) || '[NOM]'}</mark>`);
-}
+    const AFTER = {
+      1022: [{ type: 'gm', id: 'm_e1_tvgroc', label: 'Engegeu el tv groc..' }],
+      1024: [{ type: 'gm', id: 'm_e1_millor', label: 'Molt millor....' }],
+      1029: [{ type: 'gm', id: 'm_e1_tv', label: 'TV' }],
+      1042: [{ type: 'gm', id: 'm_e1_caixa', label: 'Caixa Enregistradora', note: 'Allibera clau i targeta de sortida.' }],
+      1046: [{ type: 'player', id: 'm_e1_porta', label: 'Obren Porta Botiga' }],
+      2011: [{ type: 'player', id: 'm_e2_obrend', label: 'Obren Despatx', rightAction: { label: 'Pista Lector', icon: '🔔', path: '/e2/pista_lector' } }],
+      5013: [{ type: 'gm', id: 'm_e5_sortiu', label: 'Sortiu…' }],
+      5022: [
+        { type: 'prep', id: 'm_e5_portat', label: 'Porta Tras + Tlf Penjat' },
+        { type: 'prep', id: 'm_e5_retirar', label: 'Retirar Clau extractor' },
+      ],
+      6003: [{ type: 'player', id: 'm_e6_llum', label: 'Llum Despenjada' }],
+      6005: [{ type: 'player', id: 'm_e6_tarjeta', label: 'Troben Tarjeta Hab', rightAction: { label: 'Knock Knock', icon: '👻', path: '/e6/knock_knock' } }],
+      6007: [{ type: 'player', id: 'm_e6_obren', label: 'Obren Habitació', rightAction: { label: 'Apagar Llum Hab.', icon: '👻', path: '/e6/apagar_llum_hab' } }],
+      6009: [{ type: 'player', id: 'm_e6_uv', label: 'Bombeta UV', warn: 'Només poden solucionar-ho ells.' }],
+      6011: [{ type: 'gm', id: 'm_e6_trucada', label: 'Trucada', rightAction: { label: 'Penjar Telèfon', icon: '📵', path: '/e6/penjar_telefon' } }],
+      6015: [{ type: 'gm', id: 'm_e6_bloq', label: 'Bloqueig Porta Hab (A)', note: 'EM Hab ON/OFF inicia escena 7.' }],
+      7022: [{ type: 'gm', id: 'm_e7_imp_ini', label: 'Impacte Inici (A)' }],
+      7023: [{ type: 'gm', id: 'm_e7_reclam', label: '👻 Reclam Despatx (B)' }],
+      7036: [
+        { type: 'player', id: 'm_e7_gas', label: 'Solve Gas', telemetry: 'gas', rightAction: { label: 'Pista Gasos', icon: '🔔', path: '/e7/pista_gasos' } },
+        { type: 'gm', id: 'm_e7_gate', label: 'Open Gate', note: 'Esperar que tots siguin davant gate.' },
+      ],
+      8010: [
+        { type: 'player', id: 'm_e8_knock', label: 'Knock TV', note: 'Només després de U235 Open.' },
+        { type: 'gm', id: 'm_e8_calaix', label: 'Stop Calaix', note: 'Para el cicle i el deixa obert.', rightAction: { label: 'Control Calaix', icon: '⏻', path: '/e8/control_calaix' } },
+      ],
+      8018: [{ type: 'player', id: 'm_e8_vial', label: 'Obtindre Vial Rellotge' }],
+      8019: [
+        { type: 'player', id: 'm_e8_posar', label: 'Posar Càrrega' },
+        { type: 'player', id: 'm_e8_anim', label: 'Animació Càrrega' },
+      ],
+      8021: [
+        { type: 'player', id: 'm_e8_comp', label: 'Tancar Comporta' },
+        { type: 'player', id: 'm_e8_trans', label: 'Transfer Energy · Passat!' },
+      ],
+      9005: [
+        { type: 'gm', id: 'm_e9_reixa', label: 'Tancar Reixa (D)', note: 'Inicia el viatge (03:00).', readout: 'timerE9', rightAction: { label: 'Forçar Inici', icon: '⏻', path: '/e9/forcar_inici' } },
+        { type: 'prep', id: 'm_e9_clima', label: 'Parar Clima', note: 'Evita escampar fum quan surten màquina.' },
+      ],
+      9013: [
+        { type: 'player', id: 'm_e9_arreglada', label: 'Sala Arreglada', note: 'Pots obrir porta amb botó D.' },
+        { type: 'player', id: 'm_e9_tarj', label: 'Tarjetero penjat, plom tret' },
+      ],
+      10003: [
+        { type: 'player', id: 'm_e10_surten', label: 'Surten de la TM', note: 'Video > 200 s → 10 min · < 200 s → 5 min' },
+        { type: 'player', id: 'm_e10_bit', label: 'Back in Time', note: 'Video < 90 s: discurs abans; sinó durant.' },
+        { type: 'prep', id: 'm_e10_clima', label: 'Posar Clima', note: 'Quan ja han sortit.' },
+      ],
+    };
 
-function sftFreqText() {
-  const m = local(g.start);
-  const f = freqs[m.year]?.[Number(m.month) - 1];
-  return `${m.month}/${m.year} · ${f ? fmt(f / 10) + ' MHz' : 'Consulta annex SFT'}`;
-}
+    const IMPACT_CONTROLS = {
+      4023: { rows: [{ id: 'm_e4_mirall', label: 'Mirall Pressed' }], readout: 'timerE4Rec' },
+      5020: {
+        rows: [
+          { id: 'm_e5_llumf', label: '1. Llum Fons · mín. 10 s', readout: 'timerE5' },
+          { id: 'm_e5_bo', label: '2. Black Out (1/3 · A)' },
+          { id: 'm_e5_flash', label: '3. Flash (2/3 · A)' },
+          { id: 'm_e5_aire', label: '4. Ducha Aire (3/3 · A)' },
+        ],
+        mysteryNote: true,
+      },
+      7024: {
+        rows: [
+          { id: 'm_e7_imp_fin', label: 'Impacte - Final (C)' },
+          { id: 'm_e7_post', label: 'Post Impacte' },
+        ],
+      },
+      8019: { rows: [{ id: 'm_e8_zonaa', label: 'Impacte Zona A' }] },
+      10018: {
+        telemetry: 'e10',
+        rows: [
+          { id: 'm_e10_claus', label: 'Tirar Claus' },
+          { id: 'm_e10_pistons', label: 'Obrir Pistons (C)' },
+          { id: 'm_e10_final', label: 'Final (D)' },
+          { id: 'm_e10_err_x', label: 'Error · X: confirmar' },
+          { id: 'm_e10_err_o', label: 'Error · O: llençar claus' },
+        ],
+      },
+    };
 
-// ---------- BRAND & HOME ----------
-function brand() {
-  return `<div class="brandline"><div class="brand">Radios Novikov<small>game master</small></div><div class="seg"><button type="button" data-act="reset">Reset</button><button type="button" data-act="noop" aria-pressed="true">Guió</button></div></div>`;
-}
+    // ---------- PACING ----------
+    function paceAt(t) {
+      const n = g.n;
+      const spent = elapsed(g, n, t);
+      const played = Math.max(0, t - g.start);
+      const leftHere = Math.max(0, plan[n] * MIN - spent);
+      const rest = (120 - cumulative(n)) * MIN;
+      const delta = Math.round((played + leftHere + rest - LIMIT) / 1000) * 1000;
+      const toChange = cumulative(n) * MIN - played;
+      const close = toChange > 0 && toChange <= Math.min(3 * MIN, plan[n] * MIN * 0.2);
+      const hasHint = hintList(n).some(x => !g.hints.some(e => e.k === x.k));
+      const advice = hasHint ? 'Valora una pista' : n === 9 ? 'Prioritza la reposició' : n === 10 ? 'Guia la sortida' : 'Revisa el pas pendent';
+      let level, title, tip;
+      if (played >= LIMIT) { level = 'red'; title = 'Temps exhaurit'; tip = 'Extra ' + dur(played - LIMIT); }
+      else if (delta >= 3 * MIN) { level = 'red'; title = dur(delta) + ' de retard'; tip = advice; }
+      else if (delta >= MIN) { level = 'golden'; title = dur(delta) + ' de retard'; tip = hasHint ? 'Prepara una pista' : advice; }
+      else if (delta <= -MIN) { level = 'mint'; title = dur(delta) + ' de marge'; tip = 'Deixa’ls jugar'; }
+      else if (close || toChange <= 0) { level = 'golden'; title = toChange > 0 ? 'Canvi en ' + dur(toChange) : 'Canvi previst ara'; tip = hasHint ? 'Valora una pista' : 'Prepara el canvi'; }
+      else { level = 'mint'; title = 'Bon ritme'; tip = 'Deixa’ls jugar'; }
+      return { level, title, tip, delta, toChange, leftHere, rest, played, hasHint };
+    }
 
-function renderHome() {
-  const langBar = `<div class="seg wide">${codes.map((c, i) => `<button type="button" data-act="setup-lang:${i}" aria-pressed="${setupLang === i}">${languages[i]}</button>`).join('')}</div>`;
-  const modeBar = `<div class="seg wide"><button type="button" data-act="setup-mode:HORROR" aria-pressed="${setupMode === 'HORROR'}">HORROR</button><button type="button" data-act="setup-mode:MYSTERY" aria-pressed="${setupMode === 'MYSTERY'}">MYSTERY</button></div>`;
-  return `
+    // ---------- TEXT FORMATTING ----------
+    function formatLine(row) {
+      const y = local(g.start).year;
+      const who = row.n === 7 ? g.runner : g.speaker;
+      const raw = actions[row.k] || (g.lang ? TX[row.id][g.lang - 1] : row.body);
+      const name = who != null ? (g.names[who] || '').trim() : '';
+      return esc(raw)
+        .replace(/\s*(\([^()]*\))\s*/g, '<i>$1</i>')
+        .replaceAll('[ANY ACTUAL]', `<mark>${y}</mark>`)
+        .replaceAll('[NOM]', `<mark>${esc(name) || '[NOM]'}</mark>`);
+    }
+
+    function sftFreqText() {
+      const m = local(g.start);
+      const f = freqs[m.year]?.[Number(m.month) - 1];
+      return `${m.month}/${m.year} · ${f ? fmt(f / 10) + ' MHz' : 'Consulta annex SFT'}`;
+    }
+
+    function readoutLabel(key) {
+      if (!g || !g.max || !g.max.telemetry) return '';
+      const v = g.max.telemetry[key];
+      if (key === 'timerE1') return `MAX · ${v != null ? fmtMaxSec(v) : '—'} (obj. 30 s)`;
+      if (key === 'timerE4Rec') return `MAX · REC ${v != null ? fmtMaxSec(v) : '—'}`;
+      if (key === 'timerE5') return `MAX · ${v != null ? fmtMaxSec(v) : '—'} (mín. 10 s)`;
+      if (key === 'timerE9') return `MAX · ${v != null ? fmtMaxMMSS(v) : '00:00'} / 03:00`;
+      if (key === 'timerE10Quar') return `MAX · Quarantena ${v != null ? fmtMaxMMSS(v) : '—'}`;
+      return '';
+    }
+
+    function refreshMaxReadouts() {
+      if (!running()) return;
+      for (const el of $$('[data-max-val]')) {
+        const k = el.dataset.maxVal;
+        const v = g.max.telemetry[k];
+        el.textContent = readoutLabel(k);
+        el.classList.toggle('active', v != null && Number(v) > 0);
+      }
+    }
+
+    // ---------- BRAND & HOME ----------
+    function brand() {
+      return `<div class="brandline"><div class="brand">Radios Novikov<small>game master</small></div><div class="seg"><button type="button" data-act="reset">Reset</button><button type="button" data-act="noop" aria-pressed="true">Guió</button></div></div>`;
+    }
+
+    function renderHome() {
+      const langBar = `<div class="seg wide">${codes.map((c, i) => `<button type="button" data-act="setup-lang:${i}" aria-pressed="${setupLang === i}">${languages[i]}</button>`).join('')}</div>`;
+      const modeBar = `<div class="seg wide"><button type="button" data-act="setup-mode:HORROR" aria-pressed="${setupMode === 'HORROR'}">HORROR</button><button type="button" data-act="setup-mode:MYSTERY" aria-pressed="${setupMode === 'MYSTERY'}">MYSTERY</button></div>`;
+      return `
     <div class="home">
       ${brand()}
       <section class="hero">
@@ -986,170 +2416,170 @@ function renderHome() {
         <button type="button" data-act="archive">${ic('history')} Historial de partides <small>${db.history.length}</small> ${ic('right')}</button>
       </div>
     </div>`;
-}
+    }
 
-// ---------- SWIPE WRAPPER ----------
-function wrapSwipe({ id, label, kind, action, isDone, fgClass, innerHtml }) {
-  const trayCls = isDone ? 'undo' : (kind === 'player' ? 'solve' : 'gm');
-  const trayIcon = isDone ? '↩' : (kind === 'player' ? '✓' : '▶');
-  const trayTxt = isDone ? 'Desfer' : (kind === 'player' ? 'SOLVE' : 'ACTIVAR');
-  const tx = openSwipeId === id ? 'transform:translateX(-116px)' : '';
-  return `
+    // ---------- BIDIRECTIONAL SPARK-STYLE SWIPE WRAPPER ----------
+    function wrapSwipe({ id, label, kind, isDone, fgClass, innerHtml, rightAction = null }) {
+      const leftTone = isDone ? 'tone-undo' : (kind === 'player' ? 'tone-solve' : 'tone-bang');
+      const leftIcon = isDone ? '↩' : (kind === 'player' ? '✓' : '▶');
+      const leftText = isDone ? 'Desfer' : (kind === 'player' ? 'SOLVE' : 'BANG');
+
+      const rightLayer = rightAction
+        ? `<div class="swipe-bg left-side tone-blink" data-bg-right="${id}">
+         <span class="swipe-bg-pill"><span>${esc(rightAction.icon)}</span><span>${esc(rightAction.label)}</span></span>
+       </div>`
+        : '';
+
+      return `
     <div class="swipe-wrap" data-swipe-wrap="${id}">
-      <div class="swipe-tray ${trayCls}">
-        <button type="button" class="swipe-action-btn" data-swipe-exec="${id}" data-label="${esc(label)}" data-act-name="${esc(action || '')}">
-          <span style="font-size:18px;line-height:1">${trayIcon}</span>
-          <span>${trayTxt}</span>
-        </button>
+      ${rightLayer}
+      <div class="swipe-bg right-side ${leftTone}" data-bg-left="${id}">
+        <span class="swipe-bg-pill"><span>${leftIcon}</span><span>${leftText}</span></span>
       </div>
-      <div class="swipe-fg ${fgClass}" data-swipe-fg="${id}" data-swipe-kind="${kind}" data-swipe-label="${esc(label)}" data-swipe-act="${esc(action || '')}" data-swipe-done="${isDone ? '1' : '0'}" style="${tx}">
+      <div class="swipe-fg ${fgClass}"
+        data-swipe-fg="${id}"
+        data-swipe-kind="${kind}"
+        data-swipe-label="${esc(label)}"
+        data-swipe-done="${isDone ? '1' : '0'}"
+        data-right-label="${rightAction ? esc(rightAction.icon + ' ' + rightAction.label) : ''}"
+        data-right-path="${rightAction ? esc(rightAction.path) : ''}">
         ${innerHtml}
       </div>
     </div>`;
-}
+    }
 
-// ---------- INLINE TELEMETRY ----------
-function renderTelemetry(kind) {
-  const mx = g.max;
-  if (kind === 'qsl') {
-    const cnt = Object.values(mx.qsl).filter(Boolean).length;
-    return `<div class="tel-wrap">${Object.entries(mx.qsl).map(([city, ok]) =>
-      `<button type="button" class="chip big ${ok ? 'ok' : ''}" data-qsl="${esc(city)}">${ok ? '✓ ' : ''}${esc(city)}</button>`
-    ).join('')}<span class="mono muted" style="font-size:12px;margin-left:auto">${cnt}/7</span></div>`;
-  }
-  if (kind === 'eq') {
-    const eq = mx.eq;
-    const ok = eq.spin === 2 && eq.phase === 90 && eq.energy === 100;
-    return `<div class="tel-wrap mono tabular" style="font-size:12px">
-      <span class="chip ${eq.spin === 2 ? 'ok' : ''}">Spin ${eq.spin.toFixed(1)}/2</span>
-      <span class="chip ${eq.phase === 90 ? 'ok' : ''}">Phase ${eq.phase.toFixed(1)}/90</span>
-      <span class="chip ${eq.energy === 100 ? 'ok' : ''}">Energy ${eq.energy}/100</span>
-      <button type="button" class="chip" data-act="sim-eq" style="margin-left:auto">${ok ? '↻ Reset' : 'Simular OK'}</button>
+    // ---------- READ-ONLY INLINE TELEMETRY ----------
+    function renderTelemetry(kind, parentDone) {
+      const mx = g.max;
+      if (kind === 'qsl') {
+        const entries = Object.entries(mx.qsl);
+        const cnt = entries.filter(([, ok]) => ok || parentDone).length;
+        return `<div class="tel-wrap">
+      ${entries.map(([city, ok]) => `<span class="ro-pill ${ok || parentDone ? 'ok' : ''}">${ok || parentDone ? '✓ ' : ''}${esc(city)}</span>`).join('')}
+      <span class="ro-note">MAX · ${cnt}/7 postals (llisca ← per resoldre tot el mapa)</span>
     </div>`;
-  }
-  if (kind === 'sft') {
-    return `<div class="tel-wrap mono" style="font-size:12px">
-      <span class="chip active">${esc(sftFreqText())}</span>
-      <span class="chip">FM · No Mute</span>
+      }
+      if (kind === 'eq') {
+        const eq = mx.eq;
+        const allOk = parentDone || (eq.spin === 2 && eq.phase === 90 && eq.energy === 100);
+        return `<div class="tel-wrap">
+      <span class="ro-pill ${parentDone || eq.spin === 2 ? 'ok' : ''}">Spin ${parentDone ? '2.0' : eq.spin.toFixed(1)}/2</span>
+      <span class="ro-pill ${parentDone || eq.phase === 90 ? 'ok' : ''}">Phase ${parentDone ? '90.0' : eq.phase.toFixed(1)}/90</span>
+      <span class="ro-pill ${parentDone || eq.energy === 100 ? 'ok' : ''}">Energy ${parentDone ? 100 : eq.energy}/100</span>
+      <span class="ro-note">${allOk ? 'MAX · EQ resolt' : 'MAX · lectura orientativa'}</span>
     </div>`;
-  }
-  if (kind === 'gas') {
-    const okCnt = mx.gases.filter(x => Math.abs(x.val - x.target) <= 0.15).length;
-    return `<div class="gas-list">${mx.gases.map((x, idx) => {
-      const ok = Math.abs(x.val - x.target) <= 0.15;
-      const pct = Math.min(100, Math.round((x.val / x.max) * 100));
-      const tPct = Math.round((x.target / x.max) * 100);
-      return `<div class="gas-row">
-        <span class="gas-name truncate ${ok ? 'ok' : ''}">${esc(x.name)}</span>
-        <div class="gas-bar">
-          <div class="gas-fill" style="width:${pct}%;background:${ok ? 'var(--mint)' : 'var(--amber)'}"></div>
-          <div class="gas-target" style="left:${tPct}%"></div>
-          <input type="range" min="0" max="${x.max}" step="0.05" value="${x.val}" data-gas="${idx}" aria-label="${esc(x.name)}">
-        </div>
-        <span class="gas-val tabular ${ok ? 'ok' : ''}">${x.val.toFixed(1)}/${x.target.toFixed(1)}</span>
-      </div>`;
-    }).join('')}
-    <div style="display:flex;align-items:center;justify-content:space-between;font:12px var(--mono);padding-top:2px">
-      <span class="muted">${okCnt}/5 gasos OK</span>
-      <button type="button" class="chip" data-act="sim-gas">Simular tots OK</button>
-    </div></div>`;
-  }
-  if (kind === 'quadres') {
-    const cnt = Object.values(mx.quadres).filter(Boolean).length;
-    return `<div class="tel-wrap">${Object.entries(mx.quadres).map(([yr, ok]) =>
-      `<button type="button" class="chip big mono ${ok ? 'ok' : ''}" data-quad="${yr}">${ok ? '✓ ' : ''}${yr}</button>`
-    ).join('')}<span class="mono muted" style="font-size:12px;margin-left:auto">${cnt}/5</span></div>`;
-  }
-  if (kind === 'e10') {
-    const steps = ['Glitch 0', 'Vídeo 12', 'Persiana 31', 'Clau 50'];
-    return `<div class="e10-grid">${steps.map((lbl, i) =>
-      `<button type="button" class="chip big mono ${i <= mx.e10Step ? 'ok' : ''}" data-e10="${i}" style="justify-content:center;padding:8px">${lbl}</button>`
-    ).join('')}</div>
-    <div class="tel-wrap" style="margin-top:8px">
-      <span class="muted" style="font-size:12px">Error:</span>
-      <button type="button" class="chip mono" data-maxmsg="X: confirmar">X: confirmar</button>
-      <button type="button" class="chip mono" data-maxmsg="O: llençar claus">O: llençar claus</button>
+      }
+      if (kind === 'sft') {
+        return `<div class="tel-wrap">
+      <span class="ro-pill active">${esc(sftFreqText())}</span>
+      <span class="ro-pill">FM · No Mute</span>
     </div>`;
-  }
-  return '';
-}
+      }
+      if (kind === 'gas') {
+        const okCnt = mx.gases.filter(x => parentDone || Math.abs(x.val - x.target) <= 0.15).length;
+        return `<div class="gas-list">
+      ${mx.gases.map(x => {
+          const ok = parentDone || Math.abs(x.val - x.target) <= 0.15;
+          const shown = parentDone ? x.target : x.val;
+          const pct = Math.min(100, Math.round((shown / x.max) * 100));
+          const tPct = Math.round((x.target / x.max) * 100);
+          return `<div class="gas-row">
+          <span class="gas-name truncate ${ok ? 'ok' : ''}">${esc(x.name)}</span>
+          <div class="gas-bar">
+            <div class="gas-fill" style="width:${pct}%;background:${ok ? 'var(--mint)' : 'var(--amber)'}"></div>
+            <div class="gas-target" style="left:${tPct}%"></div>
+          </div>
+          <span class="gas-val tabular ${ok ? 'ok' : ''}">${shown.toFixed(1)}/${x.target.toFixed(1)}</span>
+        </div>`;
+        }).join('')}
+      <span class="ro-note">MAX · ${okCnt}/5 gasos en verd (lectura orientativa)</span>
+    </div>`;
+      }
+      if (kind === 'quadres') {
+        const entries = Object.entries(mx.quadres);
+        const cnt = entries.filter(([, ok]) => ok || parentDone).length;
+        return `<div class="tel-wrap">
+      ${entries.map(([yr, ok]) => `<span class="ro-pill ${ok || parentDone ? 'ok' : ''}">${ok || parentDone ? '✓ ' : ''}${yr}</span>`).join('')}
+      <span class="ro-note">MAX · ${cnt}/5 contactes</span>
+    </div>`;
+      }
+      if (kind === 'e10') {
+        const steps = ['Glitch 0', 'Vídeo 12', 'Persiana 31', 'Clau 50'];
+        return `<div class="e10-grid">${steps.map((lbl, i) =>
+          `<span class="ro-pill ${i <= mx.e10Step ? 'ok' : ''}" style="text-align:center;padding:7px 6px">${i <= mx.e10Step ? '✓ ' : ''}${lbl}</span>`
+        ).join('')}</div>`;
+      }
+      return '';
+    }
 
-function renderChips(chips) {
-  if (!chips || !chips.length) return '';
-  return `<div class="chips-row">${chips.map(c =>
-    `<button type="button" class="chip big" data-chip-act="${esc(c.act || '')}" data-chip-msg="${esc(c.msg || c.lbl)}">${esc(c.lbl)}</button>`
-  ).join('')}</div>`;
-}
+    // ---------- CARD RENDERERS ----------
+    function renderMaxCard(it) {
+      const isDone = !!g.max.done[it.id];
 
-// ---------- CARD RENDERERS ----------
-function renderMaxCard(it) {
-  const isDone = !!g.max.done[it.id];
-
-  if (it.type === 'switch') {
-    return `<div class="switch-card">
+      if (it.type === 'switch') {
+        return `<div class="switch-card">
       <div class="card-body">
         <div class="max-title">${esc(it.label)}</div>
         ${it.note ? `<div class="max-note">${esc(it.note)}</div>` : ''}
       </div>
       <button type="button" class="ios-switch" role="switch" aria-checked="${isDone ? 'true' : 'false'}" data-switch="${it.id}" data-label="${esc(it.label)}" aria-label="${esc(it.label)}"></button>
     </div>`;
-  }
+      }
 
-  if (it.type === 'prep') {
-    return `<button type="button" class="card-prep ${isDone ? 'done' : ''}" data-prep="${it.id}" data-label="${esc(it.label)}">
+      if (it.type === 'prep') {
+        return `<button type="button" class="card-prep ${isDone ? 'done' : ''}" data-prep="${it.id}" data-label="${esc(it.label)}">
       <span class="check-box ${isDone ? 'done' : ''}">${isDone ? '✓' : '◆'}</span>
       <span class="card-body">
         <span class="${isDone ? 'done-line' : 'max-title'}">${esc(it.label)}</span>
         ${it.note && !isDone ? `<span class="max-note" style="display:block">${esc(it.note)}</span>` : ''}
       </span>
     </button>`;
-  }
+      }
 
-  if (isDone) {
-    return wrapSwipe({
-      id: it.id, label: it.label, kind: it.type, action: it.action, isDone: true,
-      fgClass: 'card-done',
-      innerHtml: `<div class="max-inner slim">
+      if (isDone) {
+        return wrapSwipe({
+          id: it.id, label: it.label, kind: it.type, isDone: true,
+          rightAction: it.rightAction || null,
+          fgClass: 'card-done',
+          innerHtml: `<div class="max-inner slim">
         <span class="check-box done">✓</span>
         <span class="done-line" style="flex:1">${esc(it.label)}</span>
-        <span class="swipe-chev muted">‹‹</span>
+        <span class="cue-left muted" style="font:700 12px var(--mono)">‹‹ Desfer</span>
       </div>`,
-    });
-  }
+        });
+      }
 
-  const isPlayer = it.type === 'player';
-  const timerSlot = it.id === 'm_e1_obrir' ? `<span class="timer-tag tabular" data-timer="e1"></span>`
-    : it.id === 'm_e4_anomalia' ? `<span class="timer-tag tabular" data-timer="e4rec"></span>`
-    : it.id === 'm_e9_reixa' ? `<span class="timer-tag tabular" data-timer="e9"></span>`
-    : '';
+      const isPlayer = it.type === 'player';
+      const readoutHtml = it.readout ? `<span class="max-readout tabular" data-max-val="${it.readout}">${esc(readoutLabel(it.readout))}</span>` : '';
+      const rightCue = it.rightAction ? `<span class="cue-right">›› ${esc(it.rightAction.icon)} ${esc(it.rightAction.label)}</span>` : '<span></span>';
+      const leftCue = `<span class="cue-left ${isPlayer ? 'amber' : 'mint'}">‹‹ ${isPlayer ? 'SOLVE' : 'BANG'}</span>`;
 
-  return wrapSwipe({
-    id: it.id, label: it.label, kind: it.type, action: it.action, isDone: false,
-    fgClass: isPlayer ? 'fg-player' : 'fg-gm',
-    innerHtml: `<div class="max-inner">
+      return wrapSwipe({
+        id: it.id, label: it.label, kind: it.type, isDone: false,
+        rightAction: it.rightAction || null,
+        fgClass: isPlayer ? 'fg-player' : 'fg-gm',
+        innerHtml: `<div class="max-inner">
       <span class="check-box ${isPlayer ? 'amber' : 'mint'}">${isPlayer ? '○' : '▶'}</span>
       <div class="card-body">
-        <div class="max-head">
-          <span class="max-title">${esc(it.label)}${timerSlot}</span>
-          <span class="swipe-chev ${isPlayer ? 'amber' : 'mint'}">‹‹</span>
-        </div>
+        <div class="max-title">${esc(it.label)}</div>
         ${it.note ? `<div class="max-note">${esc(it.note)}</div>` : ''}
         ${it.warn ? `<div class="max-warn">⚠ ${esc(it.warn)}</div>` : ''}
-        ${it.telemetry ? renderTelemetry(it.telemetry) : ''}
-        ${renderChips(it.chips)}
+        ${readoutHtml}
+        ${it.telemetry ? renderTelemetry(it.telemetry, false) : ''}
+        <div class="swipe-cues">${rightCue}${leftCue}</div>
       </div>
     </div>`,
-  });
-}
+      });
+    }
 
-function renderScriptRow(row) {
-  const k = row.k;
-  const isDone = !!g.done[k];
+    function renderScriptRow(row) {
+      const k = row.k;
+      const isDone = !!g.done[k];
 
-  if (impacts[k]) {
-    const [title, when, action, after] = impacts[k];
-    const icCfg = IMPACT_CONTROLS[k];
-    return `<section data-impact="${k}" class="impact-card ${isDone ? 'done' : ''}">
+      if (impacts[k]) {
+        const [title, when, action, after] = impacts[k];
+        const icCfg = IMPACT_CONTROLS[k];
+        return `<section data-impact="${k}" class="impact-card ${isDone ? 'done' : ''}">
       <div class="impact-top">
         <span class="impact-tag">⚡ Impacte</span>
         <button type="button" class="chip ${isDone ? 'ok' : 'err'}" data-act="tick:${k}">${isDone ? '✓ Fet' : 'Marca fet'}</button>
@@ -1160,27 +2590,30 @@ function renderScriptRow(row) {
         <div class="impact-line prio"><b>Fes</b><span>${esc(action)}</span></div>
         <div class="impact-line"><b>Després</b><span>${esc(after)}</span></div>
         ${icCfg?.mysteryNote && g.gameMode === 'MYSTERY' ? `<div class="chip warn" style="width:100%;justify-content:center">Mode MYSTERY actiu → Pots saltar a l’escena 6</div>` : ''}
-        ${icCfg?.showRec ? `<span class="timer-tag tabular" data-timer="e4rec" style="margin-left:0"></span>` : ''}
-        ${icCfg?.telemetry ? renderTelemetry(icCfg.telemetry) : ''}
+        ${icCfg?.readout ? `<span class="max-readout tabular" data-max-val="${icCfg.readout}">${esc(readoutLabel(icCfg.readout))}</span>` : ''}
+        ${icCfg?.telemetry ? renderTelemetry(icCfg.telemetry, false) : ''}
         ${icCfg?.rows?.length ? `<div class="impact-rows">${icCfg.rows.map(b => {
           const bd = !!g.max.done[b.id];
-          const tTag = b.id === 'm_e5_llumf' ? `<span class="timer-tag tabular" data-timer="e5"></span>` : '';
+          const rHtml = b.readout ? `<span class="max-readout tabular" data-max-val="${b.readout}" style="margin:4px 0 0">${esc(readoutLabel(b.readout))}</span>` : '';
           return wrapSwipe({
-            id: b.id, label: b.label, kind: 'gm', action: b.action, isDone: bd,
+            id: b.id, label: b.label, kind: 'gm', isDone: bd,
             fgClass: bd ? 'card-done' : 'fg-impact-row',
             innerHtml: `<div class="impact-row-in">
-              <span class="${bd ? 'done-line' : ''}">${bd ? '✓ ' : '▶ '}${esc(b.label)}${tTag}</span>
-              <span class="swipe-chev ${bd ? 'muted' : 'mint'}">‹‹</span>
+              <div style="min-width:0;flex:1">
+                <div class="${bd ? 'done-line' : ''}">${bd ? '✓ ' : '▶ '}${esc(b.label)}</div>
+                ${rHtml}
+              </div>
+              <span class="cue-left ${bd ? 'muted' : 'mint'}" style="font:700 12px var(--mono);flex-shrink:0">‹‹ ${bd ? 'Desfer' : 'BANG'}</span>
             </div>`,
           });
         }).join('')}</div>` : ''}
       `}
     </section>`;
-  }
+      }
 
-  if (row.type === 'PISTA') {
-    const ev = g.hints.find(v => v.k === k);
-    return `<details class="hint-card ${ev ? 'used' : ''}" data-hint="${k}">
+      if (row.type === 'PISTA') {
+        const ev = g.hints.find(v => v.k === k);
+        return `<details class="hint-card ${ev ? 'used' : ''}" data-hint="${k}">
       <summary>
         ${ev ? `<span class="check-box done">✓</span>` : `<span style="font-size:18px;line-height:1">💡</span>`}
         <span class="card-body">
@@ -1194,26 +2627,26 @@ function renderScriptRow(row) {
         <button type="button" class="${ev ? 'btn-soft' : 'btn-primary btn-amber'}" data-act="hint:${k}">${ev ? 'Desfés la marca' : '✓ Marca com a donada'}</button>
       </div>
     </details>`;
-  }
+      }
 
-  const isAct = !!actions[k];
-  const isOpt = optional(row);
-  const intro = k > 1003 && k < 1009 ? row.title
-    : k === 1026 ? dateStr(g.start)
-    : k === 6003 ? 'Mentre investiguen el local'
-    : k === 4010 ? 'Augmenten les interferències'
-    : k === 9004 ? `${g.count} ${g.count === 1 ? 'jugador' : 'jugadors'}`
-    : isAct ? (row.type === 'ACCIÓ' ? 'Joc' : 'GM')
-    : row.when;
+      const isAct = !!actions[k];
+      const isOpt = optional(row);
+      const intro = k > 1003 && k < 1009 ? row.title
+        : k === 1026 ? dateStr(g.start)
+          : k === 6003 ? 'Mentre investiguen el local'
+            : k === 4010 ? 'Augmenten les interferències'
+              : k === 9004 ? `${g.count} ${g.count === 1 ? 'jugador' : 'jugadors'}`
+                : isAct ? (row.type === 'ACCIÓ' ? 'Joc' : 'GM')
+                  : row.when;
 
-  if (isDone) {
-    return `<button type="button" class="card-script done" data-act="tick:${k}">
+      if (isDone) {
+        return `<button type="button" class="card-script done" data-act="tick:${k}">
       <span class="check-box done">✓</span>
       <span class="done-line" style="flex:1">${formatLine(row)}</span>
     </button>`;
-  }
+      }
 
-  return `<button type="button" class="card-script ${isAct ? 'act' : ''} ${isOpt ? 'opt' : ''}" data-act="tick:${k}">
+      return `<button type="button" class="card-script ${isAct ? 'act' : ''} ${isOpt ? 'opt' : ''}" data-act="tick:${k}">
     <span class="check-box ${isAct ? 'mint' : ''}">${isAct ? '⚡' : ''}</span>
     <span class="card-body">
       ${intro || isOpt ? `<span class="card-meta">${isOpt && !row.when?.startsWith('Si ') ? 'Opcional · ' : ''}${esc(intro)}</span>` : ''}
@@ -1221,59 +2654,59 @@ function renderScriptRow(row) {
       ${k === 3016 ? `<span class="hz-badge">${esc(sftFreqText())}</span>` : ''}
     </span>
   </button>`;
-}
+    }
 
-function renderNameSlot(isRunner) {
-  const idx = isRunner ? g.runner : g.speaker;
-  const val = idx != null ? (g.names[idx] || '') : '';
-  return `<div class="name-slot">
+    function renderNameSlot(isRunner) {
+      const idx = isRunner ? g.runner : g.speaker;
+      const val = idx != null ? (g.names[idx] || '') : '';
+      return `<div class="name-slot">
     <label>${isRunner ? '👤 Qui surt a buscar la caixa?' : '👤 Qui parla pel walkie?'}</label>
     <input type="text" data-person="${isRunner ? 'runner' : 'speaker'}" value="${esc(val)}" placeholder="Escriu el nom (substitueix [NOM])" maxlength="38" autocomplete="off">
   </div>`;
-}
+    }
 
-function renderSceneListHtml() {
-  return eachScene(n => {
-    const [d, l] = progress(n);
-    return `<button type="button" class="scene-item ${g.n === n ? 'selected' : ''}" data-act="goto:${n}">
+    function renderSceneListHtml() {
+      return eachScene(n => {
+        const [d, l] = progress(n);
+        return `<button type="button" class="scene-item ${g.n === n ? 'selected' : ''}" data-act="goto:${n}">
       <span class="scene-num ${d === l ? 'done' : ''}">${d === l ? '✓' : pad(n)}</span>
       <span class="scene-item-text">
         <span class="scene-item-title">${esc(titles[n])}</span>
         <span class="scene-item-meta">${plan[n]} min · ${d}/${l} fets</span>
       </span>
     </button>`;
-  });
-}
+      });
+    }
 
-function renderTimelineHtml() {
-  const n = g.n;
-  const out = [];
-  const top = SCENE_TOP[n];
-  if (top) {
-    out.push(`<h3 class="sec-heading first">${esc(top.heading)}</h3>`);
-    top.items.forEach(it => out.push(renderMaxCard(it)));
-  }
-  for (const row of visible.filter(x => x.n === n)) {
-    const k = row.k;
-    if (headings[k]) out.push(`<h3 class="sec-heading ${!out.length ? 'first' : ''}">${esc(headings[k])}</h3>`);
-    if (k === 1019) out.push(`<p class="helper-note">Tria la rèplica segons el que sàpiguen. Afegeix la desaparició només si pregunten.</p>`);
-    if (k === 6019) out.push(`<p class="helper-note">Si algú no pot passar pel conducte, obre aquesta via per a tot el grup.</p>`);
-    if (k === 9009) out.push(`<div class="ready-box"><b>Prepara l’impacte final durant el viatge</b>Entra a la màquina per preparar l’espectre. Quan surtin i sigui tancada, espera que recullin la clau abans d’aparèixer.</div>`);
-    if (BEFORE[k]) BEFORE[k].forEach(it => out.push(renderMaxCard(it)));
-    out.push(renderScriptRow(row));
-    if (k === 1012) out.push(renderNameSlot(false));
-    if (k === 7018) out.push(renderNameSlot(true));
-    if (k === 9005) out.push(`<p class="helper-note mono" id="tripNote"></p>`);
-    if (AFTER[k]) AFTER[k].forEach(it => out.push(renderMaxCard(it)));
-  }
-  return out.join('');
-}
+    function renderTimelineHtml() {
+      const n = g.n;
+      const out = [];
+      const top = SCENE_TOP[n];
+      if (top) {
+        out.push(`<h3 class="sec-heading first">${esc(top.heading)}</h3>`);
+        top.items.forEach(it => out.push(renderMaxCard(it)));
+      }
+      for (const row of visible.filter(x => x.n === n)) {
+        const k = row.k;
+        if (headings[k]) out.push(`<h3 class="sec-heading ${!out.length ? 'first' : ''}">${esc(headings[k])}</h3>`);
+        if (k === 1019) out.push(`<p class="helper-note">Tria la rèplica segons el que sàpiguen. Afegeix la desaparició només si pregunten.</p>`);
+        if (k === 6019) out.push(`<p class="helper-note">Si algú no pot passar pel conducte, obre aquesta via per a tot el grup.</p>`);
+        if (k === 9009) out.push(`<div class="ready-box"><b>Prepara l’impacte final durant el viatge</b>Entra a la màquina per preparar l’espectre. Quan surtin i sigui tancada, espera que recullin la clau abans d’aparèixer.</div>`);
+        if (BEFORE[k]) BEFORE[k].forEach(it => out.push(renderMaxCard(it)));
+        out.push(renderScriptRow(row));
+        if (k === 1012) out.push(renderNameSlot(false));
+        if (k === 7018) out.push(renderNameSlot(true));
+        if (k === 9005) out.push(`<p class="helper-note mono" id="tripNote"></p>`);
+        if (AFTER[k]) AFTER[k].forEach(it => out.push(renderMaxCard(it)));
+      }
+      return out.join('');
+    }
 
-function renderLive() {
-  const n = g.n;
-  const [d, l] = progress(n);
-  const pct = l ? (d / l) * 100 : 0;
-  return `<div class="layout">
+    function renderLive() {
+      const n = g.n;
+      const [d, l] = progress(n);
+      const pct = l ? (d / l) * 100 : 0;
+      return `<div class="layout">
     <aside class="sidebar">
       ${brand()}
       <div class="aside-head">Escenes <button type="button" data-act="stats">${ic('bar')} Temps</button></div>
@@ -1298,7 +2731,7 @@ function renderLive() {
         <div class="progress-hairline"><div style="width:${pct}%"></div></div>
       </header>
       <div class="tip-strip">
-        <span>Llisca <b>‹‹</b> a l’esquerra als controls de sala</span>
+        <span><b>←</b> SOLVE / BANG &nbsp;·&nbsp; <b>→</b> Blink / Pista</span>
         <span class="mono tabular">${d}/${l}</span>
       </div>
       <div class="timeline" id="timeline">${renderTimelineHtml()}</div>
@@ -1308,94 +2741,85 @@ function renderLive() {
       </div>
     </main>
   </div>`;
-}
+    }
 
-function paint(keepHints = false, collapseHintK = null) {
-  const openSet = new Set(keepHints ? $$('#timeline details[open]').map(el => el.dataset.hint) : []);
-  if (collapseHintK != null) openSet.delete(String(collapseHintK));
+    function paint(keepHints = false, collapseHintK = null) {
+      const openSet = new Set(keepHints ? $$('#timeline details[open]').map(el => el.dataset.hint) : []);
+      if (collapseHintK != null) openSet.delete(String(collapseHintK));
 
-  if (!g) root.innerHTML = renderHome();
-  else if (g.end) root.innerHTML = `<div class="home">${brand()}<h1 style="margin:8px 0 14px">Partida acabada</h1>${summaryHtml(g)}<button type="button" class="btn-primary" style="margin-top:14px" data-act="new">Nova partida</button><button type="button" class="btn-soft" style="margin-top:10px" data-act="archive">Historial</button></div>`;
-  else {
-    root.innerHTML = renderLive();
-    openSet.forEach(h => {
-      const el = $(`#timeline details[data-hint="${h}"]`);
-      if (el) el.open = true;
-    });
-  }
-  tickClock();
-}
+      if (!g) root.innerHTML = renderHome();
+      else if (g.end) root.innerHTML = `<div class="home">${brand()}<h1 style="margin:8px 0 14px">Partida acabada</h1>${summaryHtml(g)}<button type="button" class="btn-primary" style="margin-top:14px" data-act="new">Nova partida</button><button type="button" class="btn-soft" style="margin-top:10px" data-act="archive">Historial</button></div>`;
+      else {
+        root.innerHTML = renderLive();
+        openSet.forEach(h => {
+          const el = $(`#timeline details[data-hint="${h}"]`);
+          if (el) el.open = true;
+        });
+      }
+      tickClock();
+    }
 
-// ---------- DOM-SAFE CLOCK TICK (never re-renders #timeline!) ----------
-function tickClock() {
-  const t = Date.now();
-  if (!running()) {
-    const today = $('#today');
-    if (today) today.textContent = dateStr(t);
-    return;
-  }
-  const t0 = Math.max(0, t - g.start);
-  const n = g.n;
-  const sp = elapsed(g, n, t);
-  const p = paceAt(t);
+    // ---------- DOM-SAFE CLOCK TICK (never re-renders #timeline!) ----------
+    function tickClock() {
+      const t = Date.now();
+      if (!running()) {
+        const today = $('#today');
+        if (today) today.textContent = dateStr(t);
+        return;
+      }
+      const t0 = Math.max(0, t - g.start);
+      const n = g.n;
+      const sp = elapsed(g, n, t);
+      const p = paceAt(t);
 
-  const clockEl = $('#simClock');
-  if (clockEl) clockEl.textContent = pad(Math.floor(t0 / 60000)) + ':' + pad(Math.floor(t0 / 1000) % 60);
-  const dot = $('#paceDot');
-  if (dot) dot.dataset.level = p.level;
+      const clockEl = $('#simClock');
+      if (clockEl) clockEl.textContent = pad(Math.floor(t0 / 60000)) + ':' + pad(Math.floor(t0 / 1000) % 60);
+      const dot = $('#paceDot');
+      if (dot) dot.dataset.level = p.level;
 
-  // Live Max timer tags (only textContent updates!)
-  const tm = g.max.timers || {};
-  const setTimer = (name, text) => {
-    for (const el of $$(`[data-timer="${name}"]`)) el.textContent = text;
-  };
-  setTimer('e1', tm.e1 ? ' · ' + fmtMMSS((t - tm.e1) / 1000) : '');
-  setTimer('e4rec', tm.e4rec ? ' · REC ' + fmtMMSS((t - tm.e4rec) / 1000) : '');
-  setTimer('e5', tm.e5 ? ' · ' + fmtMMSS((t - tm.e5) / 1000) : '');
-  setTimer('e9', tm.e9 ? ' · ' + fmtMMSS((t - tm.e9) / 1000) + ' / 03:00' : '');
+      refreshMaxReadouts();
 
-  const trip = $('#tripNote');
-  if (trip) {
-    trip.textContent = !g.done[9005] && !tm.e9
-      ? 'Viatge de 3 minuts. Activa la reixa o marca l’inici.'
-      : g.done[9016] ? 'Viatge finalitzat'
-      : 'Viatge · ' + dur(t - (tm.e9 || g.done[9005].t)) + ' / 03:00';
-  }
+      const trip = $('#tripNote');
+      if (trip) {
+        const tm = g.max.telemetry;
+        trip.textContent = tm.timerE9 != null
+          ? `MAX · Viatge ${fmtMaxMMSS(tm.timerE9)} / 03:00`
+          : (g.done[9016] ? 'Viatge finalitzat' : 'Viatge de 3 minuts (durada controlada per MAX).');
+      }
 
-  // Open pace / timing modal fields
-  for (const bar of $$('.pace-banner')) {
-    bar.dataset.level = p.level;
-    const pn = bar.querySelector('[data-pacename]');
-    const pt = bar.querySelector('[data-pacetip]');
-    if (pn) pn.textContent = p.title;
-    if (pt) pt.textContent = p.tip;
-  }
-  const gt = $('#globalTime'); if (gt) gt.textContent = dur(t0, true);
-  const isc = $('#inSceneTime'); if (isc) isc.textContent = dur(sp);
-  const est = $('#estimate'); if (est) est.textContent = hourStr(g.start + LIMIT + p.delta);
-  const ediff = $('#estimatedDiff'); if (ediff) ediff.textContent = p.delta === 0 ? 'Al ritme previst' : dur(p.delta) + (p.delta > 0 ? ' de retard' : ' d’avantatge');
-  const rem = $('#remainPlan'); if (rem) rem.textContent = dur(p.leftHere) + ' en aquesta escena i ' + dur(p.rest) + ' a les següents.';
-}
+      for (const bar of $$('.pace-banner')) {
+        bar.dataset.level = p.level;
+        const pn = bar.querySelector('[data-pacename]');
+        const pt = bar.querySelector('[data-pacetip]');
+        if (pn) pn.textContent = p.title;
+        if (pt) pt.textContent = p.tip;
+      }
+      const gt = $('#globalTime'); if (gt) gt.textContent = dur(t0, true);
+      const isc = $('#inSceneTime'); if (isc) isc.textContent = dur(sp);
+      const est = $('#estimate'); if (est) est.textContent = hourStr(g.start + LIMIT + p.delta);
+      const ediff = $('#estimatedDiff'); if (ediff) ediff.textContent = p.delta === 0 ? 'Al ritme previst' : dur(p.delta) + (p.delta > 0 ? ' de retard' : ' d’avantatge');
+      const rem = $('#remainPlan'); if (rem) rem.textContent = dur(p.leftHere) + ' en aquesta escena i ' + dur(p.rest) + ' a les següents.';
+    }
 
-// ---------- MODALS ----------
-function showModal(id, title, bodyHtml, tabsHtml = '', keepScroll = false) {
-  const y = keepScroll ? modal.scrollTop : 0;
-  screen = id;
-  modal.innerHTML = `<div class="modal-head"><h2 id="modalTitle">${title}</h2><button type="button" class="modal-close" data-act="close" aria-label="Tanca">✕</button></div>${tabsHtml}<div class="modal-body">${bodyHtml}</div>`;
-  if (!modal.open) modal.showModal();
-  modal.scrollTop = y;
-  tickClock();
-}
+    // ---------- MODALS ----------
+    function showModal(id, title, bodyHtml, tabsHtml = '', keepScroll = false) {
+      const y = keepScroll ? modal.scrollTop : 0;
+      screen = id;
+      modal.innerHTML = `<div class="modal-head"><h2 id="modalTitle">${title}</h2><button type="button" class="modal-close" data-act="close" aria-label="Tanca">✕</button></div>${tabsHtml}<div class="modal-body">${bodyHtml}</div>`;
+      if (!modal.open) modal.showModal();
+      modal.scrollTop = y;
+      tickClock();
+    }
 
-function openScenesModal() {
-  showModal('scenes', 'Escenes', `${renderSceneListHtml()}<button type="button" class="btn-soft" data-act="stats">${ic('bar')} Temps per escena</button>`);
-}
+    function openScenesModal() {
+      showModal('scenes', 'Escenes', `${renderSceneListHtml()}<button type="button" class="btn-soft" data-act="stats">${ic('bar')} Temps per escena</button>`);
+    }
 
-function openSessionModal(keep = false) {
-  const n = g.n;
-  const hints = hintList(n);
-  const hasImp = visible.some(x => x.n === n && impacts[x.k]);
-  const body = `
+    function openSessionModal(keep = false) {
+      const n = g.n;
+      const hints = hintList(n);
+      const hasImp = visible.some(x => x.n === n && impacts[x.k]);
+      const body = `
     <button type="button" class="pace-banner" data-act="timing">
       <span><b data-pacename></b></span>
       <span class="mono" style="font-size:13px" data-pacetip></span>
@@ -1415,32 +2839,32 @@ function openSessionModal(keep = false) {
       <button type="button" class="btn-soft" data-act="reset">↻ Reset</button>
     </div>
     ${hints.length ? `<div class="sec-heading first">Pistes · Escena ${n}</div>${hints.map(r => {
-      const ev = g.hints.find(v => v.k === r.k);
-      return `<div class="event-card" style="${ev ? 'border-color:rgba(14,225,173,0.35)' : 'border-color:rgba(255,208,121,0.4)'}">
+        const ev = g.hints.find(v => v.k === r.k);
+        return `<div class="event-card" style="${ev ? 'border-color:rgba(14,225,173,0.35)' : 'border-color:rgba(255,208,121,0.4)'}">
         <b style="${ev ? 'color:var(--muted);text-decoration:line-through' : ''}">${ev ? '✓ ' : '💡 '}${esc(r.title)}</b>
         ${ev ? '' : `<div class="phrase" style="font-size:14px;margin:6px 0 10px">${formatLine(r)}</div>`}
         <button type="button" class="btn-soft ${ev ? '' : 'btn-amber'}" style="min-height:42px;margin-top:6px" data-act="hint:${r.k}">${ev ? 'Desfés la marca' : '✓ Marca com a donada'}</button>
       </div>`;
-    }).join('')}` : ''}
+      }).join('')}` : ''}
     <button type="button" class="btn-soft btn-danger" data-act="end">Acaba la partida</button>`;
-  showModal('session', 'Partida', body, '', keep);
-}
+      showModal('session', 'Partida', body, '', keep);
+    }
 
-function openSalaModal(keep = false) {
-  const mx = g.max;
-  const tabs = `<div class="modal-tabs">
+    function openSalaModal(keep = false) {
+      const mx = g.max;
+      const tabs = `<div class="modal-tabs">
     <button type="button" class="${salaTab === 'portes' ? 'active' : ''}" data-act="stab:portes">Portes (${mx.doors.length})</button>
     <button type="button" class="${salaTab === 'sessio' ? 'active' : ''}" data-act="stab:sessio">Sessió</button>
     <button type="button" class="${salaTab === 'moduls' ? 'active' : ''}" data-act="stab:moduls">Mòduls (${mx.modules.length})</button>
   </div>`;
-  let body = '';
-  if (salaTab === 'portes') {
-    body = mx.doors.map((d, i) => `<div class="sala-row">
+      let body = '';
+      if (salaTab === 'portes') {
+        body = mx.doors.map((d, i) => `<div class="sala-row">
       <div><b>${d.locked ? '🔒' : '🔓'} ${esc(d.name)}</b><div class="mono muted" style="font-size:12px">Lector: ${d.lector} · Mag: ${d.mag ? 'ON' : 'OFF'}</div></div>
       <button type="button" class="ios-switch" role="switch" aria-checked="${d.locked ? 'false' : 'true'}" data-door="${i}" aria-label="${esc(d.name)}"></button>
     </div>`).join('');
-  } else if (salaTab === 'sessio') {
-    body = `
+      } else if (salaTab === 'sessio') {
+        body = `
       <div class="grid-2">
         <button type="button" class="btn-soft" data-maxmsg="SESSION PREP">SESSION PREP</button>
         <button type="button" class="btn-soft" style="border-color:rgba(14,225,173,0.45);color:var(--mint)" data-maxmsg="SESSION START">SESSION START</button>
@@ -1449,14 +2873,14 @@ function openSalaModal(keep = false) {
       </div>
       <div class="sala-row"><b>Audio Status</b><button type="button" class="ios-switch" role="switch" aria-checked="${mx.audioOn ? 'true' : 'false'}" data-act="toggle-audio" aria-label="Audio"></button></div>
       <div class="sala-row"><b>Calibrar Porta</b><button type="button" class="ios-switch" role="switch" aria-checked="${mx.calibrarOn ? 'true' : 'false'}" data-act="toggle-cal" aria-label="Calibrar Porta"></button></div>
-      <div class="sec-heading first">Enigmes globals</div>
-      <div class="tel-wrap" style="margin-top:0">${mx.puzzles.map((p, i) =>
-        `<button type="button" class="chip big ${p.solved ? 'ok' : 'warn'}" data-puzzle="${i}">${p.solved ? '✓ ' : ''}${esc(p.name)}</button>`
-      ).join('')}</div>`;
-  } else {
-    const list = mx.modules.map((m, i) => ({ name: m[0], on: m[1], i })).filter(m => modFilter === 'all' || !m.on);
-    const onCnt = mx.modules.filter(m => m[1]).length;
-    body = `
+      <div class="sec-heading first">Enigmes globals (lectura MAX)</div>
+      <div class="tel-wrap" style="margin-top:0">${mx.puzzles.map(p =>
+          `<span class="ro-pill ${p.solved ? 'ok' : ''}">${p.solved ? '✓ ' : ''}${esc(p.name)}</span>`
+        ).join('')}</div>`;
+      } else {
+        const list = mx.modules.map((m, i) => ({ name: m[0], on: m[1], i })).filter(m => modFilter === 'all' || !m.on);
+        const onCnt = mx.modules.filter(m => m[1]).length;
+        body = `
       <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px">
         <span class="mono muted">${onCnt}/${mx.modules.length} actius</span>
         <div style="display:flex;gap:6px">
@@ -1468,13 +2892,13 @@ function openSalaModal(keep = false) {
         <b class="truncate" style="font-size:14px">${esc(m.name)}</b>
         <button type="button" class="ios-switch" role="switch" aria-checked="${m.on ? 'true' : 'false'}" data-mod="${m.i}" aria-label="${esc(m.name)}"></button>
       </div>`).join('') : `<p class="muted" style="text-align:center;padding:24px 0">Tots els mòduls actius ✓</p>`}`;
-  }
-  showModal('sala', '<span class="pace-dot pulse"></span> Sala · Max/MSP', body, tabs, keep);
-}
+      }
+      showModal('sala', '<span class="pace-dot pulse"></span> Sala · Max/MSP', body, tabs, keep);
+    }
 
-function openTimingModal() {
-  const n = g.n;
-  showModal('timing', 'Ritme de partida', `
+    function openTimingModal() {
+      const n = g.n;
+      showModal('timing', 'Ritme de partida', `
     <div class="pace-banner"><span><b data-pacename></b></span><span data-pacetip class="mono" style="font-size:13px"></span></div>
     <div class="pairs">
       <div class="pair-box"><small>Temps de joc</small><b id="globalTime"></b></div>
@@ -1487,53 +2911,53 @@ function openTimingModal() {
     <details class="ref-box"><summary>Com es calcula el ritme? <span class="chev">▾</span></summary>
       <p>Al temps jugat hi sumem el temps que queda del pla de l’escena i la durada prevista de les següents. Ara hi afegim <span id="remainPlan"></span>\nA partir d’1 min de retard: avís ambre. A partir de 3 min: vermell.</p>
     </details>`);
-}
+    }
 
-function openStatsModal() {
-  showModal('stats', 'Temps per escena', `
+    function openStatsModal() {
+      showModal('stats', 'Temps per escena', `
     <p class="muted" style="font-size:13px">Objectius orientatius per a 120 min. Toca una escena per veure’n el detall.</p>
     <div class="metric-row metric-head"><span>Escena</span><span>Mitj.</span><span>Pla</span><span>${running() ? 'Real' : 'Acum.'}</span></div>
     ${eachScene(n => {
-      const [a, b, c, d, e] = stats[n];
-      const visited = running() && g.visits.some(x => x.n === n);
-      return `<details class="stat-details"><summary class="metric-row"><span>${pad(n)}</span><span>${fmt(a)}</span><span>${plan[n]}</span><span>${running() ? (visited ? dur(elapsed(g, n)) : '—') : cumulative(n)}</span></summary>
+        const [a, b, c, d, e] = stats[n];
+        const visited = running() && g.visits.some(x => x.n === n);
+        return `<details class="stat-details"><summary class="metric-row"><span>${pad(n)}</span><span>${fmt(a)}</span><span>${plan[n]}</span><span>${running() ? (visited ? dur(elapsed(g, n)) : '—') : cumulative(n)}</span></summary>
         <p>${esc(titles[n])}<br>Mediana ${fmt(b)} · Mín. ${fmt(c)} · Màx. ${fmt(d)} · DT ${fmt(e)}</p></details>`;
-    })}
+      })}
     <div class="metric-row" style="font-weight:700;padding-top:6px"><span>Total</span><span>108,9</span><span>120</span><span>${running() ? dur(Date.now() - g.start) : '120'}</span></div>`);
-}
+    }
 
-function openPlayersModal() {
-  const opts = g.names.map((a, i) => `<option value="${i}">${i + 1} · ${esc(a) || 'Sense nom'}</option>`).join('');
-  showModal('players', `${g.count} ${g.count === 1 ? 'jugador' : 'jugadors'}`, `
+    function openPlayersModal() {
+      const opts = g.names.map((a, i) => `<option value="${i}">${i + 1} · ${esc(a) || 'Sense nom'}</option>`).join('');
+      showModal('players', `${g.count} ${g.count === 1 ? 'jugador' : 'jugadors'}`, `
     <form id="rosterForm" style="display:flex;flex-direction:column;gap:12px">
       <div class="roster-field"><label>Qui parla pel walkie?<select name="speaker">${opts}</select></label></div>
       ${g.n >= 7 || g.runner != null ? `<div class="roster-field"><label>Qui surt a buscar la caixa?<select name="runner"><option value="">Encara no s’ha triat</option>${opts}</select></label></div>` : ''}
       ${g.names.map((v, i) => `<div class="roster-row"><span>${pad(i + 1)}</span><input type="text" name="p${i}" value="${esc(v)}" placeholder="Nom" maxlength="38" autocomplete="off"></div>`).join('')}
       <button type="submit" class="btn-primary">Desa el grup</button>
     </form>`);
-  const form = $('#rosterForm');
-  form.elements.speaker.value = g.speaker;
-  if (form.elements.runner) form.elements.runner.value = g.runner ?? '';
-}
+      const form = $('#rosterForm');
+      form.elements.speaker.value = g.speaker;
+      if (form.elements.runner) form.elements.runner.value = g.runner ?? '';
+    }
 
-function logRowsHtml(s, undo = false) {
-  return s.hints.map(e => `<div class="event-card">
+    function logRowsHtml(s, undo = false) {
+      return s.hints.map(e => `<div class="event-card">
     <small class="mono muted">${hourStr(e.t, true)} · +${dur(e.t - s.start)} · ${codes[e.lang]}</small>
     <b>Escena ${by[e.k].n} · ${esc(by[e.k].title)}</b>
     <div class="muted" style="font-size:12px">${esc(by[e.k].when)}</div>
     ${undo ? `<button type="button" class="chip" style="margin-top:8px" data-act="hint:${e.k}">Desfés la marca</button>` : ''}
   </div>`).join('');
-}
+    }
 
-function openLogModal() {
-  showModal('log', 'Registre de pistes', `
+    function openLogModal() {
+      showModal('log', 'Registre de pistes', `
     <p class="muted" style="font-size:13px">${hintCount(g.hints.length)} · Inici ${hourStr(g.start)}</p>
     ${g.hints.length ? logRowsHtml(g, true) : '<p class="muted" style="font-size:14px">Encara no has marcat cap pista com a donada.</p>'}
     <button type="button" class="btn-soft" data-act="export">Desa el registre CSV</button>`, '', screen === 'log' && modal.open);
-}
+    }
 
-function summaryHtml(s) {
-  return `
+    function summaryHtml(s) {
+      return `
     <p class="muted" style="font-size:14px;margin-bottom:10px">${dateStr(s.start)} · ${hourStr(s.start)} – ${hourStr(s.end)} · ${s.count} ${s.count === 1 ? 'jugador' : 'jugadors'} · ${languages[s.lang]}</p>
     <div class="pairs" style="margin-bottom:12px">
       <div class="pair-box"><small>Durada</small><b>${dur(s.end - s.start, true)}</b></div>
@@ -1542,32 +2966,32 @@ function summaryHtml(s) {
     ${eachScene(n => s.visits.some(v => v.n === n) ? `<div class="result-row"><span>${pad(n)} · ${esc(titles[n])}</span><b>${dur(elapsed(s, n))}</b></div>` : '')}
     <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">${logRowsHtml(s)}</div>
     <button type="button" class="btn-soft" style="margin-top:12px" data-act="export">Desa el registre CSV</button>`;
-}
+    }
 
-function exportCsv(s) {
-  const output = [['Data', 'Inici', 'Final', 'Jugadors', 'Idioma', 'Tipus', 'Escena', 'Durada escena (s)', 'Objectiu (min)', 'Hora', 'ID', 'Tema', 'Condició', 'Segons des de l’inici']];
-  const base = [dateStr(s.start), hourStr(s.start, true), s.end ? hourStr(s.end, true) : '', s.count];
-  for (let n = 1; n <= 10; n++) {
-    const v = s.visits.find(x => x.n === n);
-    if (v) output.push([...base, codes[s.lang], 'Escena', n, Math.floor(elapsed(s, n) / 1000), plan[n], hourStr(v.t, true), '', titles[n], '', Math.floor((v.t - s.start) / 1000)]);
-  }
-  for (const e of s.hints) {
-    const x = by[e.k];
-    output.push([...base, codes[e.lang], 'Pista', x.n, '', '', hourStr(e.t, true), x.id, x.title, x.when, Math.floor((e.t - s.start) / 1000)]);
-  }
-  const url = URL.createObjectURL(new Blob(['\ufeff' + output.map(r => r.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'Novikov_' + dateStr(s.start).replaceAll('/', '-') + '_' + hourStr(s.start).replace(':', '') + '.csv';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-}
+    function exportCsv(s) {
+      const output = [['Data', 'Inici', 'Final', 'Jugadors', 'Idioma', 'Tipus', 'Escena', 'Durada escena (s)', 'Objectiu (min)', 'Hora', 'ID', 'Tema', 'Condició', 'Segons des de l’inici']];
+      const base = [dateStr(s.start), hourStr(s.start, true), s.end ? hourStr(s.end, true) : '', s.count];
+      for (let n = 1; n <= 10; n++) {
+        const v = s.visits.find(x => x.n === n);
+        if (v) output.push([...base, codes[s.lang], 'Escena', n, Math.floor(elapsed(s, n) / 1000), plan[n], hourStr(v.t, true), '', titles[n], '', Math.floor((v.t - s.start) / 1000)]);
+      }
+      for (const e of s.hints) {
+        const x = by[e.k];
+        output.push([...base, codes[e.lang], 'Pista', x.n, '', '', hourStr(e.t, true), x.id, x.title, x.when, Math.floor((e.t - s.start) / 1000)]);
+      }
+      const url = URL.createObjectURL(new Blob(['\ufeff' + output.map(r => r.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Novikov_' + dateStr(s.start).replaceAll('/', '-') + '_' + hourStr(s.start).replace(':', '') + '.csv';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }
 
-function openInfoModal() {
-  const ref = refs[g.n];
-  const all = rows.filter(x => x.n === g.n);
-  const runner = g.runner != null ? g.names[g.runner] : '';
-  showModal('info', 'Fitxa GM · ' + pad(g.n), `
+    function openInfoModal() {
+      const ref = refs[g.n];
+      const all = rows.filter(x => x.n === g.n);
+      const runner = g.runner != null ? g.names[g.runner] : '';
+      showModal('info', 'Fitxa GM · ' + pad(g.n), `
     <h3>${esc(titles[g.n])}</h3>
     <p style="font-size:14px;color:var(--muted)">${esc(ref[4]).replaceAll('[NOM]', esc(runner) || '[NOM]')}</p>
     ${all.filter(x => x.mode === 'Consulta').map(x => `<details class="ref-box"><summary>${esc(x.title)} <span class="chev">▾</span></summary><p>${esc(x.body)}</p></details>`).join('')}
@@ -1576,421 +3000,386 @@ function openInfoModal() {
     </details>
     <a target="_blank" rel="noopener" href="${esc(ref[6])}" style="font-size:14px;font-weight:700">Storyboard · pàg. ${esc(ref[5])} ↗</a>
     <a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1sAVXO_X1WdN2MLxqBMKhbY_DomIqoOexGLxUDpdzhrA/edit?gid=142432418#gid=142432418" style="font-size:14px;font-weight:700">Full del guió ↗</a>`);
-}
-
-function openArchiveModal() {
-  showModal('archive', 'Historial de partides',
-    db.history.length
-      ? db.history.map((s, i) => `<button type="button" class="entry-btn" data-act="view:${i}"><div><b>${dateStr(s.start)} · ${hourStr(s.start)}</b><small>${s.count} ${s.count === 1 ? 'jugador' : 'jugadors'} · ${dur(s.end - s.start)} · ${hintCount(s.hints.length)}</small></div>${ic('right')}</button>`).join('')
-      : '<p class="muted" style="font-size:14px">Encara no has acabat cap partida.</p>'
-  );
-}
-
-// ---------- ACTIONS ----------
-function beginGame() {
-  const now = Date.now();
-  g = {
-    start: now, count: setupCount, lang: setupLang, gameMode: setupMode,
-    n: 1, done: {}, max: defaultMaxState(),
-    names: Array(setupCount).fill(''), speaker: 0, runner: null,
-    hints: [], visits: [{ n: 1, t: now }],
-  };
-  openSwipeId = null;
-  persist();
-  paint();
-  scrollTo(0, 0);
-}
-
-function changeScene(n) {
-  if (!Number.isInteger(n) || n < 1 || n > 10) return;
-  if (modal.open) modal.close();
-  if (n === g.n) return;
-  g.n = n;
-  g.visits.push({ n, t: Date.now() });
-  openSwipeId = null;
-  persist();
-  paint();
-  scrollTo(0, 0);
-}
-
-function executeMaxToggle(id, label, action) {
-  const next = !g.max.done[id];
-  g.max.done[id] = next;
-  if (action === 'startRec') g.max.timers.e4rec = next ? Date.now() : null;
-  if (action === 'stopRec') g.max.timers.e4rec = null;
-  if (action === 'timer:e5') g.max.timers.e5 = next ? Date.now() : null;
-  if (action === 'trip') g.max.timers.e9 = next ? Date.now() : null;
-  openSwipeId = null;
-  persist();
-  sendMax('/control/' + id, next ? `✓ ${label}` : `↩ Desfet: ${label}`);
-  paint(true);
-}
-
-function finishGame() {
-  g.end = Date.now();
-  const snap = JSON.parse(JSON.stringify(g));
-  delete snap.names; delete snap.speaker; delete snap.runner;
-  db.history.unshift(snap);
-  g = snap;
-  persist();
-  if (modal.open) modal.close();
-  paint();
-  scrollTo(0, 0);
-}
-
-// ---------- NATIVE POINTER SWIPE ENGINE (20px edge guard for iOS Safari) ----------
-let dragState = null;
-const INTERACTIVE_SEL = 'button, input, a, label, select, summary, .ios-switch';
-
-function closeOpenSwipe(exceptId = null) {
-  if (openSwipeId && openSwipeId !== exceptId) {
-    const prev = $(`[data-swipe-fg="${openSwipeId}"]`);
-    if (prev) prev.style.transform = '';
-    openSwipeId = null;
-  }
-}
-
-document.addEventListener('pointerdown', e => {
-  if (!running()) return;
-  // Ignore gestures starting within 20px of screen edge so Safari back/forward works cleanly
-  if (e.clientX < 20 || e.clientX > window.innerWidth - 20) return;
-
-  const fg = e.target.closest('[data-swipe-fg]');
-  if (!fg) {
-    if (!e.target.closest('[data-swipe-exec]')) closeOpenSwipe();
-    return;
-  }
-  if (e.target.closest(INTERACTIVE_SEL)) return;
-
-  const id = fg.dataset.swipeFg;
-  closeOpenSwipe(id);
-  dragState = {
-    fg, id,
-    pointerId: e.pointerId,
-    startX: e.clientX,
-    startY: e.clientY,
-    startOffset: openSwipeId === id ? -116 : 0,
-    dx: 0, dy: 0, locked: null,
-    width: fg.getBoundingClientRect().width,
-  };
-});
-
-document.addEventListener('pointermove', e => {
-  if (!dragState || e.pointerId !== dragState.pointerId) return;
-  const dx = e.clientX - dragState.startX;
-  const dy = e.clientY - dragState.startY;
-  dragState.dx = dx;
-  dragState.dy = dy;
-  if (!dragState.locked) {
-    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-    dragState.locked = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-    if (dragState.locked === 'x') {
-      dragState.fg.classList.add('dragging');
-      try { dragState.fg.setPointerCapture(e.pointerId); } catch (_) {}
     }
-  }
-  if (dragState.locked !== 'x') return;
-  dragState.fg.style.transform = `translateX(${Math.min(0, dragState.startOffset + dx)}px)`;
-});
 
-function finishDrag(e) {
-  if (!dragState || (e && e.pointerId !== dragState.pointerId)) return;
-  const st = dragState;
-  dragState = null;
-  st.fg.classList.remove('dragging');
-  const totalX = Math.min(0, st.startOffset + st.dx);
-
-  if (!st.locked) {
-    if (openSwipeId === st.id) {
-      st.fg.style.transform = '';
-      openSwipeId = null;
-    } else {
-      st.fg.classList.remove('peek');
-      void st.fg.offsetWidth;
-      st.fg.classList.add('peek');
-      showToast(st.fg.dataset.swipeDone === '1' ? 'Llisca ‹‹ per desfer' : (st.fg.dataset.swipeKind === 'player' ? 'Llisca ‹‹ per forçar SOLVE' : 'Llisca ‹‹ per activar'));
+    function openArchiveModal() {
+      showModal('archive', 'Historial de partides',
+        db.history.length
+          ? db.history.map((s, i) => `<button type="button" class="entry-btn" data-act="view:${i}"><div><b>${dateStr(s.start)} · ${hourStr(s.start)}</b><small>${s.count} ${s.count === 1 ? 'jugador' : 'jugadors'} · ${dur(s.end - s.start)} · ${hintCount(s.hints.length)}</small></div>${ic('right')}</button>`).join('')
+          : '<p class="muted" style="font-size:14px">Encara no has acabat cap partida.</p>'
+      );
     }
-    return;
-  }
-  if (st.locked !== 'x') return;
 
-  if (totalX < -st.width * 0.68) {
-    executeMaxToggle(st.id, st.fg.dataset.swipeLabel, st.fg.dataset.swipeAct);
-  } else if (totalX < -48) {
-    st.fg.style.transform = 'translateX(-116px)';
-    openSwipeId = st.id;
-  } else {
-    st.fg.style.transform = '';
-    if (openSwipeId === st.id) openSwipeId = null;
-  }
-}
-document.addEventListener('pointerup', finishDrag);
-document.addEventListener('pointercancel', finishDrag);
-
-// ---------- CLICK / INPUT / SUBMIT ----------
-document.addEventListener('click', e => {
-  const execBtn = e.target.closest('[data-swipe-exec]');
-  if (execBtn) {
-    executeMaxToggle(execBtn.dataset.swipeExec, execBtn.dataset.label, execBtn.dataset.actName);
-    return;
-  }
-  const sw = e.target.closest('[data-switch]');
-  if (sw) {
-    const id = sw.dataset.switch;
-    g.max.done[id] = !g.max.done[id];
-    persist();
-    sendMax('/switch/' + id, `${sw.dataset.label}: ${g.max.done[id] ? 'ON' : 'OFF'}`);
-    paint(true);
-    return;
-  }
-  const prep = e.target.closest('[data-prep]');
-  if (prep) {
-    const id = prep.dataset.prep;
-    g.max.done[id] = !g.max.done[id];
-    persist();
-    showToast(g.max.done[id] ? `✓ ${prep.dataset.label}` : `↩ ${prep.dataset.label}`);
-    paint(true);
-    return;
-  }
-  const chipBtn = e.target.closest('[data-chip-msg]');
-  if (chipBtn) {
-    if (chipBtn.dataset.chipAct === 'timer:e1') {
-      g.max.timers.e1 = g.max.timers.e1 ? null : Date.now();
+    // ---------- GAME ACTIONS ----------
+    function beginGame() {
+      const now = Date.now();
+      g = {
+        start: now, count: setupCount, lang: setupLang, gameMode: setupMode,
+        n: 1, done: {}, max: defaultMaxState(),
+        names: Array(setupCount).fill(''), speaker: 0, runner: null,
+        hints: [], visits: [{ n: 1, t: now }],
+      };
       persist();
-      tickClock();
+      paint();
+      scrollTo(0, 0);
     }
-    sendMax('/chip/' + chipBtn.dataset.chipMsg, '✓ ' + chipBtn.dataset.chipMsg);
-    return;
-  }
-  const maxMsg = e.target.closest('[data-maxmsg]');
-  if (maxMsg) {
-    sendMax('/cmd/' + maxMsg.dataset.maxmsg, '✓ ' + maxMsg.dataset.maxmsg);
-    return;
-  }
-  const qslBtn = e.target.closest('[data-qsl]');
-  if (qslBtn) {
-    const c = qslBtn.dataset.qsl;
-    g.max.qsl[c] = !g.max.qsl[c];
-    persist();
-    sendMax('/e3/qsl/' + c, `${c} ${g.max.qsl[c] ? 'OK' : 'reset'}`);
-    paint(true);
-    return;
-  }
-  const quadBtn = e.target.closest('[data-quad]');
-  if (quadBtn) {
-    const y = quadBtn.dataset.quad;
-    g.max.quadres[y] = !g.max.quadres[y];
-    persist();
-    sendMax('/e8/quadre/' + y, `Quadre ${y} ${g.max.quadres[y] ? 'OK' : 'reset'}`);
-    paint(true);
-    return;
-  }
-  const e10Btn = e.target.closest('[data-e10]');
-  if (e10Btn) {
-    g.max.e10Step = Number(e10Btn.dataset.e10);
-    persist();
-    sendMax('/e10/step/' + g.max.e10Step, e10Btn.textContent.trim());
-    paint(true);
-    return;
-  }
-  const doorBtn = e.target.closest('[data-door]');
-  if (doorBtn) {
-    const d = g.max.doors[Number(doorBtn.dataset.door)];
-    d.locked = !d.locked;
-    persist();
-    sendMax('/general/door/' + d.id, `${d.name}: ${d.locked ? 'LOCK' : 'OPEN'}`);
-    openSalaModal(true);
-    return;
-  }
-  const puzBtn = e.target.closest('[data-puzzle]');
-  if (puzBtn) {
-    const p = g.max.puzzles[Number(puzBtn.dataset.puzzle)];
-    p.solved = !p.solved;
-    persist();
-    sendMax('/general/puzzle/' + p.id, `${p.name}: ${p.solved ? 'FET' : 'PEND.'}`);
-    openSalaModal(true);
-    return;
-  }
-  const modBtn = e.target.closest('[data-mod]');
-  if (modBtn) {
-    const m = g.max.modules[Number(modBtn.dataset.mod)];
-    m[1] = !m[1];
-    persist();
-    sendMax('/general/module/' + m[0], `${m[0]}: ${m[1] ? 'ON' : 'OFF'}`);
-    openSalaModal(true);
-    return;
-  }
 
-  const b = e.target.closest('button[data-act]');
-  if (!b) return;
-  const [act, rawArg] = b.dataset.act.split(':');
-  const k = Number(rawArg);
-  switch (act) {
-    case 'close': modal.close(); break;
-    case 'noop': if (modal.open) modal.close(); break;
-    case 'reset': if (modal.open) modal.close(); location.href = 'index.html'; break;
-    case 'less': setupCount = Math.max(1, setupCount - 1); paint(); break;
-    case 'more': setupCount += 1; paint(); break;
-    case 'setup-lang': setupLang = k; paint(); break;
-    case 'setup-mode': setupMode = rawArg; paint(); break;
-    case 'begin': beginGame(); break;
-    case 'lang': g.lang = k; persist(); paint(true); if (modal.open && screen === 'session') openSessionModal(true); break;
-    case 'mode': g.gameMode = rawArg; persist(); paint(true); if (modal.open && screen === 'session') openSessionModal(true); break;
-    case 'goto': changeScene(k); break;
-    case 'next': if (g.n === 10) showModal('end', 'Acabar la partida?', `<p class="muted" style="font-size:14px">Es desaran els temps i les pistes a l’historial del navegador, sense noms.</p><button type="button" class="btn-primary" data-act="finish">Acaba i desa</button><button type="button" class="btn-soft" data-act="close">Continua jugant</button>`); else changeScene(g.n + 1); break;
-    case 'finish': finishGame(); break;
-    case 'new': setupCount = g.count; setupLang = g.lang; setupMode = g.gameMode || 'HORROR'; g = null; persist(); paint(); scrollTo(0, 0); break;
-    case 'scenes': openScenesModal(); break;
-    case 'session': openSessionModal(); break;
-    case 'sala': openSalaModal(); break;
-    case 'stab': salaTab = rawArg; openSalaModal(false); break;
-    case 'mfilter': modFilter = rawArg; openSalaModal(true); break;
-    case 'toggle-audio': g.max.audioOn = !g.max.audioOn; persist(); sendMax('/general/audio', 'Audio ' + (g.max.audioOn ? 'ON' : 'OFF')); openSalaModal(true); break;
-    case 'toggle-cal': g.max.calibrarOn = !g.max.calibrarOn; persist(); sendMax('/general/calibrar', 'Calibrar ' + (g.max.calibrarOn ? 'ON' : 'OFF')); openSalaModal(true); break;
-    case 'sim-eq': {
-      const ok = g.max.eq.spin === 2 && g.max.eq.phase === 90 && g.max.eq.energy === 100;
-      g.max.eq = ok ? { spin: 0.0, phase: 47.7, energy: 100 } : { spin: 2.0, phase: 90.0, energy: 100 };
-      persist(); paint(true); break;
-    }
-    case 'sim-gas': g.max.gases.forEach(x => { x.val = x.target; }); persist(); showToast('Gasos 5/5 OK'); paint(true); break;
-    case 'jump-impact': modal.close(); $('[data-impact]')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); break;
-    case 'timing': openTimingModal(); break;
-    case 'stats': openStatsModal(); break;
-    case 'players': openPlayersModal(); break;
-    case 'info': openInfoModal(); break;
-    case 'log': openLogModal(); break;
-    case 'archive': openArchiveModal(); break;
-    case 'view': detail = db.history[k]; showModal('view', 'Resum de partida', summaryHtml(detail)); break;
-    case 'export': exportCsv(modal.open && screen === 'view' ? detail : g); break;
-    case 'end': showModal('end', 'Acabar la partida?', `<p class="muted" style="font-size:14px">Es desaran els temps i les pistes a l’historial del navegador, sense noms.</p><button type="button" class="btn-primary" data-act="finish">Acaba i desa</button><button type="button" class="btn-soft" data-act="close">Continua jugant</button>`); break;
-    case 'tick': {
-      if (!running()) break;
-      if (g.done[k]) delete g.done[k];
-      else {
-        if (k === 1019 || k === 1020) delete g.done[k === 1019 ? 1020 : 1019];
-        g.done[k] = { t: Date.now(), lang: g.lang };
-      }
+    function changeScene(n) {
+      if (!Number.isInteger(n) || n < 1 || n > 10) return;
+      if (modal.open) modal.close();
+      if (n === g.n) return;
+      g.n = n;
+      g.visits.push({ n, t: Date.now() });
       persist();
+      paint();
+      scrollTo(0, 0);
+    }
+
+    function executeMaxToggle(id, label, kind) {
+      const prev = !!g.max.done[id];
+      const next = !prev;
+      g.max.done[id] = next;
+      persist();
+      const verb = next ? (kind === 'player' ? 'SOLVE' : 'BANG') : 'Desfet';
+      sendMax('/control/' + id, `${verb}: ${label}`, () => {
+        g.max.done[id] = prev;
+        persist();
+        paint(true);
+        window.RN_MAX_BRIDGE.send('/control/' + id + '/undo', { prev, t: Date.now() });
+      });
       paint(true);
-      break;
     }
-    case 'hint': {
-      if (!running()) break;
-      const i = g.hints.findIndex(x => x.k === k);
-      const collapsing = i < 0;
-      if (i >= 0) g.hints.splice(i, 1);
-      else g.hints.push({ k, t: Date.now(), lang: g.lang });
+
+    function finishGame() {
+      g.end = Date.now();
+      const snap = JSON.parse(JSON.stringify(g));
+      delete snap.names; delete snap.speaker; delete snap.runner;
+      db.history.unshift(snap);
+      g = snap;
       persist();
-      showToast(collapsing ? '✓ Pista donada' : '↩ Marca desfeta');
-      paint(true, collapsing ? k : null);
-      if (modal.open && screen === 'session') openSessionModal(true);
-      if (modal.open && screen === 'log') openLogModal();
-      break;
+      if (modal.open) modal.close();
+      paint();
+      scrollTo(0, 0);
     }
-  }
-});
 
-document.addEventListener('input', e => {
-  if (!running()) return;
-  if (e.target.dataset.gas !== undefined) {
-    const idx = Number(e.target.dataset.gas);
-    const val = Number(e.target.value);
-    g.max.gases[idx].val = val;
-    const x = g.max.gases[idx];
-    const ok = Math.abs(val - x.target) <= 0.15;
-    const row = e.target.closest('.gas-row');
-    if (row) {
-      const fill = row.querySelector('.gas-fill');
-      const v = row.querySelector('.gas-val');
-      const nm = row.querySelector('.gas-name');
-      if (fill) { fill.style.width = Math.min(100, Math.round((val / x.max) * 100)) + '%'; fill.style.background = ok ? 'var(--mint)' : 'var(--amber)'; }
-      if (v) { v.textContent = `${val.toFixed(1)}/${x.target.toFixed(1)}`; v.classList.toggle('ok', ok); }
-      if (nm) nm.classList.toggle('ok', ok);
+    // ---------- BIDIRECTIONAL SPARK-STYLE SWIPE ENGINE ----------
+    // Swipe LEFT past threshold  → release executes BANG / SOLVE (or Desfer)
+    // Swipe RIGHT past threshold → release executes rightAction (Blink / Pista / Efecte)
+    let drag = null;
+    const INTERACTIVE_SEL = 'button, input, a, label, select, summary, .ios-switch';
+
+    document.addEventListener('pointerdown', e => {
+      if (!running()) return;
+      // 22px edge guard so iOS Safari back/forward gestures never collide
+      if (e.clientX < 22 || e.clientX > window.innerWidth - 22) return;
+      if (e.target.closest(INTERACTIVE_SEL)) return;
+
+      const fg = e.target.closest('[data-swipe-fg]');
+      if (!fg) return;
+
+      const id = fg.dataset.swipeFg;
+      const wrap = fg.closest('.swipe-wrap');
+      drag = {
+        fg, id,
+        bgLeft: wrap?.querySelector('[data-bg-left]'),
+        bgRight: wrap?.querySelector('[data-bg-right]'),
+        hasRight: !!fg.dataset.rightPath,
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        dx: 0, dy: 0,
+        locked: null,
+        armed: null, // 'left' | 'right' | null
+        width: fg.getBoundingClientRect().width,
+      };
+    });
+
+    document.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.pointerId) return;
+      const dx = e.clientX - drag.startX;
+      const dy = e.clientY - drag.startY;
+      drag.dx = dx;
+      drag.dy = dy;
+
+      if (!drag.locked) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        drag.locked = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+        if (drag.locked === 'x') {
+          drag.fg.classList.add('dragging');
+          try { drag.fg.setPointerCapture(e.pointerId); } catch (_) { }
+        }
+      }
+      if (drag.locked !== 'x') return;
+
+      const thresh = Math.min(115, Math.max(82, drag.width * 0.34));
+      let moveX = dx;
+      let nextArmed = null;
+
+      if (dx < 0) {
+        // Swipe LEFT -> BANG / SOLVE
+        if (drag.bgRight) { drag.bgRight.classList.remove('show', 'armed'); }
+        if (drag.bgLeft) {
+          drag.bgLeft.classList.add('show');
+          if (dx <= -thresh) { nextArmed = 'left'; drag.bgLeft.classList.add('armed'); }
+          else { drag.bgLeft.classList.remove('armed'); }
+        }
+      } else {
+        // Swipe RIGHT -> Blink / Pista (if present), else rubber-band
+        if (drag.bgLeft) { drag.bgLeft.classList.remove('show', 'armed'); }
+        if (drag.hasRight) {
+          if (drag.bgRight) {
+            drag.bgRight.classList.add('show');
+            if (dx >= thresh) { nextArmed = 'right'; drag.bgRight.classList.add('armed'); }
+            else { drag.bgRight.classList.remove('armed'); }
+          }
+        } else {
+          moveX = Math.min(14, dx * 0.12);
+        }
+      }
+
+      if (nextArmed && nextArmed !== drag.armed) {
+        try { navigator.vibrate?.(12); } catch (_) { }
+      }
+      drag.armed = nextArmed;
+      drag.fg.style.transform = `translateX(${moveX}px)`;
+    });
+
+    function finishDrag(e) {
+      if (!drag || (e && e.pointerId !== drag.pointerId)) return;
+      const st = drag;
+      drag = null;
+
+      st.fg.classList.remove('dragging');
+      st.fg.style.transform = '';
+      if (st.bgLeft) st.bgLeft.classList.remove('show', 'armed');
+      if (st.bgRight) st.bgRight.classList.remove('show', 'armed');
+
+      // Plain tap -> NEVER fire! Play gentle directional peek hint
+      if (!st.locked) {
+        const cls = 'peek-l';
+        st.fg.classList.remove('peek-l', 'peek-r');
+        void st.fg.offsetWidth;
+        st.fg.classList.add(cls);
+        const kind = st.fg.dataset.swipeKind;
+        const msg = st.fg.dataset.swipeDone === '1'
+          ? 'Llisca ← per desfer'
+          : st.hasRight
+            ? `← ${kind === 'player' ? 'SOLVE' : 'BANG'}  ·  → ${st.fg.dataset.rightLabel}`
+            : `Llisca ← per ${kind === 'player' ? 'SOLVE' : 'BANG'}`;
+        showToast(msg);
+        return;
+      }
+
+      if (st.locked !== 'x') return;
+
+      if (st.armed === 'left') {
+        executeMaxToggle(st.id, st.fg.dataset.swipeLabel, st.fg.dataset.swipeKind);
+      } else if (st.armed === 'right' && st.hasRight) {
+        sendMax(st.fg.dataset.rightPath, `Enviat: ${st.fg.dataset.rightLabel}`);
+      }
     }
-    persist();
-    return;
-  }
-  const role = e.target.dataset.person;
-  if (role) {
-    if (g[role] == null) {
-      const free = g.names.findIndex(v => !v.trim());
-      g[role] = free === -1 ? 0 : free;
+
+    document.addEventListener('pointerup', finishDrag);
+    document.addEventListener('pointercancel', finishDrag);
+
+    // ---------- CLICK / INPUT / SUBMIT ----------
+    $('#toastUndo').addEventListener('click', () => {
+      const fn = lastUndo;
+      lastUndo = null;
+      $('#toast').classList.add('hide');
+      if (fn) fn();
+    });
+
+    document.addEventListener('click', e => {
+      const sw = e.target.closest('[data-switch]');
+      if (sw) {
+        const id = sw.dataset.switch;
+        g.max.done[id] = !g.max.done[id];
+        persist();
+        sendMax('/switch/' + id, `${sw.dataset.label}: ${g.max.done[id] ? 'ON' : 'OFF'}`);
+        paint(true);
+        return;
+      }
+      const prep = e.target.closest('[data-prep]');
+      if (prep) {
+        const id = prep.dataset.prep;
+        g.max.done[id] = !g.max.done[id];
+        persist();
+        showToast(g.max.done[id] ? `✓ ${prep.dataset.label}` : `↩ ${prep.dataset.label}`);
+        paint(true);
+        return;
+      }
+      const maxMsg = e.target.closest('[data-maxmsg]');
+      if (maxMsg) {
+        sendMax('/cmd/' + maxMsg.dataset.maxmsg, '✓ ' + maxMsg.dataset.maxmsg);
+        return;
+      }
+      const doorBtn = e.target.closest('[data-door]');
+      if (doorBtn) {
+        const d = g.max.doors[Number(doorBtn.dataset.door)];
+        d.locked = !d.locked;
+        persist();
+        sendMax('/general/door/' + d.id, `${d.name}: ${d.locked ? 'LOCK' : 'OPEN'}`);
+        openSalaModal(true);
+        return;
+      }
+      const modBtn = e.target.closest('[data-mod]');
+      if (modBtn) {
+        const m = g.max.modules[Number(modBtn.dataset.mod)];
+        m[1] = !m[1];
+        persist();
+        sendMax('/general/module/' + m[0], `${m[0]}: ${m[1] ? 'ON' : 'OFF'}`);
+        openSalaModal(true);
+        return;
+      }
+
+      const b = e.target.closest('button[data-act]');
+      if (!b) return;
+      const [act, rawArg] = b.dataset.act.split(':');
+      const k = Number(rawArg);
+      switch (act) {
+        case 'close': modal.close(); break;
+        case 'noop': if (modal.open) modal.close(); break;
+        case 'reset': if (modal.open) modal.close(); location.href = 'index.html'; break;
+        case 'less': setupCount = Math.max(1, setupCount - 1); paint(); break;
+        case 'more': setupCount += 1; paint(); break;
+        case 'setup-lang': setupLang = k; paint(); break;
+        case 'setup-mode': setupMode = rawArg; paint(); break;
+        case 'begin': beginGame(); break;
+        case 'lang': g.lang = k; persist(); paint(true); if (modal.open && screen === 'session') openSessionModal(true); break;
+        case 'mode': g.gameMode = rawArg; persist(); paint(true); if (modal.open && screen === 'session') openSessionModal(true); break;
+        case 'goto': changeScene(k); break;
+        case 'next': if (g.n === 10) showModal('end', 'Acabar la partida?', `<p class="muted" style="font-size:14px">Es desaran els temps i les pistes a l’historial del navegador, sense noms.</p><button type="button" class="btn-primary" data-act="finish">Acaba i desa</button><button type="button" class="btn-soft" data-act="close">Continua jugant</button>`); else changeScene(g.n + 1); break;
+        case 'finish': finishGame(); break;
+        case 'new': setupCount = g.count; setupLang = g.lang; setupMode = g.gameMode || 'HORROR'; g = null; persist(); paint(); scrollTo(0, 0); break;
+        case 'scenes': openScenesModal(); break;
+        case 'session': openSessionModal(); break;
+        case 'sala': openSalaModal(); break;
+        case 'stab': salaTab = rawArg; openSalaModal(false); break;
+        case 'mfilter': modFilter = rawArg; openSalaModal(true); break;
+        case 'toggle-audio': g.max.audioOn = !g.max.audioOn; persist(); sendMax('/general/audio', 'Audio ' + (g.max.audioOn ? 'ON' : 'OFF')); openSalaModal(true); break;
+        case 'toggle-cal': g.max.calibrarOn = !g.max.calibrarOn; persist(); sendMax('/general/calibrar', 'Calibrar ' + (g.max.calibrarOn ? 'ON' : 'OFF')); openSalaModal(true); break;
+        case 'jump-impact': modal.close(); $('[data-impact]')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); break;
+        case 'timing': openTimingModal(); break;
+        case 'stats': openStatsModal(); break;
+        case 'players': openPlayersModal(); break;
+        case 'info': openInfoModal(); break;
+        case 'log': openLogModal(); break;
+        case 'archive': openArchiveModal(); break;
+        case 'view': detail = db.history[k]; showModal('view', 'Resum de partida', summaryHtml(detail)); break;
+        case 'export': exportCsv(modal.open && screen === 'view' ? detail : g); break;
+        case 'end': showModal('end', 'Acabar la partida?', `<p class="muted" style="font-size:14px">Es desaran els temps i les pistes a l’historial del navegador, sense noms.</p><button type="button" class="btn-primary" data-act="finish">Acaba i desa</button><button type="button" class="btn-soft" data-act="close">Continua jugant</button>`); break;
+        case 'tick': {
+          if (!running()) break;
+          if (g.done[k]) delete g.done[k];
+          else {
+            if (k === 1019 || k === 1020) delete g.done[k === 1019 ? 1020 : 1019];
+            g.done[k] = { t: Date.now(), lang: g.lang };
+          }
+          persist();
+          paint(true);
+          break;
+        }
+        case 'hint': {
+          if (!running()) break;
+          const i = g.hints.findIndex(x => x.k === k);
+          const collapsing = i < 0;
+          if (i >= 0) g.hints.splice(i, 1);
+          else g.hints.push({ k, t: Date.now(), lang: g.lang });
+          persist();
+          showToast(collapsing ? '✓ Pista donada' : '↩ Marca desfeta');
+          paint(true, collapsing ? k : null);
+          if (modal.open && screen === 'session') openSessionModal(true);
+          if (modal.open && screen === 'log') openLogModal();
+          break;
+        }
+      }
+    });
+
+    document.addEventListener('input', e => {
+      if (!running()) return;
+      const role = e.target.dataset.person;
+      if (role) {
+        if (g[role] == null) {
+          const free = g.names.findIndex(v => !v.trim());
+          g[role] = free === -1 ? 0 : free;
+        }
+        g.names[g[role]] = e.target.value;
+        persist();
+        const selStart = e.target.selectionStart;
+        paint(true);
+        const next = $(`input[data-person="${role}"]`);
+        if (next) { next.focus(); if (selStart != null) next.setSelectionRange(selStart, selStart); }
+      }
+    });
+
+    modal.addEventListener('submit', e => {
+      if (e.target.id !== 'rosterForm') return;
+      e.preventDefault();
+      const f = new FormData(e.target);
+      g.names = g.names.map((_, i) => String(f.get('p' + i) || '').trim());
+      g.speaker = Number(f.get('speaker'));
+      if (f.has('runner')) g.runner = f.get('runner') === '' ? null : Number(f.get('runner'));
+      persist();
+      modal.close();
+      paint(true);
+    });
+
+    modal.addEventListener('click', e => {
+      if (e.target === modal) {
+        const r = modal.getBoundingClientRect();
+        if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) modal.close();
+      }
+    });
+
+    // ---------- INIT ----------
+    function initGuio(payload) {
+      DATA = { Passos: payload.passos, Escenes: payload.escenes };
+      TX = payload.tx;
+      titles = payload.titles;
+      stats = payload.stats;
+      plan = payload.plan;
+      freqs = payload.freqs;
+      actions = payload.actions;
+      headings = payload.headings;
+      impacts = payload.impacts;
+      rows = DATA.Passos.slice(1).map(([id, n, order, type, title, when, body, mode, block]) => ({ id, n, k: n * 1000 + order / 10, type, title, when, body, mode, block }));
+      by = Object.fromEntries(rows.map(x => [x.k, x]));
+      refs = DATA.Escenes;
+      visible = rows.filter(x => TX[x.id] || actions[x.k]);
+      optional = x => x.mode === 'Variant' || x.k === 7023;
+      needed = n => visible.filter(x => x.n === n && x.type !== 'PISTA' && !optional(x));
+      ensureMaxState(g);
+      paint();
+      setInterval(tickClock, 1000);
     }
-    g.names[g[role]] = e.target.value;
-    persist();
-    const selStart = e.target.selectionStart;
-    paint(true);
-    const next = $(`input[data-person="${role}"]`);
-    if (next) { next.focus(); if (selStart != null) next.setSelectionRange(selStart, selStart); }
-  }
-});
 
-modal.addEventListener('submit', e => {
-  if (e.target.id !== 'rosterForm') return;
-  e.preventDefault();
-  const f = new FormData(e.target);
-  g.names = g.names.map((_, i) => String(f.get('p' + i) || '').trim());
-  g.speaker = Number(f.get('speaker'));
-  if (f.has('runner')) g.runner = f.get('runner') === '' ? null : Number(f.get('runner'));
-  persist();
-  modal.close();
-  paint(true);
-});
-
-modal.addEventListener('click', e => {
-  if (e.target === modal) {
-    const r = modal.getBoundingClientRect();
-    if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) modal.close();
-  }
-});
-
-// ---------- INIT ----------
-function initGuio(payload) {
-  DATA = { Passos: payload.passos, Escenes: payload.escenes };
-  TX = payload.tx;
-  titles = payload.titles;
-  stats = payload.stats;
-  plan = payload.plan;
-  freqs = payload.freqs;
-  actions = payload.actions;
-  headings = payload.headings;
-  impacts = payload.impacts;
-  rows = DATA.Passos.slice(1).map(([id, n, order, type, title, when, body, mode, block]) => ({ id, n, k: n * 1000 + order / 10, type, title, when, body, mode, block }));
-  by = Object.fromEntries(rows.map(x => [x.k, x]));
-  refs = DATA.Escenes;
-  visible = rows.filter(x => TX[x.id] || actions[x.k]);
-  optional = x => x.mode === 'Variant' || x.k === 7023;
-  needed = n => visible.filter(x => x.n === n && x.type !== 'PISTA' && !optional(x));
-  ensureMaxState(g);
-  paint();
-  setInterval(tickClock, 1000);
-}
-
-function hideLoader() {
-  const el = $('#loadingScreen');
-  if (el) setTimeout(() => el.classList.add('hidden'), 160);
-}
-
-fetch('guio.json?v=' + Date.now())
-  .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
-  .then(payload => {
-    if (!payload || !Array.isArray(payload.passos) || !payload.tx) throw new Error('Format invàlid');
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify(payload)); } catch (_) {}
-    initGuio(payload);
-    hideLoader();
-  })
-  .catch(err => {
-    console.warn('Could not load guio.json:', err);
-    let cached = null;
-    try { const raw = localStorage.getItem(CACHE_KEY); if (raw) cached = JSON.parse(raw); } catch (_) {}
-    if (cached && Array.isArray(cached.passos) && cached.tx) {
-      $('#loadError').classList.add('visible');
-      initGuio(cached);
-    } else {
-      root.innerHTML = `<div class="load-fail"><h2>No s’ha pogut carregar guio.json</h2><p>Comprova que l’app estigui oberta des d’un servidor HTTP o GitHub Pages.</p><a class="btn-primary" href="index.html" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">Torna a Reset</a></div>`;
+    function hideLoader() {
+      const el = $('#loadingScreen');
+      if (el) setTimeout(() => el.classList.add('hidden'), 160);
     }
-    hideLoader();
-  });
-</script>
+
+    fetch('guio.json?v=' + Date.now())
+      .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(payload => {
+        if (!payload || !Array.isArray(payload.passos) || !payload.tx) throw new Error('Format invàlid');
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(payload)); } catch (_) { }
+        initGuio(payload);
+        hideLoader();
+      })
+      .catch(err => {
+        console.warn('Could not load guio.json:', err);
+        let cached = null;
+        try { const raw = localStorage.getItem(CACHE_KEY); if (raw) cached = JSON.parse(raw); } catch (_) { }
+        if (cached && Array.isArray(cached.passos) && cached.tx) {
+          $('#loadError').classList.add('visible');
+          initGuio(cached);
+        } else {
+          root.innerHTML = `<div class="load-fail"><h2>No s’ha pogut carregar guio.json</h2><p>Comprova que l’app estigui oberta des d’un servidor HTTP o GitHub Pages.</p><a class="btn-primary" href="index.html" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none">Torna a Reset</a></div>`;
+        }
+        hideLoader();
+      });
+  </script>
 </body>
+
 </html>
