@@ -702,7 +702,7 @@ $('resetModeBtn').addEventListener('click', function() {
 // ---------- Init ----------
 loadChecks();
 loadTasks(function() {
-  rebuildHistory();
+  if (location.hash) history.replaceState(null, '', baseUrl());
   render();
   setTimeout(function() { $('loadingScreen').classList.add('hidden'); }, 300);
 });
