@@ -711,12 +711,51 @@
     }
 
     .icon-pill {
+      position: relative;
       height: 40px;
       width: 40px;
       border-radius: 12px;
       background: var(--content);
       border: 1px solid var(--line);
       font-size: 17px;
+    }
+
+    .ws-dot {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(154, 160, 178, 0.45);
+      border: 1.5px solid var(--content);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .ws-dot[data-state="online"] {
+      background: var(--mint);
+      box-shadow: 0 0 8px var(--mint);
+    }
+
+    .ws-dot[data-state="connecting"] {
+      background: var(--amber);
+    }
+
+    .ws-status-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      font: 600 12px var(--mono);
+      color: var(--muted);
+    }
+
+    .ws-status-bar.online {
+      border-color: rgba(14, 225, 173, 0.35);
+      color: var(--mint);
     }
 
     .progress-hairline {
@@ -1360,7 +1399,7 @@
       border: 1px solid rgba(14, 225, 173, 0.34);
     }
 
-    .name-slot label {
+    .name-slot .slot-title {
       display: block;
       font-size: 14px;
       font-weight: 700;
@@ -2062,12 +2101,43 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (_) { $('#warning').hidden = false; }
     }
 
-    // ---------- MAX/MSP BRIDGE (outbound send + inbound read-only telemetry) ----------
+    // ---------- MAX/MSP BRIDGE (outbound send + inbound read-only telemetry + WebSocket) ----------
+    let maxMap = null;
+    let ws = null;
+    let wsState = 'offline'; // 'offline' | 'connecting' | 'online'
+    let wsRetryTimer = null;
+    let maxScene = null;
+    let pendingTelemetryRepaint = false;
+    const CMD_LABEL_TO_ID = {
+      'SESSION PREP': 'g_prep',
+      'SESSION START': 'g_start',
+      'Restart': 'g_restart',
+      'Shut Down': 'g_shutdown',
+    };
+
+    function refreshWsIndicator() {
+      const dot = $('#wsDot');
+      if (dot) dot.dataset.state = wsState;
+      const bar = $('#wsStatusBar');
+      if (bar) {
+        bar.classList.toggle('online', wsState === 'online');
+        bar.textContent = wsState === 'online'
+          ? `● Connectat a Max${maxScene != null ? ' · Escena Max: E' + pad(maxScene) : ''}`
+          : wsState === 'connecting'
+            ? '○ Connectant a Max...'
+            : '○ Mode local · sense connexió a Max';
+      }
+    }
+
     function applyMaxTelemetry(patch) {
       if (!running() || !patch || typeof patch !== 'object') return;
       const mx = g.max;
       let needsRepaint = false;
 
+      if (typeof patch.maxScene === 'number') {
+        maxScene = patch.maxScene;
+        refreshWsIndicator();
+      }
       // High-frequency numeric readouts: update DOM directly (never re-render #timeline!)
       const timerKeys = ['timerE1', 'timerE4Rec', 'timerE5', 'timerE9', 'timerE10Quar'];
       for (const tk of timerKeys) {
@@ -2094,6 +2164,18 @@
         Object.assign(mx.quadres, patch.quadres);
         needsRepaint = true;
       }
+      if (patch.puzzles && typeof patch.puzzles === 'object') {
+        mx.puzzles.forEach(pz => {
+          if (pz.id in patch.puzzles) pz.solved = !!patch.puzzles[pz.id];
+        });
+        if (modal.open && screen === 'sala') openSalaModal(true);
+      }
+      if (patch.modules && typeof patch.modules === 'object') {
+        mx.modules.forEach(mod => {
+          if (mod[0] in patch.modules) mod[1] = !!patch.modules[mod[0]];
+        });
+        if (modal.open && screen === 'sala') openSalaModal(true);
+      }
       if (typeof patch.e10Step === 'number') {
         mx.e10Step = patch.e10Step;
         needsRepaint = true;
@@ -2103,24 +2185,77 @@
         needsRepaint = true;
       }
       persist();
-      if (needsRepaint) paint(true);
+      if (needsRepaint) {
+        if (document.activeElement?.dataset?.person) pendingTelemetryRepaint = true;
+        else paint(true);
+      }
+    }
+
+    function sendWsPayload(obj) {
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        try { ws.send(JSON.stringify(obj)); } catch (_) { }
+      }
+    }
+
+    function initMaxWebSocket() {
+      let url = '';
+      try { url = localStorage.getItem('rn_ws_url') || ''; } catch (_) { }
+      if (!url && location.protocol === 'http:' && location.host) {
+        url = 'ws://' + location.host;
+      }
+      if (!url) return; // GitHub Pages (https) or file:// stays cleanly in local mode
+
+      clearTimeout(wsRetryTimer);
+      wsState = 'connecting';
+      refreshWsIndicator();
+      try {
+        ws = new WebSocket(url);
+      } catch (_) {
+        wsState = 'offline';
+        refreshWsIndicator();
+        return;
+      }
+      ws.addEventListener('open', () => {
+        wsState = 'online';
+        refreshWsIndicator();
+        sendWsPayload({ type: 'sync' });
+      });
+      ws.addEventListener('message', ev => {
+        let msg;
+        try { msg = JSON.parse(ev.data); } catch (_) { return; }
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'snapshot' && msg.state) applyMaxTelemetry(msg.state);
+        else if (msg.type === 'telemetry' && msg.patch) applyMaxTelemetry(msg.patch);
+      });
+      ws.addEventListener('close', () => {
+        wsState = 'offline';
+        ws = null;
+        refreshWsIndicator();
+        clearTimeout(wsRetryTimer);
+        wsRetryTimer = setTimeout(initMaxWebSocket, 3000);
+      });
+      ws.addEventListener('error', () => {
+        try { ws && ws.close(); } catch (_) { }
+      });
     }
 
     window.RN_MAX_BRIDGE = {
-      // Attach a custom transport later (e.g. Node for Max WebSocket):
-      // window.RN_MAX_BRIDGE.transport = (path, payload) => ws.send(JSON.stringify({ path, payload }))
       transport: null,
       send(path, payload) {
         if (typeof this.transport === 'function') {
           try { this.transport(path, payload); } catch (_) { }
         }
+        if (payload && payload.wsMsg) {
+          sendWsPayload(payload.wsMsg);
+        }
       },
       update: applyMaxTelemetry,
+      connect: initMaxWebSocket,
     };
 
-    function sendMax(path, label, undoFn = null) {
+    function sendMax(path, label, undoFn = null, wsMsg = null) {
       showToast(label, undoFn);
-      window.RN_MAX_BRIDGE.send(path, { label, t: Date.now() });
+      window.RN_MAX_BRIDGE.send(path, { label, t: Date.now(), wsMsg });
     }
 
     function showToast(msg, undoFn = null) {
@@ -2159,7 +2294,7 @@
     // ---------- MAX/MSP CHRONOLOGICAL HOOKS ----------
     // Left swipe (←) = SOLVE / BANG (protected)
     // Right swipe (→) = rightAction (Blink / Pista / Efecte) when present
-    const SCENE_TOP = {
+    let SCENE_TOP = {
       1: {
         heading: 'Obertura de la botiga',
         items: [
@@ -2186,7 +2321,7 @@
       },
     };
 
-    const BEFORE = {
+    let BEFORE = {
       2003: [{ type: 'player', id: 'm_e2_palanca', label: 'Palanca', rightAction: { label: 'Pista GoP', icon: '🔔', path: '/e2/pista_gop' } }],
       2010: [
         { type: 'player', id: 'm_e2_plomb', label: 'Plom Botiga', warn: 'No fer-ho mentre col·loquen ploms (es descuadren les llums).', rightAction: { label: 'Lights OFF!', icon: '💡', path: '/e2/lights_off' } },
@@ -2234,11 +2369,11 @@
       10003: [{ type: 'player', id: 'm_e10_tancar', label: 'Tancar Lab i Quarentena', note: 'Check Porta Lab: ha d’estar tancada.', readout: 'timerE10Quar' }],
     };
 
-    const AFTER = {
-      1022: [{ type: 'gm', id: 'm_e1_tvgroc', label: 'Engegeu el tv groc..' }],
-      1024: [{ type: 'gm', id: 'm_e1_millor', label: 'Molt millor....' }],
-      1029: [{ type: 'gm', id: 'm_e1_tv', label: 'TV' }],
-      1042: [{ type: 'gm', id: 'm_e1_caixa', label: 'Caixa Enregistradora', note: 'Allibera clau i targeta de sortida.' }],
+    let AFTER = {
+      1022: [{ type: 'gm', id: 'm_e1_millor', label: 'Molt millor....' }],
+      1029: [{ type: 'gm', id: 'm_e1_tvgroc', label: 'Engegeu el tv groc..' }],
+      1030: [{ type: 'gm', id: 'm_e1_tv', label: 'TV' }],
+      1039: [{ type: 'gm', id: 'm_e1_caixa', label: 'Caixa Enregistradora', note: 'Allibera clau i targeta de sortida.' }],
       1046: [{ type: 'player', id: 'm_e1_porta', label: 'Obren Porta Botiga' }],
       2011: [{ type: 'player', id: 'm_e2_obrend', label: 'Obren Despatx', rightAction: { label: 'Pista Lector', icon: '🔔', path: '/e2/pista_lector' } }],
       5013: [{ type: 'gm', id: 'm_e5_sortiu', label: 'Sortiu…' }],
@@ -2286,7 +2421,7 @@
       ],
     };
 
-    const IMPACT_CONTROLS = {
+    let IMPACT_CONTROLS = {
       4023: { rows: [{ id: 'm_e4_mirall', label: 'Mirall Pressed' }], readout: 'timerE4Rec' },
       5020: {
         rows: [
@@ -2341,13 +2476,14 @@
     // ---------- TEXT FORMATTING ----------
     function formatLine(row) {
       const y = local(g.start).year;
-      const who = row.n === 7 ? g.runner : g.speaker;
+      const role = row.n === 7 ? 'runner' : 'speaker';
+      const who = role === 'runner' ? g.runner : g.speaker;
       const raw = actions[row.k] || (g.lang ? TX[row.id][g.lang - 1] : row.body);
       const name = who != null ? (g.names[who] || '').trim() : '';
       return esc(raw)
         .replace(/\s*(\([^()]*\))\s*/g, '<i>$1</i>')
         .replaceAll('[ANY ACTUAL]', `<mark>${y}</mark>`)
-        .replaceAll('[NOM]', `<mark>${esc(name) || '[NOM]'}</mark>`);
+        .replaceAll('[NOM]', `<mark data-nom="${role}">${esc(name) || '[NOM]'}</mark>`);
     }
 
     function sftFreqText() {
@@ -2526,6 +2662,20 @@
     </div>`;
       }
 
+      if (it.type === 'auto') {
+        const rightBtn = it.rightAction
+          ? `<button type="button" class="chip" style="flex-shrink:0" data-act="auto-right:${it.id}">${esc(it.rightAction.icon || '')} ${esc(it.rightAction.label)}</button>`
+          : `<span class="ro-pill ${isDone ? 'ok' : ''}" style="flex-shrink:0">${isDone ? '✓ Fet' : 'MAX auto'}</span>`;
+        return `<div class="card-prep ${isDone ? 'done' : ''}" style="cursor:default">
+      <span class="check-box ${isDone ? 'done' : ''}">${isDone ? '✓' : '◎'}</span>
+      <span class="card-body">
+        <span class="${isDone ? 'done-line' : 'max-title'}">${esc(it.label)}</span>
+        ${it.note ? `<span class="max-note" style="display:block">${esc(it.note)}</span>` : ''}
+      </span>
+      ${rightBtn}
+    </div>`;
+      }
+
       if (it.type === 'prep') {
         return `<button type="button" class="card-prep ${isDone ? 'done' : ''}" data-prep="${it.id}" data-label="${esc(it.label)}">
       <span class="check-box ${isDone ? 'done' : ''}">${isDone ? '✓' : '◆'}</span>
@@ -2632,12 +2782,11 @@
       const isAct = !!actions[k];
       const isOpt = optional(row);
       const intro = k > 1003 && k < 1009 ? row.title
-        : k === 1026 ? dateStr(g.start)
-          : k === 6003 ? 'Mentre investiguen el local'
-            : k === 4010 ? 'Augmenten les interferències'
-              : k === 9004 ? `${g.count} ${g.count === 1 ? 'jugador' : 'jugadors'}`
-                : isAct ? (row.type === 'ACCIÓ' ? 'Joc' : 'GM')
-                  : row.when;
+        : k === 6003 ? 'Mentre investiguen el local'
+          : k === 4010 ? 'Augmenten les interferències'
+            : k === 9004 ? `${g.count} ${g.count === 1 ? 'jugador' : 'jugadors'}`
+              : isAct ? (row.type === 'ACCIÓ' ? 'Joc' : 'GM')
+                : row.when;
 
       if (isDone) {
         return `<button type="button" class="card-script done" data-act="tick:${k}">
@@ -2657,11 +2806,12 @@
     }
 
     function renderNameSlot(isRunner) {
+      const role = isRunner ? 'runner' : 'speaker';
       const idx = isRunner ? g.runner : g.speaker;
       const val = idx != null ? (g.names[idx] || '') : '';
       return `<div class="name-slot">
-    <label>${isRunner ? '👤 Qui surt a buscar la caixa?' : '👤 Qui parla pel walkie?'}</label>
-    <input type="text" data-person="${isRunner ? 'runner' : 'speaker'}" value="${esc(val)}" placeholder="Escriu el nom (substitueix [NOM])" maxlength="38" autocomplete="off">
+    <div class="slot-title">${isRunner ? '👤 Qui surt a buscar la caixa?' : '👤 Qui parla pel walkie?'}</div>
+    <input type="text" name="rn_gm_${isRunner ? 'r' : 's'}" data-person="${role}" value="${esc(val)}" placeholder="Escriu aquí (p. ex. Marta)..." maxlength="38" autocomplete="one-time-code" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">
   </div>`;
     }
 
@@ -2689,12 +2839,11 @@
       for (const row of visible.filter(x => x.n === n)) {
         const k = row.k;
         if (headings[k]) out.push(`<h3 class="sec-heading ${!out.length ? 'first' : ''}">${esc(headings[k])}</h3>`);
-        if (k === 1019) out.push(`<p class="helper-note">Tria la rèplica segons el que sàpiguen. Afegeix la desaparició només si pregunten.</p>`);
         if (k === 6025) out.push(`<p class="helper-note">Si algú no pot passar pel conducte, obre aquesta via per a tot el grup.</p>`);
         if (k === 9009) out.push(`<div class="ready-box"><b>Prepara l’impacte final durant el viatge</b>Entra a la màquina per preparar l’espectre. Quan surtin i sigui tancada, espera que recullin la clau abans d’aparèixer.</div>`);
         if (BEFORE[k]) BEFORE[k].forEach(it => out.push(renderMaxCard(it)));
         out.push(renderScriptRow(row));
-        if (k === 1012) out.push(renderNameSlot(false));
+        if (k === 1011) out.push(renderNameSlot(false));
         if (k === 7018) out.push(renderNameSlot(true));
         if (k === 9005) out.push(`<p class="helper-note mono" id="tripNote"></p>`);
         if (AFTER[k]) AFTER[k].forEach(it => out.push(renderMaxCard(it)));
@@ -2725,7 +2874,7 @@
               <span class="pace-dot pulse" id="paceDot" data-level="mint"></span>
               <span id="simClock" class="tabular">00:00</span>
             </button>
-            <button type="button" class="icon-pill" data-act="sala" aria-label="Control sala Max/MSP">🎛️</button>
+            <button type="button" class="icon-pill" data-act="sala" aria-label="Control sala Max/MSP">🎛️<span class="ws-dot" id="wsDot" data-state="${wsState}"></span></button>
           </div>
         </div>
         <div class="progress-hairline"><div style="width:${pct}%"></div></div>
@@ -2893,7 +3042,8 @@
         <button type="button" class="ios-switch" role="switch" aria-checked="${m.on ? 'true' : 'false'}" data-mod="${m.i}" aria-label="${esc(m.name)}"></button>
       </div>`).join('') : `<p class="muted" style="text-align:center;padding:24px 0">Tots els mòduls actius ✓</p>`}`;
       }
-      showModal('sala', '<span class="pace-dot pulse"></span> Sala · Max/MSP', body, tabs, keep);
+      const statusBar = `<div class="ws-status-bar ${wsState === 'online' ? 'online' : ''}" id="wsStatusBar">${wsState === 'online' ? `● Connectat a Max${maxScene != null ? ' · Escena Max: E' + pad(maxScene) : ''}` : wsState === 'connecting' ? '○ Connectant a Max...' : '○ Mode local · sense connexió a Max'}</div>`;
+      showModal('sala', '<span class="pace-dot pulse"></span> Sala · Max/MSP', statusBar + body, tabs, keep);
     }
 
     function openTimingModal() {
@@ -2932,7 +3082,7 @@
     <form id="rosterForm" style="display:flex;flex-direction:column;gap:12px">
       <div class="roster-field"><label>Qui parla pel walkie?<select name="speaker">${opts}</select></label></div>
       ${g.n >= 7 || g.runner != null ? `<div class="roster-field"><label>Qui surt a buscar la caixa?<select name="runner"><option value="">Encara no s’ha triat</option>${opts}</select></label></div>` : ''}
-      ${g.names.map((v, i) => `<div class="roster-row"><span>${pad(i + 1)}</span><input type="text" name="p${i}" value="${esc(v)}" placeholder="Nom" maxlength="38" autocomplete="off"></div>`).join('')}
+      ${g.names.map((v, i) => `<div class="roster-row"><span>${pad(i + 1)}</span><input type="text" name="p${i}" value="${esc(v)}" placeholder="Jugador ${i + 1}" maxlength="38" autocomplete="one-time-code" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></div>`).join('')}
       <button type="submit" class="btn-primary">Desa el grup</button>
     </form>`);
       const form = $('#rosterForm');
@@ -3050,7 +3200,7 @@
         persist();
         paint(true);
         window.RN_MAX_BRIDGE.send('/control/' + id + '/undo', { prev, t: Date.now() });
-      });
+      }, { type: 'solve', id, val: next ? 1 : 0 });
       paint(true);
     }
 
@@ -3179,7 +3329,7 @@
       if (st.armed === 'left') {
         executeMaxToggle(st.id, st.fg.dataset.swipeLabel, st.fg.dataset.swipeKind);
       } else if (st.armed === 'right' && st.hasRight) {
-        sendMax(st.fg.dataset.rightPath, `Enviat: ${st.fg.dataset.rightLabel}`);
+        sendMax(st.fg.dataset.rightPath, `Enviat: ${st.fg.dataset.rightLabel}`, null, { type: 'right', id: st.id });
       }
     }
 
@@ -3200,7 +3350,7 @@
         const id = sw.dataset.switch;
         g.max.done[id] = !g.max.done[id];
         persist();
-        sendMax('/switch/' + id, `${sw.dataset.label}: ${g.max.done[id] ? 'ON' : 'OFF'}`);
+        sendMax('/switch/' + id, `${sw.dataset.label}: ${g.max.done[id] ? 'ON' : 'OFF'}`, null, { type: 'switch', id, val: g.max.done[id] ? 1 : 0 });
         paint(true);
         return;
       }
@@ -3215,7 +3365,8 @@
       }
       const maxMsg = e.target.closest('[data-maxmsg]');
       if (maxMsg) {
-        sendMax('/cmd/' + maxMsg.dataset.maxmsg, '✓ ' + maxMsg.dataset.maxmsg);
+        const lbl = maxMsg.dataset.maxmsg;
+        sendMax('/cmd/' + lbl, '✓ ' + lbl, null, CMD_LABEL_TO_ID[lbl] ? { type: 'cmd', id: CMD_LABEL_TO_ID[lbl] } : null);
         return;
       }
       const doorBtn = e.target.closest('[data-door]');
@@ -3223,7 +3374,7 @@
         const d = g.max.doors[Number(doorBtn.dataset.door)];
         d.locked = !d.locked;
         persist();
-        sendMax('/general/door/' + d.id, `${d.name}: ${d.locked ? 'LOCK' : 'OPEN'}`);
+        sendMax('/general/door/' + d.id, `${d.name}: ${d.locked ? 'LOCK' : 'OPEN'}`, null, { type: 'door', id: d.id, val: d.locked ? 0 : 1 });
         openSalaModal(true);
         return;
       }
@@ -3232,7 +3383,8 @@
         const m = g.max.modules[Number(modBtn.dataset.mod)];
         m[1] = !m[1];
         persist();
-        sendMax('/general/module/' + m[0], `${m[0]}: ${m[1] ? 'ON' : 'OFF'}`);
+        const modEntry = maxMap && maxMap.general && maxMap.general.modules && maxMap.general.modules.find(x => x.label === m[0]);
+        sendMax('/general/module/' + m[0], `${m[0]}: ${m[1] ? 'ON' : 'OFF'}`, null, modEntry ? { type: 'module', id: modEntry.id, val: m[1] ? 1 : 0 } : null);
         openSalaModal(true);
         return;
       }
@@ -3261,8 +3413,20 @@
         case 'sala': openSalaModal(); break;
         case 'stab': salaTab = rawArg; openSalaModal(false); break;
         case 'mfilter': modFilter = rawArg; openSalaModal(true); break;
-        case 'toggle-audio': g.max.audioOn = !g.max.audioOn; persist(); sendMax('/general/audio', 'Audio ' + (g.max.audioOn ? 'ON' : 'OFF')); openSalaModal(true); break;
-        case 'toggle-cal': g.max.calibrarOn = !g.max.calibrarOn; persist(); sendMax('/general/calibrar', 'Calibrar ' + (g.max.calibrarOn ? 'ON' : 'OFF')); openSalaModal(true); break;
+        case 'toggle-audio': g.max.audioOn = !g.max.audioOn; persist(); sendMax('/general/audio', 'Audio ' + (g.max.audioOn ? 'ON' : 'OFF'), null, { type: 'cmd', id: 'g_audio', val: g.max.audioOn ? 1 : 0 }); openSalaModal(true); break;
+        case 'toggle-cal': g.max.calibrarOn = !g.max.calibrarOn; persist(); sendMax('/general/calibrar', 'Calibrar ' + (g.max.calibrarOn ? 'ON' : 'OFF'), null, { type: 'cmd', id: 'g_calibrar', val: g.max.calibrarOn ? 1 : 0 }); openSalaModal(true); break;
+        case 'auto-right': {
+          const allLists = [
+            ...(SCENE_TOP[g.n]?.items || []),
+            ...Object.values(BEFORE).flat(),
+            ...Object.values(AFTER).flat(),
+          ];
+          const hit = allLists.find(x => x.id === rawArg);
+          if (hit && hit.rightAction) {
+            sendMax(hit.rightAction.path || '/right/' + hit.id, `Enviat: ${hit.rightAction.icon || ''} ${hit.rightAction.label}`, null, { type: 'right', id: hit.id });
+          }
+          break;
+        }
         case 'jump-impact': modal.close(); $('[data-impact]')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); break;
         case 'timing': openTimingModal(); break;
         case 'stats': openStatsModal(); break;
@@ -3311,7 +3475,6 @@
           if (!running()) break;
           if (g.done[k]) delete g.done[k];
           else {
-            if (k === 1019 || k === 1020) delete g.done[k === 1019 ? 1020 : 1019];
             g.done[k] = { t: Date.now(), lang: g.lang };
           }
           persist();
@@ -3344,10 +3507,26 @@
         }
         g.names[g[role]] = e.target.value;
         persist();
-        const selStart = e.target.selectionStart;
-        paint(true);
-        const next = $(`input[data-person="${role}"]`);
-        if (next) { next.focus(); if (selStart != null) next.setSelectionRange(selStart, selStart); }
+        const clean = e.target.value.trim();
+        for (const el of $$(`mark[data-nom="${role}"]`)) {
+          el.textContent = clean || '[NOM]';
+        }
+      }
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.matches('input[data-person]')) {
+        e.preventDefault();
+        e.target.blur();
+      }
+    });
+
+    document.addEventListener('focusout', e => {
+      if (e.target.matches('input[data-person]') && pendingTelemetryRepaint) {
+        pendingTelemetryRepaint = false;
+        setTimeout(() => {
+          if (!document.activeElement?.dataset?.person) paint(true);
+        }, 50);
       }
     });
 
@@ -3397,12 +3576,24 @@
       if (el) setTimeout(() => el.classList.add('hidden'), 160);
     }
 
-    fetch('guio.json?v=' + Date.now())
-      .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
-      .then(payload => {
+    Promise.all([
+      fetch('guio.json?v=' + Date.now()).then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); }),
+      fetch('max_map.json?v=' + Date.now()).then(res => (res.ok ? res.json() : null)).catch(() => null),
+    ])
+      .then(([payload, m]) => {
         if (!payload || !Array.isArray(payload.passos) || !payload.tx) throw new Error('Format invàlid');
+        if (m && m.scenes) {
+          maxMap = m;
+          if (m.uiLayout) {
+            if (m.uiLayout.SCENE_TOP) SCENE_TOP = m.uiLayout.SCENE_TOP;
+            if (m.uiLayout.BEFORE) BEFORE = m.uiLayout.BEFORE;
+            if (m.uiLayout.AFTER) AFTER = m.uiLayout.AFTER;
+            if (m.uiLayout.IMPACT_CONTROLS) IMPACT_CONTROLS = m.uiLayout.IMPACT_CONTROLS;
+          }
+        }
         try { localStorage.setItem(CACHE_KEY, JSON.stringify(payload)); } catch (_) { }
         initGuio(payload);
+        initMaxWebSocket();
         hideLoader();
       })
       .catch(err => {
