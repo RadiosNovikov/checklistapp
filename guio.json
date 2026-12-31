@@ -27,43 +27,17 @@
       3
     ],
     [
-      "E01-002",
-      1,
-      20,
-      "TASCA GM",
-      "Aparells",
-      "Quan el grup comença a explorar la botiga.",
-      "El GM activa diferents aparells de comunicació repartits per la botiga (walkies, ràdios, televisors, etc.).",
-      "Seqüència",
-      "1. Trobar el walkie – primer contacte",
-      "",
-      3
-    ],
-    [
-      "E01-003",
-      1,
-      30,
-      "ACCIÓ",
-      "Veu",
-      "",
-      "La veu de l’Àlex se sent de manera intermitent des de diferents punts de l’establiment. Intenta contactar amb en Charly, però no obté resposta.\nEls jugadors hauran de seguir els sons fins a arribar al walkie amb el qual podran establir comunicació.",
-      "Seqüència",
-      "1. Trobar el walkie – primer contacte",
-      "",
-      3
-    ],
-    [
       "E01-004",
       1,
       40,
       "GUIÓ",
-      "1r walkie",
+      "1r aparell",
       "",
-      "Charly... Charly... em reps? Contesta, canvi!",
+      "Charly, aquí l’Àlex. Contesta, canvi!",
       "Seqüència",
-      "1. Trobar el walkie – primer contacte",
+      "01. Trobar el walkie",
       "",
-      3
+      2
     ],
     [
       "E01-005",
@@ -72,11 +46,11 @@
       "GUIÓ",
       "2n aparell",
       "",
-      "Charly... va, tio! Ja m’ha quedat clar que estàs enfadat!",
+      "Charly... Va, tio! Ja m’ha quedat clar que estàs enfadat!",
       "Seqüència",
-      "1. Trobar el walkie – primer contacte",
+      "01. Trobar el walkie",
       "",
-      3
+      2
     ],
     [
       "E01-006",
@@ -85,11 +59,11 @@
       "GUIÓ",
       "3r aparell",
       "",
-      "Charly, no em facis això ara! Necessito parlar amb tu!",
+      "Charly, no facis tonteries. Necessito parlar amb tu! Canvi.",
       "Seqüència",
-      "1. Trobar el walkie – primer contacte",
+      "01. Trobar el walkie",
       "",
-      3
+      2
     ],
     [
       "E01-007",
@@ -98,11 +72,11 @@
       "GUIÓ",
       "4t aparell",
       "",
-      "Charly... sé que m’estàs sentint! No passis de mi!",
+      "Charly... Sé que m’estàs sentint! No passis de mi!",
       "Seqüència",
-      "1. Trobar el walkie – primer contacte",
+      "01. Trobar el walkie",
       "",
-      3
+      2
     ],
     [
       "E01-008",
@@ -110,38 +84,12 @@
       80,
       "GUIÓ",
       "Walkie final",
-      "Després dels quatre primers aparells.",
-      "Charly! Va, contesta’m al putu walkie!",
+      "",
+      "Charly! Agafa el puto walkie, sisplau! És important!\n(Espera que agafin el walkie i responguin.)",
       "Seqüència",
-      "1. Trobar el walkie – primer contacte",
+      "01. Trobar el walkie",
       "",
-      3
-    ],
-    [
-      "E01-009",
-      1,
-      90,
-      "ACCIÓ",
-      "Trobar el walkie – primer contacte",
-      "",
-      "En aquest moment, els jugadors poden agafar el walkie i respondre.",
-      "Seqüència",
-      "1. Trobar el walkie – primer contacte",
-      "",
-      3
-    ],
-    [
-      "E01-010",
-      1,
-      100,
-      "ACCIÓ",
-      "Primer contacte amb els jugadors",
-      "",
-      "L’Àlex sent una veu pel walkie i es pensa que és en Charly.",
-      "Seqüència",
-      "2. Primer contacte amb els jugadors",
-      "",
-      4
+      2
     ],
     [
       "E01-011",
@@ -149,25 +97,25 @@
       110,
       "GUIÓ",
       "Àlex",
-      "Quan el grup respon pel walkie.",
-      "Charly?! Per fi, tio! Fa dies que intento parlar amb tu!\n(Espera que els jugadors responguin.)",
-      "Seqüència",
-      "2. Primer contacte amb els jugadors",
       "",
-      4
+      "Charly?! Per fi, tio! Fa dies que intento parlar amb tu!\n(Espera la resposta.)\nUn moment... Tu no ets en Charly. Com et dius? Canvi.\n(Espera la resposta i anota el nom.)",
+      "Seqüència",
+      "02. Primer contacte amb els jugadors",
+      "",
+      3
     ],
     [
       "E01-012",
       1,
       120,
       "GUIÓ",
-      "Àlex",
-      "Espera que els jugadors responguin.",
-      "Un moment... Tu no ets en Charly. Amb qui collons estic parlant? Estàs sol o has vingut amb algú més? Canvi.\n(Espera la resposta dels jugadors.)",
-      "Seqüència",
-      "2. Primer contacte amb els jugadors",
+      "Si es fan passar per en Charly",
+      "Si es fan passar per en Charly",
+      "Va, home! Que conec perfectament la veu d’en Charly! Tu com et dius? Canvi.",
+      "Variant",
+      "02. Primer contacte amb els jugadors",
       "",
-      4
+      3
     ],
     [
       "E01-014",
@@ -175,38 +123,38 @@
       140,
       "GUIÓ",
       "Àlex",
-      "Espera la resposta dels jugadors.",
-      "Però... què hi foteu a Ràdios Novikov? Canvi.\n(Deixa que expliquin que han vingut a recollir una comanda.)",
-      "Seqüència",
-      "2. Primer contacte amb els jugadors",
       "",
-      4
+      "[NOM], què hi fots, a Ràdios Novikov? Canvi.\n(Espera la resposta.)",
+      "Seqüència",
+      "02. Primer contacte amb els jugadors",
+      "",
+      3
     ],
     [
       "E01-015",
       1,
       150,
       "GUIÓ",
-      "Àlex",
+      "Si pregunten com ho sap",
+      "Si pregunten com ho sap",
+      "Perquè fins ara l’únic que em contestava per aquesta freqüència era en Charly, des de la botiga. O és que m’equivoco? Canvi.",
+      "Variant",
+      "02. Primer contacte amb els jugadors",
       "",
-      "Una comanda?! Quina comanda?\n(Espera que expliquin què han rebut.)",
-      "Seqüència",
-      "2. Primer contacte amb els jugadors",
-      "",
-      4
+      3
     ],
     [
       "E01-016",
       1,
       160,
-      "GUIÓ",
-      "Àlex",
-      "Espera que expliquin què han rebut.",
-      "Segurament us el va enviar el Charly… però ara fa dies que no em contesta...",
-      "Seqüència",
-      "2. Primer contacte amb els jugadors",
+      "PISTA",
+      "Resguard",
+      "Si no mencionen la comanda.",
+      "Mireu per la botiga... Hi ha algun paper amb el vostre nom? Canvi.",
+      "A demanda",
+      "02. Primer contacte amb els jugadors",
       "",
-      4
+      3
     ],
     [
       "E01-017",
@@ -215,63 +163,37 @@
       "GUIÓ",
       "Àlex",
       "",
-      "Per cert, encara no m’he presentat! Soc l’Àlex Bertrand, emetent des de la botiga de Radios Novikov al 2047.\nEscolteu... Vosaltres sabeu què va passar aquí al 1992? Què us han explicat del Charly García? Canvi.\n(Espera la resposta del grup.)",
+      "Una comanda?! De quin any és? Canvi.\n(Espera que comprovin el resguard.)\nDel 1992... Espera, espera... I vosaltres en quin any sou? Canvi.\n(Espera la resposta.)",
       "Seqüència",
-      "2. Primer contacte amb els jugadors",
+      "02. Primer contacte amb els jugadors",
       "",
-      4
+      3
     ],
     [
       "E01-018",
       1,
       180,
-      "TASCA GM",
-      "Rèpliques",
+      "GUIÓ",
+      "Si diuen que són al 1992",
+      "Si diuen que són al 1992",
+      "Del 92? No pot ser... La freqüència que m’arriba és del segle XXI! Va, quin any és realment? Canvi.",
+      "Variant",
+      "02. Primer contacte amb els jugadors",
       "",
-      "Tria una de les dues rèpliques. Si et pregunten per la desaparició, afegeix només els detalls que no coneguin.",
-      "Seqüència",
-      "2. Primer contacte amb els jugadors",
-      "",
-      4
+      3
     ],
     [
       "E01-019",
       1,
       190,
       "GUIÓ",
-      "Si ja ho saben",
-      "Si ja saben què va passar el 1992.",
-      "Exacte! Fa temps que parlo amb ell pel walkie. Ell des del 1992 i jo des del 2047. Ja li he dit mil vegades que deixi de fer proves amb els viatges en el temps... Però és un tossut de merda!",
-      "Variant",
-      "2. Primer contacte amb els jugadors",
+      "Àlex",
       "",
-      4
-    ],
-    [
-      "E01-020",
-      1,
-      200,
-      "GUIÓ",
-      "Si no ho saben",
-      "Si no saben què va passar el 1992.",
-      "En Charly treballa a Radios Novikov l’any 1992. Un dia, fent proves amb els viatges en el temps, va contactar amb mi per aquest walkie. No ens hem vist mai en persona. Ja li he dit que ho deixi estar, que és massa perillós.",
-      "Variant",
-      "2. Primer contacte amb els jugadors",
+      "Del [ANY ACTUAL]?! Hòstia...",
+      "Seqüència",
+      "02. Primer contacte amb els jugadors",
       "",
-      4
-    ],
-    [
-      "E01-021",
-      1,
-      210,
-      "GUIÓ",
-      "Si pregunten",
-      "Si pregunten per la desaparició.",
-      "Als diaris del 1992 diuen que en Charly va desaparèixer i que van tancar el local. Parlaven d’un possible assassinat, però no van trobar ni el cos ni l’arma.\n(Torna al diàleg comú.)",
-      "Variant",
-      "2. Primer contacte amb els jugadors",
-      "",
-      4
+      3
     ],
     [
       "E01-022",
@@ -280,24 +202,11 @@
       "GUIÓ",
       "Àlex",
       "",
-      "Si no sou en Charly, necessito comprovar una cosa. Podeu encendre el televisor groc de la cantonada?\n(S’activen interferències)",
+      "(Activa les interferències.)\n[NOM], quants sou? Canvi.\n(Mantén les interferències mentre responen.)\nNo us sento! Deixeu tots els aparells electrònics dins del maletí de ferro que hi ha sota el mostrador. Els rellotges també!\n(Deixa que ho facin. Silenci.)\nAra sí! Em sentiu bé? Canvi.",
       "Seqüència",
-      "3. Problemes de comunicació",
+      "03. Les interferències",
       "",
-      5
-    ],
-    [
-      "E01-023",
-      1,
-      230,
-      "GUIÓ",
-      "Àlex",
-      "S’activen interferències",
-      "Hòstia, us sento fatal. Sembla que hi ha interferències...\n(Quan s’apropin als televisors es generen interferències.)",
-      "Seqüència",
-      "3. Problemes de comunicació",
-      "",
-      5
+      4
     ],
     [
       "E01-024",
@@ -306,24 +215,24 @@
       "GUIÓ",
       "Àlex",
       "",
-      "Crec que els aparells electrònics que porteu a sobre estan afectant la transmissió.\nDeixeu-los sota el mostrador, si us plau. Els mòbils, els rellotges... tot el que pugui generar interferències.\n(Espera que deixin les pertinences.)",
+      "Escolteu... Sabeu què li va passar a en Charly l’any 1992? Canvi.\n(Espera la resposta.)",
       "Seqüència",
-      "3. Problemes de comunicació",
+      "04. La revelació temporal",
       "",
-      5
+      4
     ],
     [
       "E01-025",
       1,
       250,
       "GUIÓ",
-      "Àlex",
+      "Si no ho saben",
+      "Si no ho saben",
+      "En Charly García era el propietari d’aquesta botiga. L’any 1992 va desaparèixer. Es parlava d’un possible assassinat, però mai van trobar ni el cos ni l’arma del crim.",
+      "Variant",
+      "04. La revelació temporal",
       "",
-      "Perfecte! Ara sí que us sento bé.",
-      "Seqüència",
-      "3. Problemes de comunicació",
-      "",
-      5
+      4
     ],
     [
       "E01-026",
@@ -332,48 +241,22 @@
       "GUIÓ",
       "Àlex",
       "",
-      "A veure... Em podeu dir quin dia és avui? Canvi.\n(Espera la resposta.)",
+      "Doncs fa quatre dies estava parlant amb ell per aquesta emissora.\n(Pausa. Deixa que reaccionin.)\nFeu-me un favor... Aparteu-vos tots del mostrador un moment.\n(Espera que ho facin.)\nAra mireu darrere del mostrador... Em veieu? Canvi.\n(Espera la resposta.)\nDoncs aquí és on soc jo ara mateix.\n(Pausa.)\nPerò a l’any 2047.\n(Uns segons de silenci. Deixa que assimilin la informació.)",
       "Seqüència",
-      "4. Identificació temporal i connexió amb les càmeres",
+      "04. La revelació temporal",
       "",
-      5
-    ],
-    [
-      "E01-027",
-      1,
-      270,
-      "GUIÓ",
-      "Àlex",
-      "",
-      "D’acord... I de quin any estem parlant? Canvi.\n(Espera la resposta.)",
-      "Seqüència",
-      "4. Identificació temporal i connexió amb les càmeres",
-      "",
-      5
-    ],
-    [
-      "E01-028",
-      1,
-      280,
-      "GUIÓ",
-      "Àlex",
-      "",
-      "Del [ANY ACTUAL]?! Si que sou lluny, jo estic a l’any 2047! En Charly té un sistema de càmeres de seguretat al local. Si trobo la freqüència correcta, potser podré accedir-hi i veure-us.",
-      "Seqüència",
-      "4. Identificació temporal i connexió amb les càmeres",
-      "",
-      5
+      4
     ],
     [
       "E01-029",
       1,
       290,
-      "TASCA GM",
-      "Soroll estàtic",
-      "Quan el grup indiqui l’any.",
-      "Fes servir l’any de la partida. Activa el soroll estàtic i les interferències a la tele.",
+      "GUIÓ",
+      "Àlex",
+      "",
+      "No us ho creieu, oi? Va, engegueu el televisor groc!\n(Espera que l’engeguin.)\nA veure si puc accedir a les càmeres de la vostra època...\n(Activa el soroll estàtic i les interferències.)",
       "Seqüència",
-      "4. Identificació temporal i connexió amb les càmeres",
+      "05. Les càmeres",
       "",
       5
     ],
@@ -384,37 +267,11 @@
       "GUIÓ",
       "Àlex",
       "",
-      "A veure... Si esteu al [ANY ACTUAL]... Això hauria de ser... No, aquesta no és...\n(Canvi de freqüència.)",
+      "A veure... Si sou al [ANY ACTUAL]... Això hauria de ser... No, aquesta no és...\n(Canvi de freqüència.)\nA veure ara... Em sembla que ja us tinc... No, merda! Un moment, un moment...\n(Activa la imatge en directe.)",
       "Seqüència",
-      "4. Identificació temporal i connexió amb les càmeres",
+      "05. Les càmeres",
       "",
       5
-    ],
-    [
-      "E01-031",
-      1,
-      310,
-      "GUIÓ",
-      "Àlex",
-      "",
-      "A veure ara... Em sembla que ja us tinc... No, merda! Un moment, un moment...",
-      "Seqüència",
-      "4. Identificació temporal i connexió amb les càmeres",
-      "",
-      5
-    ],
-    [
-      "E01-032",
-      1,
-      320,
-      "ACCIÓ",
-      "Pantalla",
-      "",
-      "Després de diversos intents, un dels televisors mostra el grup en directe a través de la càmera de la botiga.",
-      "Seqüència",
-      "5. La salutació i el tracte amb l’Àlex",
-      "",
-      6
     ],
     [
       "E01-033",
@@ -423,24 +280,11 @@
       "GUIÓ",
       "Àlex",
       "",
-      "Ara sí! Ja us tinc! Hòstia, que fort! Em veieu...? Bé, a mi no! Us veieu vosaltres a la tele? Canvi.\n(Espera la resposta.)",
+      "Hòstia puta! Us veig!\nTu, el de la samarreta [COLOR], aixeca la mà!\n(Espera que ho faci.)\nQue fort! Funciona! Va, ajunteu-vos tots! Mireu a la càmera... Hola!",
       "Seqüència",
-      "5. La salutació i el tracte amb l’Àlex",
+      "05. Les càmeres",
       "",
-      6
-    ],
-    [
-      "E01-034",
-      1,
-      340,
-      "GUIÓ",
-      "Àlex",
-      "",
-      "Va, ajunteu-vos una mica, que no us veig a tots! Mireu a la càmera... Ei! Saludeu!",
-      "Seqüència",
-      "5. La salutació i el tracte amb l’Àlex",
-      "",
-      6
+      5
     ],
     [
       "E01-035",
@@ -448,25 +292,12 @@
       350,
       "TASCA GM",
       "Foto",
-      "Quan saludin i tothom hagi donat el consentiment.",
-      "Si cal, guia el grup en directe («Tu, el de la samarreta negra, una mica més a la dreta!»). Amb el consentiment previ de tothom, fes la foto quan saludin, sense anunciar-la ni activar cap so o flaix.",
+      "",
+      "Fes la fotografia quan saludin.",
       "Seqüència",
-      "5. La salutació i el tracte amb l’Àlex",
+      "05. Les càmeres",
       "",
-      6
-    ],
-    [
-      "E01-036",
-      1,
-      360,
-      "GUIÓ",
-      "Àlex",
-      "",
-      "Perfecte! Ara sí que us veig a tots! I sabeu què és el més fort? Us veig des del 2047 gràcies al sistema que va muntar en Charly.\n(Pausa. Deixa que reaccionin abans de continuar.)",
-      "Seqüència",
-      "5. La salutació i el tracte amb l’Àlex",
-      "",
-      6
+      5
     ],
     [
       "E01-037",
@@ -475,9 +306,9 @@
       "GUIÓ",
       "Àlex",
       "",
-      "Bé... en realitat, tot això ho vam muntar entre tots dos.\nJo el vaig ajudar amb les seves investigacions sobre els viatges en el temps i... l’última vegada que vam parlar ens vam discutir.\n(Pausa breu. Canvia a un to més personal.)\nI ara... no puc evitar pensar que potser la seva desaparició és, en part, culpa meva.\n(Uns segons de silenci.)",
+      "Hòstia... Si en Charly pogués veure això...\n(Pausa. Canvia a un to més personal.)\nAh, per cert, soc l’Àlex. Fa unes setmanes vaig comprar aquesta botiga i, entre la runa, vaig trobar l’emissora d’en Charly.\nEn Charly estava investigant unes anomalies temporals. De fet, és gràcies a una d’aquestes anomalies que ara mateix estem parlant. I jo el vaig ajudar...\n(Pausa.)\nEns vam discutir i, des d’aleshores, no he tornat a saber res d’ell.\nI em temo que és culpa meva.\n(Pausa breu.)",
       "Seqüència",
-      "5. La salutació i el tracte amb l’Àlex",
+      "06. El tracte amb l’Àlex",
       "",
       6
     ],
@@ -488,9 +319,9 @@
       "GUIÓ",
       "Àlex",
       "",
-      "Escolteu... què us sembla si fem un tracte?\nJo us ajudo a recuperar la vostra comanda i vosaltres m’ajudeu a descobrir què li ha passat a en Charly.\nQuè me’n dieu? Canvi.\n(Espera que el grup accepti.)",
+      "Escolteu, fem un tracte? Jo us ajudo a recuperar la comanda i vosaltres m’ajudeu a descobrir què li ha passat a en Charly. Fet? Canvi.\n(Espera que el grup accepti.)",
       "Seqüència",
-      "5. La salutació i el tracte amb l’Àlex",
+      "06. El tracte amb l’Àlex",
       "",
       6
     ],
@@ -498,14 +329,14 @@
       "E01-039",
       1,
       390,
-      "GUIÓ",
-      "Àlex",
-      "Quan el grup accepti el tracte.",
-      "Perfecte! Doncs som-hi!\nPer aquí hi ha la porta de la rebotiga, hi posa PRIVAT. La veieu? Canvi.\n(Espera la resposta.)",
-      "Seqüència",
-      "6. Entrada a la rebotiga",
+      "TASCA GM",
+      "Caixa enregistradora",
       "",
-      7
+      "Quan el grup accepti el tracte amb l’Àlex, desbloqueja la caixa enregistradora perquè els jugadors puguin recuperar la clau i la targeta magnètica.",
+      "Seqüència",
+      "07. La rebotiga",
+      "",
+      6
     ],
     [
       "E01-040",
@@ -514,37 +345,24 @@
       "GUIÓ",
       "Àlex",
       "",
-      "Normalment, en Charly deixava els paquets allà dins. Entreu i pugeu els ploms, a veure si tenim sort i trobem la vostra comanda. Canvi.\n(Espera la resposta.)",
+      "Perfecte! En Charly guardava les comandes a la rebotiga. S’hi entra per la porta on diu «PRIVAT». Proveu d’obrir-la!\n(Deixa que investiguin i comprovin que la porta està tancada.)\nPer entrar necessitareu una clau i per sortir, una targeta magnètica.\n(Deixa que investiguin.)",
       "Seqüència",
-      "6. Entrada a la rebotiga",
+      "07. La rebotiga",
       "",
-      7
-    ],
-    [
-      "E01-041",
-      1,
-      410,
-      "ACCIÓ",
-      "Porta",
-      "",
-      "Els jugadors intenten obrir la porta i comproven que està tancada.",
-      "Seqüència",
-      "6. Entrada a la rebotiga",
-      "",
-      7
+      6
     ],
     [
       "E01-042",
       1,
       420,
-      "GUIÓ",
-      "Àlex",
+      "PISTA",
+      "Caixa",
+      "Només si cal.",
+      "Heu mirat a la caixa enregistradora?\nI deixeu les pessetes, que teniu les mans molt llargues a la vostra època!\n(Silenci fins que resolguin el joc.)",
+      "A demanda",
+      "07. La rebotiga",
       "",
-      "Ah, per entrar necessiteu la clau i, per sortir, la targeta magnètica.\nEn Charly ho guarda tot dins la caixa enregistradora. Mireu si hi són! \nI deixeu les pessetes, que teniu les mans molt llargues a la vostra època!\nPorteu sempre les claus, les targetes i el walkie amb vosaltres.",
-      "Seqüència",
-      "6. Entrada a la rebotiga",
-      "",
-      7
+      6
     ],
     [
       "E01-043",
@@ -552,10 +370,10 @@
       430,
       "GUIÓ",
       "Àlex",
-      "Abans d’entrar a la rebotiga.",
-      "Ah! Ei, ei, ei! Abans que entreu...\n(Pausa. Canvi a un to més seriós.)\nPenseu que fa molts anys que ningú entra aquí dins i no sé en quines condicions deu estar tot allò.\nFeu-me un favor, aneu sempre junts, d’acord? No us separeu.\nI, sobretot, si us quedeu a les fosques, no us mogueu. Espereu a tenir llum abans de continuar.\nCreieu-me... la foscor no serà la vostra aliada.\nMolta sort!",
+      "",
+      "Ei, ei, ei! Abans que entreu...\n(Canvia a un to seriós.)\nFa molts anys que ningú entra a la rebotiga i no sé en quines condicions us la trobareu.\nAneu sempre junts. I si us quedeu a les fosques, no us mogueu.\nCreieu-me... La foscor no serà la vostra aliada.\n(Pausa breu.)\nMolta sort.",
       "Seqüència",
-      "7. Advertiment abans d’entrar",
+      "08. Advertiment",
       "",
       7
     ],
@@ -591,10 +409,10 @@
       460,
       "TASCA GM",
       "Material",
-      "Abans d’entrar a la rebotiga.",
-      "Comprovar que el grup disposi de la clau, la targeta magnètica i el walkie abans d’entrar a la rebotiga.",
+      "",
+      "Comprova que portin la clau, la targeta i el walkie.",
       "Seqüència",
-      "7. Advertiment abans d’entrar",
+      "08. Advertiment",
       "",
       7
     ],
@@ -633,7 +451,7 @@
       "Si no troben el quadre.",
       "Com aneu? Hi hauria d’haver un quadre elèctric antic en algun punt d’aquest passadís. Potser encara funciona. Mireu si el trobeu.",
       "A demanda",
-      "1. Entrada a la rebotiga",
+      "",
       "",
       9
     ],
@@ -672,7 +490,7 @@
       "Si no identifiquen els ploms.",
       "Diria que els sistemes elèctrics d’aquella època funcionaven amb ploms. Cada circuit necessitava un plom amb un amperatge determinat. Mireu si en trobeu algun que falti.",
       "A demanda",
-      "3. Joc dels ploms",
+      "",
       "",
       9
     ],
@@ -695,10 +513,10 @@
       80,
       "PISTA",
       "3. Amperatge",
-      "Si no saben quin amperatge falta.",
+      "Si no saben quin amperatge falta (el de 20A).",
       "Fixeu-vos bé en els amperatges dels ploms. No tots són iguals i cadascun té la seva funció. Potser només n’hi ha un que encaixa amb el que necessiteu.",
       "A demanda",
-      "3. Joc dels ploms",
+      "",
       "",
       9
     ],
@@ -724,7 +542,7 @@
       "",
       "Quan els jugadors col·loquen correctament el plom de 20 amperes, s’activa el sistema elèctric i s’encén la il·luminació de la rebotiga.\nA partir d’aquest moment, ja poden continuar avançant i explorar els espais que abans estaven a les fosques.",
       "Seqüència",
-      "4. Restablir la il·luminació",
+      "",
       "",
       9
     ],
@@ -737,7 +555,7 @@
       "",
       "Amb la il·luminació restablerta, els jugadors poden localitzar el lector magnètic de la porta del despatx.\nHauran d’utilitzar la targeta que han trobat penjada al costat del quadre elèctric per desbloquejar-ne l’accés.\nUn cop validada la targeta, la porta del despatx queda desbloquejada i poden entrar a la següent estança.",
       "Seqüència",
-      "5. Accés al despatx",
+      "",
       "",
       9
     ],
@@ -750,7 +568,7 @@
       "Si els falta la targeta del despatx.",
       "Recordeu que en Charly va dissenyar aquest local perquè fos molt segur. Per accedir a cada espai segurament necessitareu utilitzar la targeta corresponent. Mireu bé al voltant del quadre elèctric.",
       "A demanda",
-      "5. Accés al despatx",
+      "",
       "",
       9
     ],
@@ -789,46 +607,7 @@
       "Si no localitzen el VHS.",
       "Si ja sou a dins, potser em podeu dir si encara funciona el vídeo. Potser hi ha alguna gravació important.",
       "A demanda",
-      "1. Entrada al despatx i primera exploració",
       "",
-      10
-    ],
-    [
-      "E03-004",
-      3,
-      40,
-      "ACCIÓ",
-      "Vídeo",
-      "",
-      "Els jugadors han de treure la cinta VHS de la màquina de vídeo i introduir-la al reproductor connectat a la televisió.\nQuan aconsegueixen reproduir-la, veuen una gravació d’en Charly d’aproximadament dos minuts de durada, en la qual s’explica què va passar.\nAquesta gravació serveix per contextualitzar la història i donar als jugadors informació sobre els fets que van provocar la desaparició de Charly.",
-      "Seqüència",
-      "2. Reproducció del VHS",
-      "",
-      10
-    ],
-    [
-      "E03-005",
-      3,
-      50,
-      "ACCIÓ",
-      "Fi del VHS",
-      "",
-      "ATENCIÓ IMPORTANT: Els diferents jocs i mecanismes del despatx no s’activen fins que finalitza la reproducció del VHS.",
-      "Seqüència",
-      "2. Reproducció del VHS",
-      "",
-      10
-    ],
-    [
-      "E03-006",
-      3,
-      60,
-      "ACCIÓ",
-      "Activació dels jocs i investigació del despatx",
-      "",
-      "Quan acaba la gravació, s’activen els diferents jocs de la sala. A partir d’aquest moment, els jugadors poden començar a investigar els elements del despatx i treballar en els diferents enigmes.\nÀlex reprèn el contacte amb ells per saber què han descobert.",
-      "Seqüència",
-      "3. Activació dels jocs i investigació del despatx",
       "",
       10
     ],
@@ -841,7 +620,7 @@
       "Quan acabi la gravació.",
       "[NOM]... Teniu nova informació? Canvi.\nHeu vist si en Charly va poder activar la màquina? Canvi.\nSi en Charly va desaparèixer l’any 1992... potser és perquè va utilitzar la màquina del temps. Jo no l’he pogut activar, però potser vosaltres sí que ho podreu fer. Si ho aconseguiu, aviseu-me. Canvi i fora.",
       "Seqüència",
-      "3. Activació dels jocs i investigació del despatx",
+      "",
       "",
       10
     ],
@@ -867,7 +646,7 @@
       "Si no examinen els cendrers.",
       "Per cert, [NOM]... Encara se sent l’olor de tabac del despatx? A mi em consta que aquest home fumava molt.\nRealment crec que aquest paio fumava com un boig. El local està ple de cendrers.",
       "A demanda",
-      "4. Joc dels cendrers",
+      "",
       "",
       11
     ],
@@ -893,7 +672,7 @@
       "",
       "ATENCIÓ IMPORTANT: Sense aquest plom, el sistema SERN no es pot activar i els jugadors no poden continuar amb els tres sistemes de la màquina del temps.",
       "Seqüència",
-      "5. Activació del sistema SERN",
+      "",
       "",
       11
     ],
@@ -932,7 +711,7 @@
       "Si no relacionen les postals amb el mapa.",
       "És curiós com en Charly va aconseguir contactar amb mi per primer cop. Pel que sembla, era radioaficionat i intentava contactar amb gent de països cada vegada més llunyans. Amb cada persona amb qui contactava, s’intercanviaven una postal.",
       "A demanda",
-      "6. Joc del mapa i les postals",
+      "",
       "",
       11
     ],
@@ -958,7 +737,7 @@
       "",
       "Busca l’any i el mes de la partida a «Any/mes» i llegeix la freqüència de la mateixa fila a «Freq. FM». Per exemple, el desembre de 2026 correspon a 107,5 MHz. Consulta la imatge de l’annex.",
       "Seqüència",
-      "7. Activació del projector",
+      "",
       "",
       12
     ],
@@ -971,7 +750,7 @@
       "Si no han encès el projector.",
       "Heu aconseguit encendre el projector de diapositives? Canvi.",
       "A demanda",
-      "7. Activació del projector",
+      "",
       "",
       12
     ],
@@ -1010,7 +789,7 @@
       "Si s’encallen al PEM.",
       "Heu aconseguit activar la màquina? Canvi.\nA la paret hi ha un croquis que crec que us pot ajudar.\nEstic consultant els manuals i tots els canals del polaritzador electromagnètic han d’estar actius.",
       "A demanda",
-      "8.1. Sistema PEM – Polaritzador electromagnètic",
+      "",
       "",
       12
     ],
@@ -1036,7 +815,7 @@
       "Si s’encallen a l’EQ.",
       "Heu aconseguit activar la màquina? Canvi.\nHeu d’aconseguir crear un entrellaçament quàntic, tal com mostra el croquis de la paret.\nPer estabilitzar l’entrellaçament, l’energia ha d’estar al màxim.",
       "A demanda",
-      "8.2. Sistema EQ – Entrellaçament quàntic",
+      "",
       "",
       12
     ],
@@ -1062,7 +841,7 @@
       "Si no troben la freqüència temporal.",
       "Heu aconseguit activar la màquina? Canvi.\nL’espai-temps varia la seva freqüència de vibració amb els anys. Hem de resintonitzar la ràdio amb la seva freqüència de vibració actual.\nM’heu dit que sou a l’any [ANY ACTUAL], oi?",
       "A demanda",
-      "8.3. Sistema SFT – Sintonització de la freqüència temporal",
+      "",
       "",
       13
     ],
@@ -1210,19 +989,6 @@
       15
     ],
     [
-      "E04-002",
-      4,
-      20,
-      "TASCA GM",
-      "Inici",
-      "Quan s’activi la màquina.",
-      "Quan els jugadors hagin aconseguit posar en funcionament la màquina del temps, es començarà a detectar una activitat anòmala.\nSi els jugadors no avisen Àlex del que està passant, serà el mateix Àlex qui iniciarà la comunicació.",
-      "Seqüència",
-      "1. Arribada del viatger temporal",
-      "",
-      15
-    ],
-    [
       "E04-003",
       4,
       30,
@@ -1231,7 +997,7 @@
       "",
       "[NOM], rebo unes interferències. Està passant alguna cosa? Canvi.\nQuè indica el panell? Canvi.",
       "Seqüència",
-      "1. Arribada del viatger temporal",
+      "",
       "",
       15
     ],
@@ -1257,7 +1023,7 @@
       "",
       "Ostres... Algú està arribant a través de la màquina del temps... Potser és en Charly?",
       "Seqüència",
-      "1. Arribada del viatger temporal",
+      "",
       "",
       15
     ],
@@ -1283,7 +1049,7 @@
       "",
       "Em rebeu? Us perdo...",
       "Seqüència",
-      "1. Arribada del viatger temporal",
+      "",
       "",
       15
     ],
@@ -1301,28 +1067,15 @@
       15
     ],
     [
-      "E04-009",
-      4,
-      90,
-      "ACCIÓ",
-      "So",
-      "",
-      "Les interferències augmenten i Àlex comença a sospitar que alguna cosa no està funcionant correctament.",
-      "Seqüència",
-      "2. Aparició de l’anomalia espai-temporal",
-      "",
-      15
-    ],
-    [
       "E04-010",
       4,
       100,
       "GUIÓ",
       "Àlex",
       "",
-      "Les interferències són molt fortes. Crec que alguna cosa no està anant bé.\nAnomalia espai-temporal?",
+      "Les interferències són molt fortes. Crec que alguna cosa no està anant bé. Què indica el panell?",
       "Seqüència",
-      "2. Aparició de l’anomalia espai-temporal",
+      "",
       "",
       15
     ],
@@ -1345,10 +1098,10 @@
       120,
       "GUIÓ",
       "Àlex",
-      "",
-      "Merda! Això vol dir que s’ha activat el sistema de quarantena i el local explotarà en qualsevol moment.",
+      "Esperar a que responguin",
+      "Anomalia espai-temporal? Merda! Això vol dir que s’ha activat el sistema de quarantena i el local explotarà en qualsevol moment.",
       "Seqüència",
-      "2. Aparició de l’anomalia espai-temporal",
+      "",
       "",
       15
     ],
@@ -1371,10 +1124,10 @@
       140,
       "GUIÓ",
       "Àlex",
-      "",
+      "Esperar uns segons",
       "Només es pot desactivar des de dins del laboratori. Heu d’aconseguir fer-li arribar la clau a en Charly, o a qui sigui que ha arribat, perquè pugui desconnectar el sistema.",
       "Seqüència",
-      "2. Aparició de l’anomalia espai-temporal",
+      "",
       "",
       16
     ],
@@ -1400,7 +1153,7 @@
       "Si no troben la contrasenya.",
       "Heu d’aturar aquesta alarma com sigui. Potser en Charly tenia la contrasenya apuntada en alguna llibreta.",
       "A demanda",
-      "3. Obtenció de la clau de seguretat",
+      "",
       "",
       17
     ],
@@ -1465,7 +1218,7 @@
       "",
       "Deixeu-me pensar... L’única forma que se m’acut és que llanceu la clau a través de l’extractor d’aire.",
       "Seqüència",
-      "4. Fer arribar la clau al laboratori",
+      "",
       "",
       16
     ],
@@ -1491,7 +1244,7 @@
       "Només quan la clau entri al conducte.",
       "Prem el botó de confirmació només quan la clau hagi entrat al conducte. Això activa l’impacte del mirall.",
       "Seqüència",
-      "4. Fer arribar la clau al laboratori",
+      "",
       "",
       16
     ],
@@ -1517,7 +1270,7 @@
       "Després de l’impacte del mirall.",
       "Després del mirall, deixa que el grup investigui. Dins d’un sac, darrere la porta que comunica la rebotiga amb el passadís, hi ha un plom de 10 A. Els jugadors el col·loquen al quadre esperant que s’encengui una altra llum, com amb els ploms anteriors. En col·locar-lo, es produeix l’explosió.",
       "Seqüència",
-      "5. El plom de 10 A",
+      "",
       "",
       16
     ],
@@ -1582,7 +1335,7 @@
       "Quan col·loquin el plom de 10 A al quadre.",
       "Just quan col·loquen el plom de 10 A al quadre, es produeix l’explosió. L’efecte combina so, llum, vibració i pirotècnia controlada.\nDesprés de l’explosió, Àlex intenta contactar amb ells per comprovar que tothom està bé.",
       "Seqüència",
-      "1. Explosió i ensurt",
+      "",
       "",
       18
     ],
@@ -1595,7 +1348,7 @@
       "Just després de l’explosió.",
       "(To de veu seriós, sortint del paper.) [NOM]... Em reps? Esteu tots bé? Canvi.",
       "Seqüència",
-      "1. Explosió i ensurt",
+      "",
       "",
       18
     ],
@@ -1608,7 +1361,7 @@
       "",
       "Espera que el grup confirmi que tothom està bé abans de reprendre el joc.",
       "Seqüència",
-      "1. Explosió i ensurt",
+      "",
       "",
       20
     ],
@@ -1634,7 +1387,7 @@
       "Quan el grup confirmi que està bé.",
       "Emmm... Crec que alguna cosa no ha anat bé. Crec que hauríeu de tornar a la botiga amb la targeta de sortida.",
       "Seqüència",
-      "1. Explosió i ensurt",
+      "",
       "",
       18
     ],
@@ -1660,7 +1413,7 @@
       "Si intenten marxar.",
       "Si el lector no va, quan és l’última vegada que recordeu que funcionava? Canvi.",
       "A demanda",
-      "2. Descoberta que no poden sortir",
+      "",
       "",
       20
     ],
@@ -1673,7 +1426,7 @@
       "",
       "Merda... Merda, merda, merda... (Pausa.) Escolteu-me bé. Encara hi ha una manera de sortir d’aquí.\nHeu d’entrar al laboratori, posar en marxa la màquina del temps i tornar al passat, quan el lector encara funcionava.\nI heu de sortir abans que vosaltres mateixos espatlleu el lector!\n(Pausa.) Va, ara repetiu-m’ho vosaltres. Què heu de fer? Canvi.",
       "Seqüència",
-      "2. Descoberta que no poden sortir",
+      "",
       "",
       18
     ],
@@ -1686,7 +1439,7 @@
       "",
       "ATENCIÓ  Espereu que el grup expliqui el pla amb les seves paraules.\nResposta esperada · «Hem de tornar al passat i sortir abans que nosaltres mateixos espatllem el lector.»",
       "Seqüència",
-      "2. Descoberta que no poden sortir",
+      "",
       "",
       18
     ],
@@ -1699,7 +1452,7 @@
       "Si només diuen «sí».",
       "Expliqueu-me el pla pel walkie. Us escolto. Canvi.",
       "Variant",
-      "2. Descoberta que no poden sortir",
+      "",
       "",
       18
     ],
@@ -1712,7 +1465,7 @@
       "Si només diuen que tornaran al passat.",
       "Sí, heu de tornar al passat... Però heu de sortir abans que passi què? Canvi.",
       "Variant",
-      "2. Descoberta que no poden sortir",
+      "",
       "",
       18
     ],
@@ -1725,7 +1478,7 @@
       "Quan ho tinguin clar.",
       "Exacte! Abans que vosaltres mateixos ho espatlleu tot! Va, no tenim temps per perdre!",
       "Variant",
-      "2. Descoberta que no poden sortir",
+      "",
       "",
       18
     ],
@@ -1751,7 +1504,7 @@
       "",
       "Escolteu, no us quedeu a les fosques. Al final del passadís hi ha una llanterna. Aviseu-me quan la tingueu. Canvi.",
       "Seqüència",
-      "3. Cap al final del passadís",
+      "",
       "",
       18
     ],
@@ -1790,7 +1543,7 @@
       "Si no troben la llanterna.",
       "[NOM], heu arribat fins al fons del passadís? Mireu bé per allà. Ja la teniu? Canvi.",
       "A demanda",
-      "4. La llanterna",
+      "",
       "",
       19
     ],
@@ -1816,7 +1569,7 @@
       "Quan agafin la llanterna al final del passadís.",
       "Espera que el grup arribi al final del passadís i agafi la llanterna. La palanca encara ha d’estar abaixada.\nSitua’t davant del quadre elèctric i prem el botó de l’impacte.",
       "Seqüència",
-      "5. Primera aparició de l’espectre",
+      "",
       "",
       19
     ],
@@ -1842,7 +1595,7 @@
       "Quan tot quedi a les fosques.",
       "La seqüència culmina amb un efecte de foscor sobtada. En aquest moment, el GM ha d’abandonar immediatament l’escena.",
       "Seqüència",
-      "5. Primera aparició de l’espectre",
+      "",
       "",
       19
     ],
@@ -1881,7 +1634,7 @@
       "Un cop acabat l’impacte.",
       "[NOM]... Potser el quadre ja s’ha refredat. Proveu d’aixecar la palanca. Canvi.",
       "Seqüència",
-      "6. Recuperar la llum i explorar el passadís",
+      "",
       "",
       19
     ],
@@ -1985,7 +1738,7 @@
       "Si no descobreixen el lavabo.",
       "Bé, nois... Vosaltres aneu investigant, que jo vaig un moment al lavabo. Fa estona que m’aguanto i ja no puc més! Ara torno. Canvi i fora.",
       "A demanda",
-      "1. Descoberta del lavabo",
+      "",
       "",
       21
     ],
@@ -2011,7 +1764,7 @@
       "Si cal orientar el grup al lavabo.",
       "Ja hi sou? Escolteu... Ara que hi sou, feu una ullada per allà. No sé per què, però em sembla que en Charly també hi havia passat força estona. Potser hi trobeu alguna cosa interessant.",
       "A demanda",
-      "1. Descoberta del lavabo",
+      "",
       "",
       21
     ],
@@ -2037,7 +1790,7 @@
       "Si no troben la targeta.",
       "Teniu la targeta per entrar a l’habitació?\nPotser en Charly la tenia guardada als pantalons.",
       "A demanda",
-      "2. La targeta de l’habitació",
+      "",
       "",
       21
     ],
@@ -2063,7 +1816,7 @@
       "A l’habitació.",
       "Han trobat el Walkman.",
       "Seqüència",
-      "3. Investigació de l’habitació",
+      "",
       "",
       22
     ],
@@ -2076,7 +1829,7 @@
       "A l’habitació.",
       "Han trobat les claus.",
       "Seqüència",
-      "3. Investigació de l’habitació",
+      "",
       "",
       22
     ],
@@ -2089,7 +1842,7 @@
       "A l’habitació.",
       "Han pujat al llit.",
       "Seqüència",
-      "3. Investigació de l’habitació",
+      "",
       "",
       22
     ],
@@ -2102,7 +1855,7 @@
       "Han trobat el Walkman i les claus i han pujat al llit.",
       "Habilita la trucada només quan hagis comprovat les tres accions. Si en falta alguna, espera.",
       "Seqüència",
-      "4. La trucada a la rebotiga i la taquilla N",
+      "",
       "",
       22
     ],
@@ -2141,7 +1894,7 @@
       "Si no relacionen el codi amb la taquilla N.",
       "Què us han dit pel telèfon? Canvi.\nUn moment... Aquí hi ha una taquilla oberta. La N.",
       "A demanda",
-      "4. La trucada a la rebotiga i la taquilla N",
+      "",
       "",
       22
     ],
@@ -2167,7 +1920,7 @@
       "Si no troben el tornavís amb la llum UV.",
       "Teniu llum al lavabo?\n[NOM], què hi veieu? D’on ve la sang? Canvi.\nHeu mirat bé la pica? I el desaigüe?",
       "A demanda",
-      "5. Tornada al lavabo i descoberta del tornavís",
+      "",
       "",
       22
     ],
@@ -2219,7 +1972,7 @@
       "Si necessiten ajuda per accedir al laboratori.",
       "Heu trobat alguna cosa interessant al lavabo?\nL’arma del crim! Em pregunto si pot obrir alguna cosa...\nHe revisat els plànols del local i he vist que hi ha una altra manera d’accedir al laboratori... pel conducte de ventilació. Teniu alguna manera d’accedir-hi? Segurament aquell tornavís us servirà.",
       "A demanda",
-      "6. Accés al laboratori",
+      "",
       "",
       24
     ],
@@ -2271,7 +2024,7 @@
       "Si algú no pot o no vol passar pel conducte.",
       "Un moment... Espereu! Crec que encara puc fer alguna cosa. Des del sistema de control hauria de poder desbloquejar l’accés al laboratori. Doneu-me un segon...",
       "Variant",
-      "6. Accés al laboratori",
+      "",
       "",
       23
     ],
@@ -2284,7 +2037,7 @@
       "Si cal obrir la via alternativa.",
       "En aquest moment, el GM activa manualment l’obertura de la porta del laboratori.\nQuan la porta s’obre:",
       "Variant",
-      "6. Accés al laboratori",
+      "",
       "",
       23
     ],
@@ -2297,7 +2050,7 @@
       "Quan el GM hagi obert la porta alternativa.",
       "Ja està! He aconseguit desbloquejar la porta. Entreu ràpid, que no sabem quant de temps tindrem el sistema operatiu. Canvi i fora!",
       "Variant",
-      "6. Accés al laboratori",
+      "",
       "",
       23
     ],
@@ -2323,7 +2076,7 @@
       "Quan acabin de fer servir el tornavís.",
       "Quan hàgiu acabat amb el tornavís, millor deixeu-lo estar... Que no hi quedin les vostres empremtes.",
       "Seqüència",
-      "7. Després d’utilitzar el tornavís",
+      "",
       "",
       23
     ],
@@ -2401,7 +2154,7 @@
       "Quan el grup ja sigui al conducte o al laboratori.",
       "Quan el grup sigui al conducte o ja hagi entrat al laboratori, deixa el rellotge a la vista i els quadres mig caiguts i en moviment.",
       "Seqüència",
-      "Accés al laboratori",
+      "",
       "",
       24
     ],
@@ -2440,7 +2193,7 @@
       "Si no localitzen l’amagatall del gat.",
       "Ja esteu al laboratori? Heu vist si hi ha algun gat per aquí?",
       "A demanda",
-      "1. La llauna del gat Schrödinger",
+      "",
       "",
       29
     ],
@@ -2453,7 +2206,7 @@
       "Quan algú introdueixi la mà al forat.",
       "En el moment que un jugador hi introdueixi la mà, el GM el tocarà amb un guant de gat, simulant que l’animal és a dins i que està reaccionant al contacte.\nAquesta interacció ha de generar la sensació que hi ha un gat real a l’interior.",
       "Seqüència",
-      "1. La llauna del gat Schrödinger",
+      "",
       "",
       25
     ],
@@ -2505,7 +2258,7 @@
       "Si no encenen els televisors.",
       "Ja esteu al laboratori? Se m’acut que potser en les televisions podríem veure l’última gravació del local i així descobriríem què li va passar a en Charly. Engegueu les teles.",
       "A demanda",
-      "2. Activació dels televisors i sistema CCTV",
+      "",
       "",
       26
     ],
@@ -2544,7 +2297,7 @@
       "Abans que torni el directe.",
       "Deixa la caixa negra a la rebotiga abans que torni el directe. A les imatges no s’ha de veure qui la col·loca.",
       "Seqüència",
-      "3. Activació del Back in Time",
+      "",
       "",
       29
     ],
@@ -2583,7 +2336,7 @@
       "Quan acabi el Back in Time.",
       "Ei! Em rebeu? Us he perdut un moment... Estic intentant recuperar les càmeres...\nHeu pogut veure la gravació? Què hi sortia? Canvi.\n(Espera que els jugadors expliquin què han vist.)",
       "Seqüència",
-      "4. La caixa negra de la rebotiga",
+      "",
       "",
       26
     ],
@@ -2596,7 +2349,7 @@
       "Quan expliquin què han vist.",
       "Com?! Com que en Charly ha matat en Charly?! (Pausa breu.)\nPerò... esteu dient que va aconseguir viatjar en el temps i... es va matar a ell mateix?\n(Espera la confirmació dels jugadors.)",
       "Seqüència",
-      "4. La caixa negra de la rebotiga",
+      "",
       "",
       26
     ],
@@ -2609,7 +2362,7 @@
       "Quan confirmin que en Charly es va matar a ell mateix.",
       "Hòstia puta... (Silenci. L’Àlex intenta assimilar el que li acaben d’explicar.)\nLi vaig dir mil vegades que deixés de jugar amb el temps...\n(Pausa. Amb un to més apagat.)\nNo l’hauria d’haver ajudat mai...\nI jo pensant que no em contestava perquè encara estava enfadat amb mi...\n(Uns segons de silenci. L’Àlex recupera el senyal de les càmeres.)",
       "Seqüència",
-      "4. La caixa negra de la rebotiga",
+      "",
       "",
       26
     ],
@@ -2622,7 +2375,7 @@
       "Quan l’Àlex recuperi el senyal.",
       "Ara sí... Ja us torno a veure! Però... què feu donant voltes pel despatx?!\n(Pausa breu. Canvia de càmera.)\nHòstia... Si us heu deixat la caixa negra a la rebotiga! La necessitem per engegar el generador!",
       "Seqüència",
-      "4. La caixa negra de la rebotiga",
+      "",
       "",
       26
     ],
@@ -2635,7 +2388,7 @@
       "Abans de triar qui sortirà.",
       "Escolteu, que hi vagi només un de vosaltres, eh! La resta, quedeu-vos davant les pantalles. Així, si veieu algú, em podeu avisar pel walkie.\nQui hi anirà? Canvi.\n(Espera que escullin una persona i confirma’n el nom.)",
       "Seqüència",
-      "4. La caixa negra de la rebotiga",
+      "",
       "",
       26
     ],
@@ -2648,7 +2401,7 @@
       "Quan confirmin el nom de qui sortirà.",
       "D’acord, [NOM]. Agafa la caixa negra i torna de seguida.\n(Pausa breu.)\nI vosaltres... no el perdeu de vista.",
       "Seqüència",
-      "4. La caixa negra de la rebotiga",
+      "",
       "",
       26
     ],
@@ -2661,7 +2414,7 @@
       "Abans de deixar sortir una persona.",
       "Abans de donar pas, comprova que tothom sigui al laboratori. Només surt la persona que l’Àlex crida pel nom, sense el walkie.\nLa resta vigila les pantalles i avisa l’Àlex pel walkie si veu res estrany. Si algú s’avança o surt més d’una persona, atura la seqüència i fes-los tornar.",
       "Seqüència",
-      "5. Recuperació de la caixa i obtenció de l’endoll Schuko",
+      "",
       "",
       27
     ],
@@ -2674,7 +2427,7 @@
       "Si algú s’avança o surt més d’una persona.",
       "Ei! Torneu tots al laboratori, que des d’aquí us perdo! Aviseu-me quan sigueu tots davant les teles. Canvi.\n(Espera la confirmació i torna a donar pas només a [NOM].)",
       "Variant",
-      "3. Activació del Back in Time",
+      "",
       "",
       29
     ],
@@ -2687,7 +2440,7 @@
       "Una persona surt i el grup conserva el walkie.",
       "Quan surti una sola persona i el walkie es quedi amb el grup, prem A. Si la porta del laboratori és oberta, la seqüència comença al moment. Si és tancada, comença quan s’obre.",
       "Seqüència",
-      "5. Recuperació de la caixa i obtenció de l’endoll Schuko",
+      "",
       "A",
       27
     ],
@@ -2700,7 +2453,7 @@
       "Quan calgui guiar la persona. Es pot repetir.",
       "Prem B perquè el senyal de llum cridi l’atenció de qui ha sortit a buscar la caixa. Pots repetir-lo.",
       "Seqüència",
-      "5. Recuperació de la caixa i obtenció de l’endoll Schuko",
+      "",
       "B",
       27
     ],
@@ -2713,7 +2466,7 @@
       "En el moment exacte que agafi la caixa.",
       "Quan el jugador agafi la caixa, prem C per activar l’impacte i les interferències alhora.",
       "Seqüència",
-      "5. Recuperació de la caixa i obtenció de l’endoll Schuko",
+      "",
       "C",
       27
     ],
@@ -2752,7 +2505,7 @@
       "Si no relacionen l’endoll amb el generador.",
       "Heu de carregar d’energia la màquina. Necessiteu activar el generador.\nHeu trobat algun endoll?",
       "A demanda",
-      "6. Preparació del generador: combinació de gasos",
+      "",
       "",
       27
     ],
@@ -2791,7 +2544,7 @@
       "Si necessiten ajuda amb els reguladors.",
       "Hi ha un diagrama al laboratori que us pot ajudar a activar el generador.\nSembla que s’ha de fer una combinació de gasos. Cadascun funciona a una pressió concreta. Heu de regular la pressió fins que sigui exacta.",
       "A demanda",
-      "6. Preparació del generador: combinació de gasos",
+      "",
       "",
       27
     ],
@@ -2804,7 +2557,7 @@
       "Si no troben la pressió de cada gas.",
       "Normalment, en aquest tipus d’instal·lacions, cada gas porta etiquetada la seva pressió nominal.",
       "A demanda",
-      "6. Preparació del generador: combinació de gasos",
+      "",
       "",
       29
     ],
@@ -2817,7 +2570,7 @@
       "Si necessiten ajuda amb la ventilació.",
       "Us recomano que mantingueu el laboratori amb la màxima ventilació possible. Alguns d’aquests gasos poden ser tòxics.",
       "A demanda",
-      "6. Preparació del generador: combinació de gasos",
+      "",
       "",
       29
     ],
@@ -2830,7 +2583,7 @@
       "Si manipulen els gasos sense la ventilació al màxim.",
       "(Si comencen a manipular els gasos sense la ventilació al màxim, amb ironia.)\nQue pagueu vosaltres la llum, o què?! Poseu la ventilació al màxim, collons! Que aquests gasos són tòxics! Ho teniu escrit per tot el laboratori!",
       "A demanda",
-      "6. Preparació del generador: combinació de gasos",
+      "",
       "",
       27
     ],
@@ -2843,7 +2596,7 @@
       "Si encara no han pogut regular el ventilador.",
       "Heu pogut regular el ventilador?\nPodeu accedir al regulador sense obrir la reixa del davant?\nSeguiu els tubs fins que trobeu les etiquetes.",
       "A demanda",
-      "6. Preparació del generador: combinació de gasos",
+      "",
       "",
       29
     ],
@@ -2869,7 +2622,7 @@
       "Si els gasos estan ajustats però no s’activen alhora.",
       "Segurament necessiteu una combinació concreta de gasos... Intenteu activar-los tots alhora.",
       "A demanda",
-      "6. Preparació del generador: combinació de gasos",
+      "",
       "",
       29
     ],
@@ -2973,7 +2726,7 @@
       "En comprovar el generador.",
       "Heu aconseguit activar el generador finalment?",
       "A demanda",
-      "1. Identificació de la càrrega radioactiva (U235)",
+      "",
       "",
       30
     ],
@@ -2986,7 +2739,7 @@
       "Si toquen la càrrega sense guants.",
       "(Si algú toca la càrrega sense guants, amb ironia.)\nPerò... esteu tocant una càrrega radioactiva sense guants?! Que us penseu que els dibuixets són per decorar?",
       "A demanda",
-      "1. Identificació de la càrrega radioactiva (U235)",
+      "",
       "",
       30
     ],
@@ -2999,7 +2752,7 @@
       "Si no identifiquen l’isòtop.",
       "Necessitem una càrrega radioactiva que no estigui esgotada. Em pregunto de quin isòtop radioactiu és aquesta càrrega.",
       "A demanda",
-      "1. Identificació de la càrrega radioactiva (U235)",
+      "",
       "",
       30
     ],
@@ -3051,7 +2804,7 @@
       "Si no saben com reproduir la cinta.",
       "Heu trobat la càrrega de recanvi? Què heu trobat a l’armari, sinó? Ah! Potser podeu posar-la en un walkman i escoltar...",
       "A demanda",
-      "2. Trobar i reproduir la cinta",
+      "",
       "",
       30
     ],
@@ -3064,7 +2817,7 @@
       "Si no identifiquen la televisió avariada.",
       "Què deia la cinta?\nHi ha alguna tele que no funcioni bé? Doneu-li un copet.",
       "A demanda",
-      "3. Activació de la televisió i aparició de l’espectre",
+      "",
       "",
       33
     ],
@@ -3103,7 +2856,7 @@
       "Si no interpreten els gestos de l’espectre.",
       "He estat investigant i... sembla que les interferències les provoca una mena de presència atrapada en l’espai-temps. La interacció pot ser tan forta que fins i tot pot intervenir físicament. Fixeu-vos si us està indicant alguna cosa. Potser és l’única manera d’accedir al calaix.",
       "A demanda",
-      "4. Trobar els calendaris",
+      "",
       "",
       31
     ],
@@ -3142,7 +2895,7 @@
       "Si no relacionen els quadres amb els calendaris.",
       "Heu descobert quin sentit tenen els pòsters del passadís? Què heu trobat dintre el calaix?",
       "A demanda",
-      "5. Joc dels calendaris i els quadres",
+      "",
       "",
       31
     ],
@@ -3168,7 +2921,7 @@
       "Si no localitzen la càrrega de recanvi.",
       "Heu trobat una nova càrrega pel generador?",
       "A demanda",
-      "6. Activació del rellotge i recuperació de la càrrega",
+      "",
       "",
       31
     ],
@@ -3181,7 +2934,7 @@
       "Quan agafin la càrrega del rellotge.",
       "En el moment que els jugadors agafin la nova càrrega radioactiva, el GM provocarà un impacte a la zona A, al mateix punt on ja s’havia produït l’impacte anterior: el quadre elèctric.\nAquest impacte ha de generar una nova situació de tensió i fer que els jugadors reaccionin ràpidament.\nEls jugadors hauran de córrer cap al laboratori amb la nova càrrega radioactiva.",
       "Seqüència",
-      "7. Impacte a la zona A i retorn al laboratori",
+      "",
       "",
       32
     ],
@@ -3207,7 +2960,7 @@
       "Si deixen oberta la comporta del generador.",
       "Si utilitzeu la càrrega radioactiva, sisplau, confineu-la de seguida i tanqueu la comporta del generador.",
       "A demanda",
-      "7. Impacte a la zona A i retorn al laboratori",
+      "",
       "",
       33
     ],
@@ -3220,7 +2973,7 @@
       "Abans del viatge temporal.",
       "Genial! Viatgeu tant enrere com us permeti l’energia que heu generat. Bona sort!",
       "Seqüència",
-      "7. Impacte a la zona A i retorn al laboratori",
+      "",
       "",
       33
     ],
@@ -3337,7 +3090,7 @@
       "Abans de l’activació manual.",
       "El GM haurà de comprovar visualment que tots els participants són a dins abans d’iniciar el viatge.\nImportant: l’activació del viatge és manual. El GM no ha d’iniciar el procés fins que tingui la certesa que tothom és físicament a l’interior de la màquina.",
       "Seqüència",
-      "2. Entrada a la màquina del temps",
+      "",
       "",
       34
     ],
@@ -3350,7 +3103,7 @@
       "Només quan tothom sigui a dins.",
       "Quan tots els jugadors estiguin a dins, el GM activarà manualment el procés de viatge en el temps.",
       "Seqüència",
-      "3. Inici del viatge temporal",
+      "",
       "",
       34
     ],
@@ -3402,7 +3155,7 @@
       "Durant els tres minuts de viatge.",
       "Endreçar tota la sala: retornar els objectes i elements de joc a la seva posició original.",
       "Seqüència",
-      "4. Preparació del local durant el viatge",
+      "",
       "",
       35
     ],
@@ -3415,7 +3168,7 @@
       "Durant els tres minuts de viatge.",
       "Porteta: assegurar-se que queda correctament tancada.",
       "Seqüència",
-      "4. Preparació del local durant el viatge",
+      "",
       "",
       35
     ],
@@ -3428,7 +3181,7 @@
       "Durant els tres minuts de viatge.",
       "Drap: deixar-lo ben col·locat, tal com el trobaran els jugadors en el moment inicial.",
       "Seqüència",
-      "4. Preparació del local durant el viatge",
+      "",
       "",
       35
     ],
@@ -3441,7 +3194,7 @@
       "Durant els tres minuts de viatge.",
       "Lector: tornar-lo a col·locar correctament.",
       "Seqüència",
-      "4. Preparació del local durant el viatge",
+      "",
       "",
       35
     ],
@@ -3454,7 +3207,7 @@
       "Durant els tres minuts de viatge.",
       "Porta del laboratori: tancar-la i assegurar-se que queda preparada per a la següent escena.",
       "Seqüència",
-      "4. Preparació del local durant el viatge",
+      "",
       "",
       35
     ],
@@ -3493,7 +3246,7 @@
       "",
       "Un cop hagin transcorregut els tres minuts i el GM hagi acabat de preparar la sala, finalitzarà el procés de viatge temporal.\nEls jugadors podran sortir de la màquina i començarà l’escena següent.",
       "Seqüència",
-      "5. Finalització del viatge",
+      "",
       "",
       35
     ],
@@ -3532,7 +3285,7 @@
       "Quan tothom hagi sortit de la màquina.",
       "Quan tots els jugadors hagin sortit de la màquina, el GM haurà d’activar manualment el botó de tancament per assegurar-se que la màquina queda tancada.",
       "Seqüència",
-      "1. Sortida de la màquina del temps",
+      "",
       "",
       36
     ],
@@ -3584,7 +3337,7 @@
       "",
       "Va, nois! Com ho porteu? Heu d’aconseguir fer passar la clau per l’extractor! Canvi.",
       "Seqüència",
-      "2. Comunicació amb l’Àlex",
+      "",
       "",
       36
     ],
@@ -3610,7 +3363,7 @@
       "",
       "Com?! Que sou dins del laboratori? Però si us estic veient ara mateix intentant tirar la clau per l’extractor!",
       "Seqüència",
-      "2. Comunicació amb l’Àlex",
+      "",
       "",
       36
     ],
@@ -3623,7 +3376,7 @@
       "",
       "Espereu... Mireu les pantalles! Què hi veieu? Canvi.",
       "Seqüència",
-      "2. Comunicació amb l’Àlex",
+      "",
       "",
       36
     ],
@@ -3649,7 +3402,7 @@
       "",
       "Però... si vosaltres sou dins del laboratori... (Pausa.) Hòstia! No era en Charly qui havia arribat amb la màquina del temps... Éreu vosaltres!",
       "Seqüència",
-      "2. Comunicació amb l’Àlex",
+      "",
       "",
       36
     ],
@@ -3701,7 +3454,7 @@
       "",
       "Heu de sortir d’aquí immediatament, però necessitareu la clau de seguretat per desbloquejar la porta...\nEspereu... Crec que això ja no depèn de vosaltres.\nCom deia Novikov: el que havia de passar... ja ha passat. No es pot canviar.",
       "Seqüència",
-      "3. La revelació a les televisions",
+      "",
       "",
       37
     ],
@@ -3727,7 +3480,7 @@
       "Quan hagin recollit la clau.",
       "Un cop els jugadors s’acostin a la clau i l’hagin recollit, l’espectre apareixerà a l’interior de la màquina del temps.\nL’espectre començarà a avançar molt lentament cap als jugadors, generant una situació de tensió creixent.",
       "Seqüència",
-      "4. Aparició final de l’espectre",
+      "",
       "",
       37
     ],
@@ -3792,7 +3545,7 @@
       "",
       "A diferència del que havia passat anteriorment, el lector ja torna a estar col·locat correctament i funciona amb normalitat, ja que el viatge temporal ha permès recuperar l’estat original del local.\nQuan passin la targeta, la porta s’obrirà i els jugadors podran abandonar definitivament la botiga.",
       "Seqüència",
-      "6. Sortida de la botiga",
+      "",
       "",
       38
     ],
@@ -3952,132 +3705,104 @@
   ],
   "tx": {
     "E01-004": [
-      "Charly... Charly... ¿me recibes? ¡Contesta, cambio!",
-      "Charly... Charly... do you copy? Come in, over!"
+      "Charly, aquí Álex. Contesta, cambio.",
+      "Charly, this is Alex. Come in, over!"
     ],
     "E01-005": [
-      "Charly... ¡venga, tío! ¡Ya me ha quedado claro que estás cabreado!",
-      "Charly... come on, man! I get it, you’re pissed off!"
+      "Charly... ¡Va, tío! ¡Ya me ha quedado claro que estás enfadado!",
+      "Charly... Come on, man! I get it, you’re angry!"
     ],
     "E01-006": [
-      "¡Charly, no me hagas esto ahora! ¡Necesito hablar contigo!",
-      "Charly, don’t do this to me now! I need to talk to you!"
+      "Charly, no hagas tonterías. ¡Necesito hablar contigo! Cambio.",
+      "Charly, stop messing around. I need to talk to you! Over."
     ],
     "E01-007": [
-      "Charly... ¡sé que me estás oyendo! ¡No pases de mí!",
+      "Charly... ¡Sé que me estás oyendo! ¡No pases de mí!",
       "Charly... I know you can hear me! Don’t ignore me!"
     ],
     "E01-008": [
-      "¡Charly! ¡Venga, contesta al puto walkie!",
-      "Charly! Come on, answer the damn radio!"
+      "¡Charly! Coge el puto walkie, por favor! ¡Es importante! (Espera que agafin el walkie i responguin.)",
+      "Charly! Pick up the damn walkie, please! It’s important! (Espera que agafin el walkie i responguin.)"
     ],
     "E01-011": [
-      "¿¡Charly?! ¡Por fin, tío! ¡Llevo días intentando hablar contigo! (Espera que els jugadors responguin.)",
-      "Charly?! Finally, man! I’ve been trying to reach you for days! (Espera que els jugadors responguin.)"
+      "¿Charly? ¡Por fin, tío! ¡Llevo días intentando hablar contigo! (Espera la resposta.) Un momento... Tú no eres Charly. ¿Cómo te llamas? Cambio. (Espera la resposta i anota el nom.)",
+      "Charly?! Finally, man! I’ve been trying to reach you for days! (Espera la resposta.) Hang on... You’re not Charly. What’s your name? Over. (Espera la resposta i anota el nom.)"
     ],
     "E01-012": [
-      "Un momento... Tú no eres Charly. ¿Con quién coño estoy hablando? ¿Estás solo o has venido con alguien más? Cambio. (Espera la resposta dels jugadors.)",
-      "Hang on... You’re not Charly. Who the hell am I talking to? Are you alone or is someone with you? Over. (Espera la resposta dels jugadors.)"
+      "¡Anda ya! ¡Que conozco perfectamente la voz de Charly! ¿Tú cómo te llamas? Cambio.",
+      "Come off it! I know Charly’s voice by heart! What’s your name? Over."
     ],
     "E01-014": [
-      "Pero... ¿qué narices hacéis en Radios Novikov? Cambio. (Deixa que expliquin que han vingut a recollir una comanda.)",
-      "So... what the hell are you doing at Radios Novikov? Over. (Deixa que expliquin que han vingut a recollir una comanda.)"
+      "[NOM], ¿qué haces en Radios Novikov? Cambio. (Espera la resposta.)",
+      "[NOM], what are you doing at Radios Novikov? Over. (Espera la resposta.)"
     ],
     "E01-015": [
-      "¿¡Un pedido?! ¿Qué pedido? (Espera que expliquin què han rebut.)",
-      "An order?! What order? (Espera que expliquin què han rebut.)"
+      "Porque hasta ahora el único que me contestaba por esta frecuencia era Charly, desde la tienda. ¿O es que me equivoco? Cambio.",
+      "Because up until now the only person answering on this frequency was Charly, from the shop. Or am I mistaken? Over."
     ],
     "E01-016": [
-      "Seguramente os lo envió Charly… pero lleva días sin contestarme...",
-      "Charly probably sent it to you… but I haven’t heard from him in days..."
+      "Mirad por la tienda... ¿Hay algún papel con vuestro nombre? Cambio.",
+      "Look around the shop... Is there a piece of paper with your name on it? Over."
     ],
     "E01-017": [
-      "¡Por cierto, ni me he presentado! Soy Àlex Bertrand, transmitiendo desde la tienda de Radios Novikov en el año 2047. Oíd... ¿Sabéis qué pasó aquí en 1992? ¿Qué os han contado de Charly García? Cambio. (Espera la resposta del grup.)",
-      "By the way, I haven’t even introduced myself! I’m Àlex Bertrand, calling from the Radios Novikov shop in the year 2047. Listen... do you know what happened here in 1992? What have you heard about Charly García? Over. (Espera la resposta del grup.)"
+      "¿Un pedido? ¿De qué año es? Cambio. (Espera que comprovin el resguard.) Del 1992... Espera, espera... ¿Y vosotros en qué año estáis? Cambio. (Espera la resposta.)",
+      "An order?! What year is it from? Over. (Espera que comprovin el resguard.) From 1992... Wait, wait... What year are you in? Over. (Espera la resposta.)"
+    ],
+    "E01-018": [
+      "¿Del 92? No puede ser... ¡La frecuencia que me llega es del siglo XXI! Va, ¿qué año es realmente? Cambio.",
+      "92? No way... The signal I’m getting is from the 21st century! Come on, what year is it really? Over."
     ],
     "E01-019": [
-      "¡Exacto! Llevo tiempo hablando con él por el walkie. Él desde 1992 y yo desde 2047. Le he dicho mil veces que deje de hacer pruebas con los viajes en el tiempo... ¡Pero es un cabezota de mierda!",
-      "Exactly! We’ve been talking over the radio for a while now. He’s in 1992, I’m in 2047. I’ve told him a thousand times to quit messing around with time travel... but he’s a stubborn bastard!"
-    ],
-    "E01-020": [
-      "Charly trabaja en Radios Novikov en 1992. Un día, haciendo pruebas con los viajes en el tiempo, contactó conmigo por este walkie. Nunca nos hemos visto en persona. Ya le he dicho que lo deje, que es demasiado peligroso.",
-      "Charly works at Radios Novikov in 1992. One day he was experimenting with time travel and reached me on this radio. We’ve never met in person. I’ve told him to stop. It’s too dangerous."
-    ],
-    "E01-021": [
-      "Los periódicos del 92 dicen que Charly desapareció y cerraron el local. Hablaban de un posible asesinato, pero nunca encontraron ni el cuerpo ni el arma. (Torna al diàleg comú.)",
-      "The papers from 1992 say Charly vanished and the shop was shut down. There was talk of murder, but they never found a body or a weapon. (Torna al diàleg comú.)"
+      "¿Del [ANY ACTUAL]? Hostia...",
+      "[ANY ACTUAL]?! Bloody hell..."
     ],
     "E01-022": [
-      "Si no sois Charly, tengo que comprobar una cosa. ¿Podéis encender el televisor amarillo de la esquina? (S’activen interferències)",
-      "If you’re not Charly, I need to check something. Can you switch on the yellow TV in the corner? (S’activen interferències)"
-    ],
-    "E01-023": [
-      "Hostia, os oigo fatal. Parece que hay interferencias... (Quan s’apropin als televisors es generen interferències.)",
-      "Damn, I can barely hear you. Sounds like interference... (Quan s’apropin als televisors es generen interferències.)"
+      "(Activa les interferències.) [NOM], ¿cuántos sois? Cambio. (Mantén les interferències mentre responen.) ¡No os oigo! Dejad todos los aparatos electrónicos dentro del maletín de hierro que hay bajo el mostrador. ¡Los relojes también! (Deixa que ho facin. Silenci.) ¡Ahora sí! ¿Me oís bien? Cambio.",
+      "(Activa les interferències.) [NOM], how many of you are there? Over. (Mantén les interferències mentre responen.) I can’t hear you! Put all electronic devices inside the iron case under the counter. Watches too! (Deixa que ho facin. Silenci.) There we go! Can you hear me clearly now? Over."
     ],
     "E01-024": [
-      "Creo que los aparatos electrónicos que lleváis encima están afectando a la transmisión. Dejadlos debajo del mostrador, por favor. Los móviles, los relojes... todo lo que pueda causar interferencias. (Espera que deixin les pertinences.)",
-      "I think the electronics you’re carrying are messing with the signal. Put them under the counter, please. Phones, watches... anything that might cause interference. (Espera que deixin les pertinences.)"
+      "Oíd... ¿Sabéis qué le pasó a Charly en 1992? Cambio. (Espera la resposta.)",
+      "Listen... Do you know what happened to Charly in 1992? Over. (Espera la resposta.)"
     ],
     "E01-025": [
-      "¡Perfecto! Ahora sí que os oigo bien.",
-      "Perfect! I can hear you loud and clear now."
+      "Charly García era el propietario de esta tienda. En 1992 desapareció. Se hablaba de un posible asesinato, pero nunca encontraron ni el cuerpo ni el arma del crimen.",
+      "Charly García owned this shop. He vanished in 1992. People talked about a possible murder, but neither the body nor the murder weapon was ever found."
     ],
     "E01-026": [
-      "A ver... ¿Me podéis decir qué día es hoy? Cambio. (Espera la resposta.)",
-      "Right... Can you tell me today’s date? Over. (Espera la resposta.)"
+      "Pues hace cuatro días estaba hablando con él por esta emisora. (Pausa. Deixa que reaccionin.) Hacedme un favor... Apartaos todos del mostrador un momento. (Espera que ho facin.) Ahora mirad detrás del mostrador... ¿Me veis? Cambio. (Espera la resposta.) Pues aquí es donde estoy yo ahora mismo. (Pausa.) Pero en el año 2047. (Uns segons de silenci. Deixa que assimilin la informació.)",
+      "Well, four days ago I was talking to him on this radio. (Pausa. Deixa que reaccionin.) Do me a favour... Everyone step back from the counter for a second. (Espera que ho facin.) Now look behind the counter... Can you see me? Over. (Espera la resposta.) Well, that’s where I am right now. (Pausa.) Only in the year 2047. (Uns segons de silenci. Deixa que assimilin la informació.)"
     ],
-    "E01-027": [
-      "Vale... ¿Y de qué año estamos hablando? Cambio. (Espera la resposta.)",
-      "Okay... and what year are we talking about? Over. (Espera la resposta.)"
-    ],
-    "E01-028": [
-      "¿¡Del [ANY ACTUAL]?! ¡Sí que estáis lejos, yo estoy en el 2047! Charly tiene un sistema de cámaras de seguridad en el local. Si encuentro la frecuencia correcta, igual puedo conectarme y veros.",
-      "[ANY ACTUAL]?! You’re a long way off! I’m in 2047! Charly set up security cameras in the shop. If I can find the right frequency, I might be able to tap in and see you."
+    "E01-029": [
+      "No os lo creéis, ¿verdad? ¡Va, encended el televisor amarillo! (Espera que l’engeguin.) A ver si puedo acceder a las cámaras de vuestra época... (Activa el soroll estàtic i les interferències.)",
+      "You don’t believe me, do you? Go on, turn on the yellow TV! (Espera que l’engeguin.) Let’s see if I can tap into the cameras in your time... (Activa el soroll estàtic i les interferències.)"
     ],
     "E01-030": [
-      "A ver... Si estáis en [ANY ACTUAL]... Esto debería ser... No, esta no es... (Canvi de freqüència.)",
-      "Let’s see... If you’re in [ANY ACTUAL]... it should be... No, that’s not it... (Canvi de freqüència.)"
-    ],
-    "E01-031": [
-      "A ver ahora... Creo que ya os tengo... ¡No, mierda! Un momento, un momento...",
-      "How about now... I think I’ve got you... No, shit! Hang on, hang on..."
+      "A ver... Si estáis en [ANY ACTUAL]... Esto debería ser... No, esta no es... (Canvi de freqüència.) A ver ahora... Creo que ya os tengo... No, ¡mierda! Un momento, un momento... (Activa la imatge en directe.)",
+      "Let’s see... If you’re in [ANY ACTUAL]... That should be... No, not that one... (Canvi de freqüència.) Let’s try now... I think I’ve got you... No, shit! Hang on, hang on... (Activa la imatge en directe.)"
     ],
     "E01-033": [
-      "¡Ahora sí! ¡Ya os tengo! ¡Hostia, qué fuerte! ¿Me veis...? Bueno, ¡a mí no! ¿Os veis vosotros en la tele? Cambio. (Espera la resposta.)",
-      "There! I’ve got you! Bloody hell, that’s incredible! Can you see me...? Well, not me! Can you see yourselves on TV? Over. (Espera la resposta.)"
-    ],
-    "E01-034": [
-      "¡Venga, juntaos un poco, que no os veo a todos! Mirad a la cámara... ¡Eh! ¡Saludad!",
-      "Come on, squeeze in a bit, I can’t see everyone! Look at the camera... Hey! Give me a wave!"
-    ],
-    "E01-036": [
-      "¡Perfecto! ¡Ya os veo a todos! ¿Y sabéis lo más fuerte? Os estoy viendo desde 2047 gracias al sistema que montó Charly. (Pausa. Deixa que reaccionin abans de continuar.)",
-      "Perfect! Now I can see you all! And you know the craziest part? I’m watching you from 2047, all thanks to the system Charly built. (Pausa. Deixa que reaccionin abans de continuar.)"
+      "¡Hostia puta! ¡Os veo! ¡Tú, el de la camiseta [COLOR], levanta la mano! (Espera que ho faci.) ¡Qué fuerte! ¡Funciona! Va, ¡juntaos todos! Mirad a la cámara... ¡Hola!",
+      "Fucking hell! I can see you! You in the [COLOR] shirt, raise your hand! (Espera que ho faci.) That’s insane! It works! Come on, huddle together! Look at the camera... Hi!"
     ],
     "E01-037": [
-      "Bueno... en realidad, todo esto lo montamos entre los dos.\nYo le ayudé con sus investigaciones sobre los viajes en el tiempo y... la última vez que hablamos discutimos.\n(Pausa breu. Canvia a un to més personal.)\nY ahora... no puedo evitar pensar que quizá su desaparición es, en parte, culpa mía.\n(Uns segons de silenci.)",
-      "Well... actually, we built all of this together.\nI helped him with his time-travel research and... last time we spoke, we had a fight.\n(Pausa breu. Canvia a un to més personal.)\nAnd now... I can’t stop thinking that maybe his disappearance is partly my fault.\n(Uns segons de silenci.)"
+      "Hostia... Si Charly pudiera ver esto... (Pausa. Canvia a un to més personal.) Ah, por cierto, soy Álex. Hace unas semanas compré esta tienda y, entre los escombros, encontré la emisora de Charly. Charly estaba investigando unas anomalías temporales. De hecho, es gracias a una de estas anomalías que ahora mismo estamos hablando. Y yo le ayudé... (Pausa.) Discutimos y, desde entonces, no he vuelto a saber nada de él. Y me temo que es culpa mía. (Pausa breu.)",
+      "God... If Charly could see this... (Pausa. Canvia a un to més personal.) Oh, by the way, I’m Alex. A few weeks ago I bought this shop and found Charly’s radio in the rubble. Charly was investigating temporal anomalies. In fact, it’s thanks to one of those anomalies that we’re talking right now. And I helped him... (Pausa.) We had a fight and I haven’t heard from him since. And I’m afraid it’s my fault. (Pausa breu.)"
     ],
     "E01-038": [
-      "Oíd... ¿qué os parece si hacemos un trato?\nYo os ayudo a recuperar vuestro pedido y vosotros me ayudáis a descubrir qué le ha pasado a Charly.\n¿Qué me decís? Cambio.\n(Espera que el grup accepti.)",
-      "Listen... how about we make a deal?\nI help you get your order back, and you help me find out what happened to Charly.\nWhat do you say? Over.\n(Espera que el grup accepti.)"
-    ],
-    "E01-039": [
-      "¡Perfecto! ¡Pues vamos allá!\nPor ahí está la puerta de la trastienda. Pone PRIVAT. ¿La veis? Cambio.\n(Espera la resposta.)",
-      "Perfect! Let’s do this!\nThe door to the back room is around there somewhere. It says PRIVAT. Can you see it? Over.\n(Espera la resposta.)"
+      "Oíd, ¿hacemos un trato? Yo os ayudo a recuperar el pedido y vosotros me ayudáis a descubrir qué le ha pasado a Charly. ¿Trato hecho? Cambio. (Espera que el grup accepti.)",
+      "Listen, shall we make a deal? I help you get your order back and you help me find out what happened to Charly. Deal? Over. (Espera que el grup accepti.)"
     ],
     "E01-040": [
-      "Normalmente, Charly dejaba los paquetes ahí dentro. Entrad y subid los plomos, a ver si tenemos suerte y encontramos vuestro pedido. Cambio.\n(Espera la resposta.)",
-      "Charly usually left parcels in there. Go in and get the power back on. With any luck we’ll find your order. Over.\n(Espera la resposta.)"
+      "¡Perfecto! Charly guardaba los pedidos en la trastienda. Se entra por la puerta donde pone «PRIVAT». ¡Probad a abrirla! (Deixa que investiguin i comprovin que la porta està tancada.) Para entrar necesitaréis una llave y para salir, una tarjeta magnética. (Deixa que investiguin.)",
+      "Perfect! Charly kept the orders in the back room. You go in through the door marked “PRIVAT”. Try opening it! (Deixa que investiguin i comprovin que la porta està tancada.) You’ll need a key to get in and a magnetic card to get out. (Deixa que investiguin.)"
     ],
     "E01-042": [
-      "Ah, para entrar necesitáis la llave y para salir, la tarjeta magnética. Charly lo guarda todo en la caja registradora. ¡Mirad si están ahí! ¡Y dejad las pesetas, que en vuestra época tenéis las manos muy largas! Llevad siempre encima las llaves, las tarjetas y el walkie.",
-      "Oh, you need the key to get in and the magnetic card to get out. Charly keeps everything in the till. Check there! And leave the pesetas alone, I know what you lot are like! Keep the keys, the cards and the radio on you at all times."
+      "¿Habéis mirado en la caja registradora? ¡Y dejad las pesetas, que tenéis las manos muy largas en vuestra época! (Silenci fins que resolguin el joc.)",
+      "Have you checked the cash register? And leave the pesetas alone — you lot have sticky fingers in your era! (Silenci fins que resolguin el joc.)"
     ],
     "E01-043": [
-      "¡Ah! ¡Eh, eh, eh! Antes de que entréis... (Pausa. Canvi a un to més seriós.) Hace muchos años que nadie entra ahí y no sé en qué estado estará todo. Hacedme un favor, id siempre juntos, ¿vale? No os separéis. Y sobre todo, si os quedáis a oscuras, no os mováis. Esperad a que vuelva la luz. Creedme... la oscuridad no será vuestra aliada. ¡Mucha suerte!",
-      "Oh! Hey, hey, hey! Before you go in... (Pausa. Canvi a un to més seriós.) Nobody’s been in there for years. I’ve no idea what state it’s in. Do me a favour and stick together, okay? Don’t split up. And above all, if the lights go out, stay still. Wait for the lights to come back on before you move. Trust me... the dark won’t be your friend. Good luck!"
+      "¡Eh, eh, eh! Antes de que entréis... (Canvia a un to seriós.) Hace muchos años que nadie entra en la trastienda y no sé en qué condiciones os la encontraréis. Id siempre juntos. Y si os quedáis a oscuras, no os mováis. Creedme... La oscuridad no será vuestra aliada. (Pausa breu.) Buena suerte.",
+      "Hey, hey, hey! Before you go in... (Canvia a un to seriós.) Nobody’s stepped inside the back room in years and I don’t know what state you’ll find it in. Stay together. And if the lights go out, don’t move. Trust me... The dark won’t be your friend. (Pausa breu.) Good luck."
     ],
     "E02-003": [
       "¿Cómo vais? Debería haber un cuadro eléctrico antiguo en algún punto de ese pasillo. Igual aún funciona. Mirad si lo encontráis.",
@@ -4546,16 +4271,13 @@
     ]
   },
   "actions": {
-    "1002": "Activa els aparells d’un en un. Les quatre primeres veus surten d’aparells diferents. Acaba amb el walkie del grup.",
-    "1029": "Activa el soroll estàtic i les interferències a la tele.",
-    "1035": "Quan saludin, fes la foto només amb el consentiment previ de tothom. Sense so ni flaix.",
+    "1035": "Fes la fotografia quan saludin.",
+    "1039": "Quan el grup accepti el tracte amb l’Àlex, desbloqueja la caixa enregistradora perquè els jugadors puguin recuperar la clau i la targeta magnètica.",
     "1046": "Comprova que portin la clau, la targeta i el walkie.",
     "2010": "S’encén el passadís. El plom de 20 A és al seu lloc i el de 30 A es manté.",
     "2011": "Obren el despatx amb la targeta del costat del quadre.",
-    "3005": "El VHS ha acabat. Ara s’activen els jocs del despatx.",
-    "3011": "El plom de 50 A permet activar el SERN.",
+    "3011": "Quan estan posant el plom de 50A cal fer la CACO Final.",
     "3016": "Comprova la freqüència de l’SFT amb la projecció.",
-    "4002": "Quan s’activi la màquina, inicia el contacte si el grup no t’avisa.",
     "4023": "Només quan la clau entri al conducte, prem el botó de confirmació. Impacte al mirall.",
     "4025": "Després del mirall, espera que trobin el plom de 10 A (al sac darrere la porta) i el posin al quadre.",
     "5002": "Explosió. Comprova de seguida com està el grup.",
@@ -4589,21 +4311,21 @@
     "10023": "Passen la targeta al lector i surten de la botiga."
   },
   "headings": {
-    "1002": "Primer contacte",
-    "1011": "Resposta pel walkie",
-    "1019": "Què saben d’en Charly?",
-    "1022": "Interferències",
-    "1026": "La data i les càmeres",
-    "1033": "La salutació",
-    "1039": "Accés a la rebotiga",
+    "1004": "Trobar el walkie",
+    "1011": "Primer contacte amb els jugadors",
+    "1022": "Les interferències",
+    "1024": "La revelació temporal",
+    "1029": "Les càmeres",
+    "1037": "El tracte amb l’Àlex",
+    "1039": "La rebotiga",
+    "1043": "Advertiment",
     "2003": "Quadre elèctric",
     "2011": "Despatx",
     "3003": "Gravació VHS",
     "3009": "Cendrers i postals",
     "3016": "Projector i sistemes",
-    "4002": "Arribada del viatger",
-    "4012": "Quarantena",
-    "4021": "Llançament de la clau",
+    "4003": "Arribada del viatger",
+    "4023": "Llançament de la clau",
     "5002": "Després de l’explosió",
     "5009": "El pla",
     "5015": "Llanterna i espectre",
